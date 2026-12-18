@@ -581,7 +581,7 @@
     renderCats();
     renderOffers();
     renderShipping();
-    renderReviews();
+    if (q('[data-r-list]')) renderReviews();
     fillSettings();
   }
 
@@ -626,7 +626,7 @@
     q('#cAdd').addEventListener('click', function () { catModal(null); });
     q('#oAdd').addEventListener('click', function () { offerModal(null); });
     q('#sAddZone').addEventListener('click', function () { zoneModal(null); });
-    q('#rAdd').addEventListener('click', function () { reviewModal(null); });
+    if (q('#rAdd')) q('#rAdd').addEventListener('click', function () { reviewModal(null); });
 
     q('[data-s-list]').addEventListener('click', function (e) {
       var btn = e.target.closest('button');
@@ -644,7 +644,7 @@
       }
     });
 
-    q('[data-r-list]').addEventListener('click', function (e) {
+    var rListEl = q('[data-r-list]'); if (rListEl) rListEl.addEventListener('click', function (e) {
       var btn = e.target.closest('button');
       var row = e.target.closest('.row');
       if (!btn || !row) return;

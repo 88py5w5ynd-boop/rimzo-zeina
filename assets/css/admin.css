@@ -87,3 +87,15 @@
 .bundle-add select,.bundle-add input{border:1px solid var(--line); border-radius:10px; padding:9px 10px; font-size:13px; background:#fff; width:100%}
 @media (max-width:520px){.bundle-add{grid-template-columns:1fr 1fr}.bundle-add .btn{grid-column:1/-1}}
 .chk{white-space:nowrap}
+
+/* الموبايل: أزرار 44px ونص واضح */
+@media (max-width:759px){
+  body{font-size:16px}
+  .tab{min-height:44px;font-size:15px;padding:10px 14px}
+  .btn,.btn-sm{min-height:44px;font-size:15px}
+  .mini{width:44px;height:44px;font-size:16px}
+  .field input,.field select,.field textarea{font-size:16px;min-height:46px}
+  .row small,.help,.empty{font-size:14px}
+  .panel-head h2{font-size:19px}
+  .tabs{gap:8px}
+}

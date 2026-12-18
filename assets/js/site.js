@@ -385,7 +385,6 @@
       rel.innerHTML = others.map(cardHTML).join('');
     }
     productGiftFields();
-    renderReviews(q('[data-pd-reviews]'), p.slug, 4);
   }
 
   /* ---------- هدية في دقيقة ---------- */
@@ -476,27 +475,6 @@
     qa('[data-quiz]', form).forEach(function (s) { s.addEventListener('change', run); });
   }
 
-  /* ---------- تقييمات ---------- */
-  function starsHTML(n) {
-    var k = Math.max(1, Math.min(5, Number(n) || 5)), s = '';
-    for (var i = 0; i < 5; i++) s += i < k ? '★' : '☆';
-    return '<span class="stars" aria-label="' + k + ' من 5">' + s + '</span>';
-  }
-  function renderReviews(el, slug, limit) {
-    if (!el) return;
-    var list = Z.reviews(slug).slice(0, limit || 3);
-    if (!list.length) { el.hidden = true; return; }
-    el.hidden = false;
-    el.innerHTML = '<div class="review-grid">' + list.map(function (r) {
-      return '<article class="review-card">' +
-        starsHTML(r.stars) +
-        '<p>' + Z.esc(r.text) + '</p>' +
-        '<small>' + Z.esc(r.name) + (r.date ? ' · ' + Z.esc(r.date) : '') + '</small>' +
-      '</article>';
-    }).join('') + '</div>' +
-    '<p class="form-note">التقييمات دي نصوص تجريبية للعرض — الأسماء والتواريخ والتجارب مبدئية، وبتتغير من لوحة الإدارة.</p>';
-  }
-
   /* ---------- بيانات الهدية في صفحة المنتج ---------- */
   function productGiftFields() {
     var box = q('[data-pd-gift]');
@@ -547,7 +525,6 @@
     bindHeader();
     homePage();
     giftQuiz();
-    renderReviews(q('[data-reviews-home]'), '', 3);
     shopPage();
     productPage();
     contactPage();

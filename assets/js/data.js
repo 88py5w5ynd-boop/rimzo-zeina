@@ -50,11 +50,7 @@ window.ZEINA_DEFAULTS = {
     { id: 'home',   name: 'حد في البيت' },
     { id: 'guests', name: 'ضيوف وجيران' }
   ],
-  reviews: [
-    { id: 'rv1', name: 'منة ع.', date: 'نوفمبر ٢٠٢٦', stars: 5, product: 'milad-box', active: true, text: 'الصندوق وصل زي الصورة بالظبط، والتغليف أحلى من اللي شوفته في المحل. جربت أطلب تاني لنفس المناسبة.' },
-    { id: 'rv2', name: 'أحمد س.', date: 'أكتوبر ٢٠٢٦', stars: 5, product: '', active: true, text: 'طلبت توزيعات سبوع لـ٢٤ قطعة، اتجهزت في يومين والضيوف سألوا منين جبتها.' },
-    { id: 'rv3', name: 'سارة م.', date: 'سبتمبر ٢٠٢٦', stars: 4, product: 'takharoj-stack', active: true, text: 'الاسم طلع مظبوط والخط واضح. كان نفسي الشريطة تبقى بلون تاني، وعدّلوه على واتساب قبل التجهيز.' }
-  ],
+  reviews: [],
   offers: [
     { id: 'of-milad', type: 'category', targetId: 'milad', value: 10, active: true, note: 'خصم ١٠٪ على كل توزيعات الميلاد' },
     { id: 'of-b2g3', type: 'b2g3', targetId: 'all', value: 0, active: true, note: 'اشتري ٢ والتالت هدية' },

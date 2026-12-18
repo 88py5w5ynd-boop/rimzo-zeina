@@ -30,7 +30,7 @@ function boot() {
     card.classList.add('no-webgl');
     return;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSmall ? 1.6 : 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSmall ? 1.35 : 1.75));
   if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
@@ -86,14 +86,14 @@ function boot() {
   // الفيونكة
   const bow = new THREE.Group();
   bow.position.y = 0.26;
-  const loopGeo = new THREE.TorusGeometry(0.27, 0.075, 8, 20, Math.PI * 1.35);
+  const loopGeo = new THREE.TorusGeometry(0.27, 0.075, isSmall ? 6 : 8, isSmall ? 14 : 20, Math.PI * 1.35);
   const loopA = new THREE.Mesh(loopGeo, matRibbon);
   loopA.position.x = -0.24;
   loopA.rotation.z = -0.35;
   const loopB = new THREE.Mesh(loopGeo, matRibbon);
   loopB.position.x = 0.24;
   loopB.rotation.z = Math.PI + 0.35;
-  const knot = new THREE.Mesh(new THREE.SphereGeometry(0.115, 14, 12), matRibbon);
+  const knot = new THREE.Mesh(new THREE.SphereGeometry(0.115, isSmall ? 10 : 14, isSmall ? 8 : 12), matRibbon);
   const tailA = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.5, 0.03), matRibbon);
   tailA.position.set(-0.12, -0.32, 0.02); tailA.rotation.z = 0.4;
   const tailB = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.5, 0.03), matRibbon);
@@ -110,7 +110,7 @@ function boot() {
   for (let x = -1; x <= 1; x++) {
     for (let z = -1; z <= 1; z++) {
       const isBall = idx % 2 === 0;
-      const geo = isBall ? new THREE.SphereGeometry(0.17, 12, 10) : new THREE.BoxGeometry(0.28, 0.28, 0.28);
+      const geo = isBall ? new THREE.SphereGeometry(0.17, isSmall ? 9 : 12, isSmall ? 7 : 10) : new THREE.BoxGeometry(0.28, 0.28, 0.28);
       const mat = new THREE.MeshStandardMaterial({ color: palette[idx % palette.length], roughness: 0.45, metalness: 0.18 });
       const m = new THREE.Mesh(geo, mat);
       m.userData.base = new THREE.Vector3(x * 0.55, -0.5, z * 0.55);
@@ -124,7 +124,7 @@ function boot() {
 
   // بريق
   const sparkGeo = new THREE.BufferGeometry();
-  const N = isSmall ? 60 : 110;
+  const N = isSmall ? 40 : 110;
   const pos = new Float32Array(N * 3);
   for (let i = 0; i < N; i++) {
     const r = 1.6 + Math.random() * 1.9;
@@ -141,7 +141,7 @@ function boot() {
 
   // ظل وهمي
   const shadow = new THREE.Mesh(
-    new THREE.CircleGeometry(2.1, 32),
+    new THREE.CircleGeometry(2.1, isSmall ? 20 : 32),
     new THREE.MeshBasicMaterial({ color: 0x1a0a18, transparent: true, opacity: 0.22, depthWrite: false })
   );
   shadow.rotation.x = -Math.PI / 2;
@@ -232,6 +232,11 @@ function boot() {
   } else {
     raf = requestAnimationFrame(frame);
   }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+    else if (visible && !raf && !reduce) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  });
 
   canvas.addEventListener('webglcontextlost', function (e) {
     e.preventDefault();

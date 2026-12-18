@@ -65,6 +65,7 @@
     if (!state) {
       var raw = null;
       try { raw = localStorage.getItem(DATA_KEY); } catch (e) { raw = null; }
+      if (raw) raw = raw.replace(/assets\/products\/([\w-]+)\.jpg/g, 'assets/products/$1.webp');
       if (raw) {
         try { state = normalize(JSON.parse(raw)); } catch (e) { state = defaults(); }
       } else {

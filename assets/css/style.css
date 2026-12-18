@@ -366,3 +366,14 @@ table.ship tr:last-child td{border-bottom:0}
 .bundle-box li span{color:var(--muted)}
 .bundle-save{font-size:12.5px; color:var(--teal); font-weight:700}
 .bundle-save s{color:var(--muted)}
+
+/* ---------- تمريرة دفء: صور أكبر ومساحات أوسع ---------- */
+.section{padding-block:clamp(38px,7vw,64px)}
+.card{border-color:transparent;border-radius:20px;box-shadow:0 14px 34px -26px rgba(42,23,48,.5)}
+.card-media{aspect-ratio:4/5;background:linear-gradient(180deg,#FBF7F0,#F0E4D3)}
+.card-body{padding:14px 14px 16px}
+.card-name{font-size:15px}
+.btn{border-radius:999px}
+.pd-media{border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#FBF7F0,#F0E4D3)}
+.pd-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+@media (max-width:520px){.prod-grid{gap:14px}}

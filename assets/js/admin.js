@@ -82,7 +82,7 @@
     box.innerHTML = list.map(function (p) {
       var pr = Z.priceOf(p);
       return '<div class="row' + (p.active === false ? ' off' : '') + '" data-slug="' + Z.esc(p.slug) + '">' +
-        '<img src="' + Z.esc(p.image || 'assets/img/farah-box.svg') + '" alt="">' +
+        '<img src="' + Z.esc(p.image || 'assets/products/farah-box.jpg') + '" alt="">' +
         '<div><b>' + Z.esc(p.name) + (p.active === false ? '<span class="pill">موقوف</span>' : '') + '</b>' +
           '<small>' + Z.esc(catName(p.cat)) + ' · ' + Z.money(pr.final) + (pr.off > 0 ? ' · عليه عرض' : '') + ' · ترتيب ' + (p.order || 0) + '</small></div>' +
         '<div class="row-tools">' +
@@ -134,7 +134,7 @@
       '<div class="field"><label for="f-desc">الوصف</label><textarea id="f-desc" rows="4" placeholder="اكتب وصف المنتج للعميل">' + Z.esc(p.desc) + '</textarea></div>' +
       '<div class="field"><label>الصورة</label>' +
         '<div class="img-drop">' +
-          '<img id="f-preview" src="' + Z.esc(p.image || 'assets/img/farah-box.svg') + '" alt="">' +
+          '<img id="f-preview" src="' + Z.esc(p.image || 'assets/products/farah-box.jpg') + '" alt="">' +
           '<div style="flex:1"><label class="btn btn-ghost btn-sm file-btn">ارفع صورة من الموبايل<input id="f-file" type="file" accept="image/*"></label>' +
           '<small>بتتصغّر أوتوماتيك وبتتحفظ مع البيانات.</small></div>' +
         '</div>' +

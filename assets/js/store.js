@@ -30,7 +30,7 @@
         oldPrice: p.oldPrice ? Math.max(0, Number(p.oldPrice) || 0) : 0,
         order: Number(p.order) || (i + 1),
         active: p.active !== false,
-        image: /^(?:assets\/img\/[a-z0-9-]+\.svg|data:image\/jpeg;base64,[a-z0-9+/=]+)$/i.test(String(p.image || '')) ? p.image : '',
+        image: /^(?:assets\/(?:img|products)\/[a-z0-9-]+\.(?:svg|jpg)|data:image\/jpeg;base64,[a-z0-9+/=]+)$/i.test(String(p.image || '')) ? p.image : '',
         meta: String(p.meta || ''),
         desc: String(p.desc || ''),
         audience: Array.isArray(p.audience) ? p.audience.map(String) : [],

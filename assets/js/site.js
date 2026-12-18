@@ -36,7 +36,7 @@
   function cardHTML(p) {
     var pr = Z.priceOf(p);
     var bSum = Z.bundleSum(p);
-    var img = p.image || 'assets/img/farah-box.svg';
+    var img = p.image || 'assets/products/farah-box.jpg';
     var oldP = (p.oldPrice && p.oldPrice > pr.final) ? p.oldPrice : (bSum > pr.final ? bSum : (pr.off > 0 ? pr.base : 0));
     var badge = (p.bundle && p.bundle.length) ? '<span class="badge gold">باكدج</span>' : (pr.pct > 0 ? '<span class="badge">-' + pr.pct + '٪</span>' : (oldP > 0 ? '<span class="badge gold">عرض</span>' : ''));
     var url = 'product.html?p=' + encodeURIComponent(p.slug);
@@ -140,7 +140,7 @@
       return;
     }
     body.innerHTML = s.lines.map(function (l) {
-      var img = l.product.image || 'assets/img/farah-box.svg';
+      var img = l.product.image || 'assets/products/farah-box.jpg';
       return '<div class="cart-line">' +
         '<img src="' + Z.esc(img) + '" alt="">' +
         '<div><b>' + Z.esc(l.product.name) + '</b><small>' + Z.money(l.unit) + ' × ' + l.qty + '</small></div>' +
@@ -336,7 +336,7 @@
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', (p.desc || p.name).slice(0, 155));
     q('[data-crumb]').textContent = p.name;
-    q('[data-pd-media]').innerHTML = '<img src="' + Z.esc(p.image || 'assets/img/farah-box.svg') + '" alt="' + Z.esc(p.name) + '">';
+    q('[data-pd-media]').innerHTML = '<img src="' + Z.esc(p.image || 'assets/products/farah-box.jpg') + '" alt="' + Z.esc(p.name) + '">';
     q('[data-pd-cat]').textContent = Z.catName(p.cat);
     q('[data-pd-name]').textContent = p.name;
     var bSumTop = Z.bundleSum(p);
@@ -459,7 +459,7 @@
           var pr = Z.priceOf(p);
           var url = 'product.html?p=' + encodeURIComponent(p.slug);
           return '<article class="quiz-card">' +
-            '<img src="' + Z.esc(p.image || 'assets/img/farah-box.svg') + '" alt="' + Z.esc(p.name) + '" loading="lazy">' +
+            '<img src="' + Z.esc(p.image || 'assets/products/farah-box.jpg') + '" alt="' + Z.esc(p.name) + '" loading="lazy">' +
             '<div><b>' + Z.esc(p.name) + '</b>' +
               (p.meta ? '<small>' + Z.esc(p.meta) + '</small>' : '') +
               '<span class="price"><b>' + Z.money(pr.final) + '</b></span>' +

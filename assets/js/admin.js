@@ -116,6 +116,21 @@
         '<div class="field"><label for="f-order">الترتيب جوه القسم</label><input id="f-order" type="number" min="1" step="1" value="' + (p.order || 1) + '"></div>' +
         '<div class="field"><label for="f-meta">سطر مختصر</label><input id="f-meta" type="text" value="' + Z.esc(p.meta) + '" placeholder="مثال: ١٢ علبة + ٦ بالونات"></div>' +
       '</div>' +
+      '<div class="field"><label>الهدية دي لمين؟ (بتستخدم في «هدية في دقيقة»)</label><div class="chk-row">' +
+        D.audiences.map(function (a) {
+          var on = (p.audience || []).indexOf(a.id) > -1;
+          return '<label class="chk"><input type="checkbox" data-f-aud value="' + Z.esc(a.id) + '"' + (on ? ' checked' : '') + '> ' + Z.esc(a.name) + '</label>';
+        }).join('') +
+      '</div></div>' +
+      '<div class="field"><label>الباكدج: مكوّنات البوكس (اختياري)</label>' +
+        '<div class="bundle-list" data-f-bundle-list></div>' +
+        '<div class="bundle-add"><select data-f-bundle-pick>' + D.products.filter(function (x) { return x.slug !== p.slug; }).map(function (x) {
+          return '<option value="' + Z.esc(x.slug) + '">' + Z.esc(x.name) + ' — ' + Z.money(x.price) + '</option>';
+        }).join('') + '</select>' +
+        '<input data-f-bundle-qty type="number" min="1" max="20" value="1" aria-label="الكمية">' +
+        '<button class="btn btn-ghost btn-sm" type="button" data-f-bundle-add>ضيف مكوّن</button></div>' +
+        '<p class="help">لو المنتج بوكس فيه حاجات تانية، ضيف مكوّناته وحط سعره أقل من مجموعهم. سيبها فاضية لو منتج عادي.</p>' +
+      '</div>' +
       '<div class="field"><label for="f-desc">الوصف</label><textarea id="f-desc" rows="4" placeholder="اكتب وصف المنتج للعميل">' + Z.esc(p.desc) + '</textarea></div>' +
       '<div class="field"><label>الصورة</label>' +
         '<div class="img-drop">' +
@@ -141,6 +156,35 @@
       });
     });
 
+    /* مكوّنات الباكدج */
+    var bundle = (p.bundle || []).map(function (b) { return { slug: b.slug, qty: b.qty }; });
+    function paintBundle() {
+      var box = q('[data-f-bundle-list]');
+      if (!box) return;
+      if (!bundle.length) { box.innerHTML = '<p class="help">مفيش مكوّنات — المنتج ده بيتعامل كمنتج عادي.</p>'; return; }
+      box.innerHTML = bundle.map(function (b, i) {
+        var c = Z.product(b.slug);
+        return '<div class="bundle-row"><span>' + Z.esc(c ? c.name : 'منتج محذوف') + ' × ' + b.qty + '</span>' +
+          '<span>' + Z.money(c ? c.price * b.qty : 0) + '</span>' +
+          '<button class="mini danger" type="button" data-f-bundle-del="' + i + '" aria-label="مسح المكوّن">✕</button></div>';
+      }).join('') + '<p class="help">مجموع المكوّنات: ' + Z.money(bundle.reduce(function (s2, b) { var c = Z.product(b.slug); return s2 + (c ? c.price * b.qty : 0); }, 0)) + '</p>';
+    }
+    paintBundle();
+    q('[data-f-bundle-add]').addEventListener('click', function () {
+      var slug = q('[data-f-bundle-pick]').value;
+      var qty = Math.max(1, Math.min(20, Number(q('[data-f-bundle-qty]').value) || 1));
+      if (!slug) return;
+      var found = bundle.filter(function (b) { return b.slug === slug; })[0];
+      if (found) found.qty = Math.min(99, found.qty + qty); else bundle.push({ slug: slug, qty: qty });
+      paintBundle();
+    });
+    q('[data-f-bundle-list]').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-f-bundle-del]');
+      if (!b) return;
+      bundle.splice(Number(b.getAttribute('data-f-bundle-del')), 1);
+      paintBundle();
+    });
+
     q('#f-save').addEventListener('click', function () {
       var name = q('#f-name').value.trim();
       var price = Number(q('#f-price').value);
@@ -155,7 +199,9 @@
         meta: q('#f-meta').value.trim(),
         desc: q('#f-desc').value.trim(),
         image: q('#f-image').value,
-        active: q('#f-active').checked
+        active: q('#f-active').checked,
+        audience: qa('[data-f-aud]').filter(function (c) { return c.checked; }).map(function (c) { return c.value; }),
+        bundle: bundle.slice()
       };
       if (isNew) {
         patch.slug = 'p' + Date.now().toString(36);
@@ -348,6 +394,129 @@
     });
   }
 
+  /* ---------- الشحن ---------- */
+  function renderShipping() {
+    var box = q('[data-s-list]');
+    q('[data-s-count]').textContent = '(' + D.shipping.length + ' محافظة)';
+    if (!D.shipping.length) { box.innerHTML = '<div class="empty">مفيش محافظات. ضيف محافظة من الزرار فوق.</div>'; return; }
+    box.innerHTML = D.shipping.map(function (z) {
+      return '<div class="row" data-zid="' + Z.esc(z.id) + '">' +
+        '<div style="width:56px;height:56px;border-radius:10px;background:var(--sand);display:grid;place-items:center;font-size:18px">🚚</div>' +
+        '<div><b>' + Z.esc(z.name) + '</b><small>' + Z.money(z.price) + ' · ' + Z.esc(z.eta) + (z.note ? ' · ' + Z.esc(z.note) : '') + '</small></div>' +
+        '<div class="row-tools">' +
+          '<button class="mini" data-zedit aria-label="تعديل">✎</button>' +
+          '<button class="mini danger" data-zdel aria-label="مسح">✕</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function zoneModal(id) {
+    var isNew = !id;
+    var z = isNew ? { id: '', name: '', price: 0, eta: '', note: '' } : D.shipping.filter(function (x) { return x.id === id; })[0];
+    if (!z) return;
+    openModal(
+      '<div class="modal-head"><h3>' + (isNew ? 'محافظة جديدة' : 'تعديل محافظة') + '</h3>' +
+        '<button class="icon-btn" type="button" data-close aria-label="قفل">✕</button></div>' +
+      '<div class="modal-grid two">' +
+        '<div class="field"><label for="z-name">اسم المحافظة</label><input id="z-name" type="text" value="' + Z.esc(z.name) + '" placeholder="مثال: القاهرة"></div>' +
+        '<div class="field"><label for="z-price">رسوم التوصيل (ج.م)</label><input id="z-price" type="number" min="0" step="5" value="' + (z.price || 0) + '"></div>' +
+      '</div>' +
+      '<div class="field"><label for="z-eta">المدة المتوقعة</label><input id="z-eta" type="text" value="' + Z.esc(z.eta) + '" placeholder="مثال: ١–٢ يوم عمل"></div>' +
+      '<div class="field"><label for="z-note">ملاحظة (اختياري)</label><input id="z-note" type="text" value="' + Z.esc(z.note) + '" placeholder="مثال: توصيل لحد باب البيت"></div>' +
+      '<div class="modal-foot"><button class="btn btn-ghost" type="button" data-close>إلغاء</button>' +
+        '<button class="btn btn-primary" type="button" id="z-save">حفظ المحافظة</button></div>'
+    );
+    q('#z-save').addEventListener('click', function () {
+      var name = q('#z-name').value.trim();
+      if (!name) { toast('اكتب اسم المحافظة'); return; }
+      var patch = {
+        name: name,
+        price: Math.max(0, Number(q('#z-price').value) || 0),
+        eta: q('#z-eta').value.trim(),
+        note: q('#z-note').value.trim()
+      };
+      if (isNew) {
+        patch.id = 'z' + Date.now().toString(36);
+        D.shipping.push(patch);
+        commit('تمت إضافة المحافظة');
+      } else {
+        var i = D.shipping.findIndex(function (x) { return x.id === id; });
+        if (i > -1) D.shipping[i] = Object.assign({}, D.shipping[i], patch);
+        commit('تم تعديل المحافظة');
+      }
+      closeModal();
+    });
+  }
+
+  /* ---------- التقييمات ---------- */
+  function renderReviews() {
+    var box = q('[data-r-list]');
+    q('[data-r-count]').textContent = '(' + D.reviews.length + ' تقييم)';
+    if (!D.reviews.length) { box.innerHTML = '<div class="empty">مفيش تقييمات. ضيف تقييم من الزرار فوق.</div>'; return; }
+    box.innerHTML = D.reviews.map(function (r) {
+      var prod = r.product ? Z.product(r.product) : null;
+      return '<div class="row' + (r.active === false ? ' off' : '') + '" data-rid="' + Z.esc(r.id) + '">' +
+        '<div style="width:56px;height:56px;border-radius:10px;background:var(--brass-3);display:grid;place-items:center;font-weight:700">' + r.stars + '★</div>' +
+        '<div><b>' + Z.esc(r.name) + (r.active === false ? '<span class="pill">موقوف</span>' : '') + '</b>' +
+          '<small>' + Z.esc(r.date || '') + ' · ' + (prod ? Z.esc(prod.name) : 'تقييم عام') + '</small>' +
+          '<small>' + Z.esc(r.text).slice(0, 70) + '</small></div>' +
+        '<div class="row-tools">' +
+          '<button class="mini' + (r.active === false ? '' : ' on') + '" data-rtoggle aria-label="تفعيل أو إيقاف">' + (r.active === false ? '⏸' : '✓') + '</button>' +
+          '<button class="mini" data-redit aria-label="تعديل">✎</button>' +
+          '<button class="mini danger" data-rdel aria-label="مسح">✕</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function reviewModal(id) {
+    var isNew = !id;
+    var r = isNew ? { id: '', name: '', date: '', stars: 5, product: '', text: '', active: true }
+      : D.reviews.filter(function (x) { return x.id === id; })[0];
+    if (!r) return;
+    openModal(
+      '<div class="modal-head"><h3>' + (isNew ? 'تقييم جديد' : 'تعديل تقييم') + '</h3>' +
+        '<button class="icon-btn" type="button" data-close aria-label="قفل">✕</button></div>' +
+      '<div class="modal-grid two">' +
+        '<div class="field"><label for="r-name">اسم العميل</label><input id="r-name" type="text" value="' + Z.esc(r.name) + '" placeholder="مثال: منة ع."></div>' +
+        '<div class="field"><label for="r-date">التاريخ (زي ما يظهر)</label><input id="r-date" type="text" value="' + Z.esc(r.date) + '" placeholder="مثال: نوفمبر ٢٠٢٦"></div>' +
+        '<div class="field"><label for="r-stars">النجوم</label><select id="r-stars">' + [5, 4, 3, 2, 1].map(function (n) {
+          return '<option value="' + n + '"' + (Number(r.stars) === n ? ' selected' : '') + '>' + n + ' من 5</option>';
+        }).join('') + '</select></div>' +
+        '<div class="field"><label for="r-prod">على منتج معين؟</label><select id="r-prod"><option value="">تقييم عام على المحل</option>' +
+          D.products.map(function (x) { return '<option value="' + Z.esc(x.slug) + '"' + (r.product === x.slug ? ' selected' : '') + '>' + Z.esc(x.name) + '</option>'; }).join('') +
+        '</select></div>' +
+      '</div>' +
+      '<div class="field"><label for="r-text">نص التقييم</label><textarea id="r-text" rows="4">' + Z.esc(r.text) + '</textarea></div>' +
+      '<label class="switch"><input id="r-active" type="checkbox"' + (r.active === false ? '' : ' checked') + '> ظاهر في الموقع</label>' +
+      '<div class="modal-foot"><button class="btn btn-ghost" type="button" data-close>إلغاء</button>' +
+        '<button class="btn btn-primary" type="button" id="r-save">حفظ التقييم</button></div>'
+    );
+    q('#r-save').addEventListener('click', function () {
+      var name = q('#r-name').value.trim();
+      var text = q('#r-text').value.trim();
+      if (!name || !text) { toast('اكتب الاسم ونص التقييم'); return; }
+      var patch = {
+        name: name, text: text,
+        date: q('#r-date').value.trim(),
+        stars: Number(q('#r-stars').value) || 5,
+        product: q('#r-prod').value,
+        active: q('#r-active').checked
+      };
+      if (isNew) {
+        patch.id = 'rv' + Date.now().toString(36);
+        D.reviews.push(patch);
+        commit('تمت إضافة التقييم');
+      } else {
+        var i = D.reviews.findIndex(function (x) { return x.id === id; });
+        if (i > -1) D.reviews[i] = Object.assign({}, D.reviews[i], patch);
+        commit('تم تعديل التقييم');
+      }
+      closeModal();
+    });
+  }
+
   /* ---------- الإعدادات ---------- */
   function fillSettings() {
     var s = D.settings;
@@ -366,7 +535,10 @@
       settings: Object.assign({}, D.settings, { adminPassword: undefined }),
       categories: D.categories,
       products: D.products,
-      offers: D.offers
+      offers: D.offers,
+      shipping: D.shipping,
+      audiences: D.audiences,
+      reviews: D.reviews
     };
     var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     var a = document.createElement('a');
@@ -388,7 +560,15 @@
       if (!parsed || !Array.isArray(parsed.products)) { toast('الملف مش نسخة من بيانات زينة'); return; }
       if (!window.confirm('الاستيراد هيمسح البيانات الحالية ويحل محلها. تكمل؟')) return;
       parsed.settings = Object.assign({}, parsed.settings, {adminPassword: D.settings.adminPassword});
-      D = Z.save({ settings: parsed.settings, categories: parsed.categories, products: parsed.products, offers: parsed.offers });
+      D = Z.save({
+        settings: parsed.settings,
+        categories: parsed.categories,
+        products: parsed.products,
+        offers: parsed.offers,
+        shipping: parsed.shipping || D.shipping,
+        audiences: parsed.audiences || D.audiences,
+        reviews: parsed.reviews || D.reviews
+      });
       renderAll();
       toast('تم استيراد النسخة');
     };
@@ -400,6 +580,8 @@
     renderProducts();
     renderCats();
     renderOffers();
+    renderShipping();
+    renderReviews();
     fillSettings();
   }
 
@@ -443,6 +625,41 @@
     q('#pAdd').addEventListener('click', function () { productModal(null); });
     q('#cAdd').addEventListener('click', function () { catModal(null); });
     q('#oAdd').addEventListener('click', function () { offerModal(null); });
+    q('#sAddZone').addEventListener('click', function () { zoneModal(null); });
+    q('#rAdd').addEventListener('click', function () { reviewModal(null); });
+
+    q('[data-s-list]').addEventListener('click', function (e) {
+      var btn = e.target.closest('button');
+      var row = e.target.closest('.row');
+      if (!btn || !row) return;
+      var id = row.getAttribute('data-zid');
+      var z = D.shipping.filter(function (x) { return x.id === id; })[0];
+      if (!z) return;
+      if (btn.hasAttribute('data-zedit')) zoneModal(id);
+      else if (btn.hasAttribute('data-zdel')) {
+        if (window.confirm('تمسح محافظة "' + z.name + '"؟')) {
+          D.shipping = D.shipping.filter(function (x) { return x.id !== id; });
+          commit('تم مسح المحافظة');
+        }
+      }
+    });
+
+    q('[data-r-list]').addEventListener('click', function (e) {
+      var btn = e.target.closest('button');
+      var row = e.target.closest('.row');
+      if (!btn || !row) return;
+      var id = row.getAttribute('data-rid');
+      var r = D.reviews.filter(function (x) { return x.id === id; })[0];
+      if (!r) return;
+      if (btn.hasAttribute('data-redit')) reviewModal(id);
+      else if (btn.hasAttribute('data-rtoggle')) { r.active = r.active === false; commit(r.active ? 'التقييم رجع ظاهر' : 'التقييم اتوقف'); }
+      else if (btn.hasAttribute('data-rdel')) {
+        if (window.confirm('تمسح تقييم "' + r.name + '"؟')) {
+          D.reviews = D.reviews.filter(function (x) { return x.id !== id; });
+          commit('تم مسح التقييم');
+        }
+      }
+    });
 
     q('[data-p-list]').addEventListener('click', function (e) {
       var btn = e.target.closest('button');

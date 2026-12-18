@@ -20,21 +20,40 @@ window.ZEINA_DEFAULTS = {
     { id: 'eid',     name: 'عيد',    order: 6, note: 'كحك وهدايا العيد' }
   ],
   products: [
-    { slug: 'milad-balloons', name: 'توزيعة ميلاد بالبالونات', cat: 'milad', price: 320, order: 1, active: true, image: 'assets/img/milad-balloons.svg', meta: '١٢ علبة صغيرة + ٦ بالونات', desc: 'توزيعة ميلاد جاهزة للضيوف: ١٢ علبة صغيرة الحجم فيها حلوى، ومعاها ٦ بالونات بنفس اللون. بتتجهز بلون واحد أو لونين على ذوقك.' },
-    { slug: 'milad-box', name: 'صندوق هدايا ميلاد', cat: 'milad', price: 450, oldPrice: 520, order: 2, active: true, image: 'assets/img/milad-box.svg', meta: 'صندوق كبير + كارت إهداء', desc: 'صندوق هدايا كبير للميلاد فيه علبة حلوى، شمعة، وكارت إهداء باسم صاحب العيد. التغليف بلون الصندوق نفسه والشريطة بتتاختار عند الطلب.' },
-    { slug: 'milad-bag', name: 'شنطة توزيعات ميلاد', cat: 'milad', price: 280, order: 3, active: true, image: 'assets/img/milad-bag.svg', meta: '١٠ شنط ورقية + حلوى', desc: '١٠ شنط ورقية صغيرة فيها حلوى وألعاب بسيطة، مناسبة لأعياد الميلاد اللي فيها أطفال كتير. في اختيار للأولاد والبنات.' },
-    { slug: 'sebou-tray', name: 'توزيعة سبوع ذهبي', cat: 'sebou', price: 380, order: 1, active: true, image: 'assets/img/sebou-tray.svg', meta: 'صينية كبيرة + ٢٤ قطعة', desc: 'صينية توزيعات للسبوع بتتقدم للضيوف، ٢٤ قطعة حلويات صغيرة بتترتب في صينية واحدة بلونين ذهبي وأبيض.' },
-    { slug: 'sebou-stack', name: 'علبة سبوع بالشوكولاتة', cat: 'sebou', price: 300, order: 2, active: true, image: 'assets/img/sebou-stack.svg', meta: '٣ علب مركبة + شوكولاتة', desc: 'ثلاث علب مركبة فوق بعض فيها شوكولاتة وقطع حلوى، الشريطة بتتكتب عليها اسم البيبي. بتوصل جاهزة للتقديم.' },
-    { slug: 'farah-bouquet', name: 'بوكيه ورد صناعي', cat: 'farah', price: 420, order: 1, active: true, image: 'assets/img/farah-bouquet.svg', meta: 'ورد صناعي + تغليف حرير', desc: 'بوكيه ورد صناعي بتغليف حرير، بيفضل مع العروسة كتذكار بعد الفرح. بيتجهز بألوان البوكيه المتفق عليها مع القاعة.' },
-    { slug: 'farah-box', name: 'علبة هدية عروسة', cat: 'farah', price: 650, order: 2, active: true, image: 'assets/img/farah-box.svg', meta: 'صندوق كبير + شمع وهدايا', desc: 'صندوق هدية كبير للعروسة فيه شمع معطر، إطار صور، وكارت مكتوب. التغليف بلون واحد هادي والشريطة ذهبي.' },
-    { slug: 'farah-bag', name: 'توزيعة كتب كتاب', cat: 'farah', price: 350, order: 3, active: true, image: 'assets/img/farah-bag.svg', meta: '٢٠ شنطة صغيرة', desc: '٢٠ شنطة توزيعات صغيرة للضيوف في كتب الكتاب، فيها حلوى وميدالية صغيرة. بتتجهز بلون فستان العروسة.' },
-    { slug: 'takharoj-cap', name: 'توزيعة تخرج بالكاب', cat: 'takharoj', price: 300, order: 1, active: true, image: 'assets/img/takharoj-cap.svg', meta: '١٢ علبة + كاب صغير', desc: 'توزيعة تخرج على شكل كاب، ١٢ علبة صغيرة فيها حلوى، وبتتكتب عليها سنة التخرج. مناسبة لكل الكليات.' },
-    { slug: 'takharoj-stack', name: 'علبة تخرج بالاسم', cat: 'takharoj', price: 390, order: 2, active: true, image: 'assets/img/takharoj-stack.svg', meta: 'علبة مركبة + اسم مطبوع', desc: 'علبة تخرج مركبة، الاسم والكلية بيتطبعوا على الغلاف. بتتجهز في يومين بعد تأكيد الاسم.' },
-    { slug: 'ramadan-lantern', name: 'فانوس رمضان توزيعة', cat: 'ramadan', price: 220, order: 1, active: true, image: 'assets/img/ramadan-lantern.svg', meta: '١٢ فانوس صغير + حلوى', desc: '١٢ فانوس رمضان صغير فيهم حلوى، بيتعلقوا أو بيتحطوا على السفرة. التوزيعة بتتجمع في علبة واحدة.' },
-    { slug: 'ramadan-tray', name: 'صينية رمضان بالتمر', cat: 'ramadan', price: 340, order: 2, active: true, image: 'assets/img/ramadan-tray.svg', meta: 'صينية + تمر ومكسرات', desc: 'صينية رمضان بتتقدم على السفرة، فيها تمر ومكسرات وقطع حلوى مرصوصة. بتتجهز قبل المغرب في نفس اليوم لو الطلب قبل ١٢ظ.' },
-    { slug: 'ramadan-candle', name: 'شمعة رمضان معطرة', cat: 'ramadan', price: 260, order: 3, active: true, image: 'assets/img/ramadan-candle.svg', meta: 'شمعة كبيرة + كارت', desc: 'شمعة معطرة بريحة العود في برطمان، بتتقدم كهدية رمضان للجيران والأهل، معاها كارت صغير.' },
-    { slug: 'eid-bag', name: 'توزيعة عيد للأطفال', cat: 'eid', price: 240, order: 1, active: true, image: 'assets/img/eid-bag.svg', meta: '١٠ شنط + حلوى العيد', desc: '١٠ شنط توزيعات للعيد فيها حلوى وكحك صغير وألعاب بسيطة، مخصوصة للأطفال في العيلة والجيران.' },
-    { slug: 'eid-box', name: 'علبة عيد فخمة', cat: 'eid', price: 480, order: 2, active: true, image: 'assets/img/eid-box.svg', meta: 'صندوق كبير + كحك', desc: 'صندوق عيد فخم فيه كحك وبيتي فور، بيتقدم كهدية للعيلة الكبيرة. التغليف بلون الصندوق والشريطة ذهبي.' }
+    { slug: 'milad-balloons', name: 'توزيعة ميلاد بالبالونات', cat: 'milad', audience: ['kids', 'guests'], price: 320, order: 1, active: true, image: 'assets/img/milad-balloons.svg', meta: '١٢ علبة صغيرة + ٦ بالونات', desc: 'توزيعة ميلاد جاهزة للضيوف: ١٢ علبة صغيرة الحجم فيها حلوى، ومعاها ٦ بالونات بنفس اللون. بتتجهز بلون واحد أو لونين على ذوقك.' },
+    { slug: 'milad-box', name: 'صندوق هدايا ميلاد', cat: 'milad', audience: ['kids'], price: 450, oldPrice: 520, order: 2, active: true, image: 'assets/img/milad-box.svg', meta: 'صندوق كبير + كارت إهداء', desc: 'صندوق هدايا كبير للميلاد فيه علبة حلوى، شمعة، وكارت إهداء باسم صاحب العيد. التغليف بلون الصندوق نفسه والشريطة بتتاختار عند الطلب.' },
+    { slug: 'milad-bag', name: 'شنطة توزيعات ميلاد', cat: 'milad', audience: ['kids', 'guests'], price: 280, order: 3, active: true, image: 'assets/img/milad-bag.svg', meta: '١٠ شنط ورقية + حلوى', desc: '١٠ شنط ورقية صغيرة فيها حلوى وألعاب بسيطة، مناسبة لأعياد الميلاد اللي فيها أطفال كتير. في اختيار للأولاد والبنات.' },
+    { slug: 'sebou-tray', name: 'توزيعة سبوع ذهبي', cat: 'sebou', audience: ['home'], price: 380, order: 1, active: true, image: 'assets/img/sebou-tray.svg', meta: 'صينية كبيرة + ٢٤ قطعة', desc: 'صينية توزيعات للسبوع بتتقدم للضيوف، ٢٤ قطعة حلويات صغيرة بتترتب في صينية واحدة بلونين ذهبي وأبيض.' },
+    { slug: 'sebou-stack', name: 'علبة سبوع بالشوكولاتة', cat: 'sebou', audience: ['home'], price: 300, order: 2, active: true, image: 'assets/img/sebou-stack.svg', meta: '٣ علب مركبة + شوكولاتة', desc: 'ثلاث علب مركبة فوق بعض فيها شوكولاتة وقطع حلوى، الشريطة بتتكتب عليها اسم البيبي. بتوصل جاهزة للتقديم.' },
+    { slug: 'farah-bouquet', name: 'بوكيه ورد صناعي', cat: 'farah', audience: ['bride'], price: 420, order: 1, active: true, image: 'assets/img/farah-bouquet.svg', meta: 'ورد صناعي + تغليف حرير', desc: 'بوكيه ورد صناعي بتغليف حرير، بيفضل مع العروسة كتذكار بعد الفرح. بيتجهز بألوان البوكيه المتفق عليها مع القاعة.' },
+    { slug: 'farah-box', name: 'علبة هدية عروسة', cat: 'farah', audience: ['bride'], price: 650, order: 2, active: true, image: 'assets/img/farah-box.svg', meta: 'صندوق كبير + شمع وهدايا', desc: 'صندوق هدية كبير للعروسة فيه شمع معطر، إطار صور، وكارت مكتوب. التغليف بلون واحد هادي والشريطة ذهبي.' },
+    { slug: 'farah-bag', name: 'توزيعة كتب كتاب', cat: 'farah', audience: ['guests'], price: 350, order: 3, active: true, image: 'assets/img/farah-bag.svg', meta: '٢٠ شنطة صغيرة', desc: '٢٠ شنطة توزيعات صغيرة للضيوف في كتب الكتاب، فيها حلوى وميدالية صغيرة. بتتجهز بلون فستان العروسة.' },
+    { slug: 'takharoj-cap', name: 'توزيعة تخرج بالكاب', cat: 'takharoj', audience: ['grad'], price: 300, order: 1, active: true, image: 'assets/img/takharoj-cap.svg', meta: '١٢ علبة + كاب صغير', desc: 'توزيعة تخرج على شكل كاب، ١٢ علبة صغيرة فيها حلوى، وبتتكتب عليها سنة التخرج. مناسبة لكل الكليات.' },
+    { slug: 'takharoj-stack', name: 'علبة تخرج بالاسم', cat: 'takharoj', audience: ['grad'], price: 390, order: 2, active: true, image: 'assets/img/takharoj-stack.svg', meta: 'علبة مركبة + اسم مطبوع', desc: 'علبة تخرج مركبة، الاسم والكلية بيتطبعوا على الغلاف. بتتجهز في يومين بعد تأكيد الاسم.' },
+    { slug: 'ramadan-lantern', name: 'فانوس رمضان توزيعة', cat: 'ramadan', audience: ['home', 'guests'], price: 220, order: 1, active: true, image: 'assets/img/ramadan-lantern.svg', meta: '١٢ فانوس صغير + حلوى', desc: '١٢ فانوس رمضان صغير فيهم حلوى، بيتعلقوا أو بيتحطوا على السفرة. التوزيعة بتتجمع في علبة واحدة.' },
+    { slug: 'ramadan-tray', name: 'صينية رمضان بالتمر', cat: 'ramadan', audience: ['home'], price: 340, order: 2, active: true, image: 'assets/img/ramadan-tray.svg', meta: 'صينية + تمر ومكسرات', desc: 'صينية رمضان بتتقدم على السفرة، فيها تمر ومكسرات وقطع حلوى مرصوصة. بتتجهز قبل المغرب في نفس اليوم لو الطلب قبل ١٢ظ.' },
+    { slug: 'ramadan-candle', name: 'شمعة رمضان معطرة', cat: 'ramadan', audience: ['home', 'guests'], price: 260, order: 3, active: true, image: 'assets/img/ramadan-candle.svg', meta: 'شمعة كبيرة + كارت', desc: 'شمعة معطرة بريحة العود في برطمان، بتتقدم كهدية رمضان للجيران والأهل، معاها كارت صغير.' },
+    { slug: 'eid-bag', name: 'توزيعة عيد للأطفال', cat: 'eid', audience: ['kids', 'guests'], price: 240, order: 1, active: true, image: 'assets/img/eid-bag.svg', meta: '١٠ شنط + حلوى العيد', desc: '١٠ شنط توزيعات للعيد فيها حلوى وكحك صغير وألعاب بسيطة، مخصوصة للأطفال في العيلة والجيران.' },
+    { slug: 'eid-box', name: 'علبة عيد فخمة', cat: 'eid', audience: ['home', 'guests'], price: 480, order: 2, active: true, image: 'assets/img/eid-box.svg', meta: 'صندوق كبير + كحك', desc: 'صندوق عيد فخم فيه كحك وبيتي فور، بيتقدم كهدية للعيلة الكبيرة. التغليف بلون الصندوق والشريطة ذهبي.' },
+    { slug: 'box-farah-kamel', name: 'بوكس العروسة الكامل', cat: 'farah', audience: ['bride'], price: 890, order: 4, active: true, image: 'assets/img/farah-box.svg', meta: 'صندوق هدية + بوكيه ورد', desc: 'البوكس الكامل للعروسة: صندوق الهدية الكبير مع بوكيه الورد الصناعي، بيتجهزوا سوا في علبة واحدة بسعر أقل من إنك تطلبهم لوحدهم. التغليف والشريطة على حسابنا.', bundle: [{ slug: 'farah-box', qty: 1 }, { slug: 'farah-bouquet', qty: 1 }] },
+  ],
+  shipping: [
+    { id: 'cairo', name: 'القاهرة', price: 60, eta: '١–٢ يوم عمل', note: 'توصيل لحد باب البيت داخل القاهرة' },
+    { id: 'giza',  name: 'الجيزة',  price: 70, eta: '٢–٣ أيام عمل', note: 'التوصيل بيتأكد على واتساب حسب المنطقة' },
+    { id: 'alex',  name: 'الإسكندرية', price: 95, eta: '٢–٣ أيام عمل', note: 'شحن خارج القاهرة' },
+    { id: 'other', name: 'باقي المحافظات', price: 120, eta: '٣–٥ أيام عمل', note: 'شحن لباقي المحافظات، ويتأكد قبل التجهيز' }
+  ],
+  audiences: [
+    { id: 'kids',   name: 'طفل' },
+    { id: 'bride',  name: 'عروسة' },
+    { id: 'grad',   name: 'خريج' },
+    { id: 'home',   name: 'حد في البيت' },
+    { id: 'guests', name: 'ضيوف وجيران' }
+  ],
+  reviews: [
+    { id: 'rv1', name: 'منة ع.', date: 'نوفمبر ٢٠٢٦', stars: 5, product: 'milad-box', active: true, text: 'الصندوق وصل زي الصورة بالظبط، والتغليف أحلى من اللي شوفته في المحل. جربت أطلب تاني لنفس المناسبة.' },
+    { id: 'rv2', name: 'أحمد س.', date: 'أكتوبر ٢٠٢٦', stars: 5, product: '', active: true, text: 'طلبت توزيعات سبوع لـ٢٤ قطعة، اتجهزت في يومين والضيوف سألوا منين جبتها.' },
+    { id: 'rv3', name: 'سارة م.', date: 'سبتمبر ٢٠٢٦', stars: 4, product: 'takharoj-stack', active: true, text: 'الاسم طلع مظبوط والخط واضح. كان نفسي الشريطة تبقى بلون تاني، وعدّلوه على واتساب قبل التجهيز.' }
   ],
   offers: [
     { id: 'of-milad', type: 'category', targetId: 'milad', value: 10, active: true, note: 'خصم ١٠٪ على كل توزيعات الميلاد' },

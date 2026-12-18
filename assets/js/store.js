@@ -2,6 +2,7 @@
 (function () {
   var DATA_KEY = 'zeina.data.v1';
   var CART_KEY = 'zeina.cart.v1';
+  var GIFT_KEY = 'zeina.gift.v1';
   var state = null;
 
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -31,11 +32,31 @@
         active: p.active !== false,
         image: /^(?:assets\/img\/[a-z0-9-]+\.svg|data:image\/jpeg;base64,[a-z0-9+/=]+)$/i.test(String(p.image || '')) ? p.image : '',
         meta: String(p.meta || ''),
-        desc: String(p.desc || '')
+        desc: String(p.desc || ''),
+        audience: Array.isArray(p.audience) ? p.audience.map(String) : [],
+        bundle: Array.isArray(p.bundle) ? p.bundle.filter(function (b) { return b && b.slug && Number(b.qty) > 0; })
+          .map(function (b) { return { slug: String(b.slug), qty: Math.max(1, Math.min(99, Number(b.qty) || 1)) }; }) : []
       };
     }).sort(byOrder);
     out.offers = out.offers.map(function (o, i) {
       return { id: String(o.id || ('o' + i + Date.now())), type: o.type || 'category', targetId: o.targetId || 'all', value: Number(o.value) || 0, active: o.active !== false, note: o.note || '' };
+    });
+    out.shipping = (Array.isArray(d.shipping) ? d.shipping : base.shipping).map(function (z, i) {
+      return { id: String(z.id || ('z' + i)), name: String(z.name || 'محافظة'), price: Math.max(0, Number(z.price) || 0), eta: String(z.eta || ''), note: String(z.note || '') };
+    });
+    out.audiences = (Array.isArray(d.audiences) ? d.audiences : base.audiences).map(function (a, i) {
+      return { id: String(a.id || ('a' + i)), name: String(a.name || 'مستلم') };
+    });
+    out.reviews = (Array.isArray(d.reviews) ? d.reviews : base.reviews).map(function (r, i) {
+      return {
+        id: String(r.id || ('rv' + i + Date.now())),
+        name: String(r.name || 'عميل'),
+        date: String(r.date || ''),
+        stars: Math.max(1, Math.min(5, Number(r.stars) || 5)),
+        product: String(r.product || ''),
+        text: String(r.text || ''),
+        active: r.active !== false
+      };
     });
     return out;
   }
@@ -104,6 +125,53 @@
 
   function product(slug) {
     return data().products.filter(function (p) { return p.slug === slug; })[0] || null;
+  }
+
+  /* ------- الشحن والمستلمين والتقييمات ------- */
+  function zones() {
+    return data().shipping.filter(function (z) { return z.active !== false; });
+  }
+  function zone(id) {
+    return zones().filter(function (z) { return z.id === id; })[0] || null;
+  }
+  function bundleSum(p) {
+    if (!p || !p.bundle || !p.bundle.length) return 0;
+    return p.bundle.reduce(function (sum, b) {
+      var c = product(b.slug);
+      return sum + (c ? c.price * b.qty : 0);
+    }, 0);
+  }
+  function bundleItems(p) {
+    if (!p || !p.bundle || !p.bundle.length) return [];
+    return p.bundle.map(function (b) {
+      var c = product(b.slug);
+      return c ? { product: c, qty: b.qty } : null;
+    }).filter(Boolean);
+  }
+  function reviewList(slug) {
+    return data().reviews.filter(function (r) {
+      if (r.active === false) return false;
+      if (!slug) return true;
+      return !r.product || r.product === slug;
+    });
+  }
+
+  /* ------- تفاصيل الهدية (بتفضل محفوظة بين الصفحات) ------- */
+  var GIFT_FIELDS = ['wrap', 'card', 'sender', 'recipient', 'recipientPhone', 'date', 'area', 'zone', 'note'];
+  function giftDetails() {
+    var g = {};
+    try { g = JSON.parse(localStorage.getItem(GIFT_KEY) || '{}') || {}; } catch (e) { g = {}; }
+    var out = {};
+    GIFT_FIELDS.forEach(function (k) { out[k] = typeof g[k] === 'string' ? g[k] : ''; });
+    return out;
+  }
+  function setGift(patch) {
+    var g = giftDetails();
+    Object.keys(patch || {}).forEach(function (k) {
+      if (GIFT_FIELDS.indexOf(k) > -1) g[k] = String(patch[k] == null ? '' : patch[k]);
+    });
+    try { localStorage.setItem(GIFT_KEY, JSON.stringify(g)); } catch (e) {}
+    return g;
   }
 
   function products(opts) {
@@ -180,8 +248,15 @@
       }
     });
     gift = Math.max(gift, categoryGift);
+    var g = giftDetails();
+    var shipZone = g.zone ? zone(g.zone) : null;
+    var shipping = shipZone ? shipZone.price : 0;
     var count = lines.reduce(function (s, l) { return s + l.qty; }, 0);
-    return { lines: lines, subtotal: subtotal, gift: Math.round(gift), total: Math.max(0, Math.round(subtotal - gift)), count: count };
+    var afterGift = Math.max(0, Math.round(subtotal - gift));
+    return {
+      lines: lines, subtotal: subtotal, gift: Math.round(gift), shipping: shipping,
+      zone: shipZone, total: afterGift + shipping, count: count
+    };
   }
 
   function waUrl(text) {
@@ -193,6 +268,8 @@
     data: data, save: save, reset: reset, esc: esc, money: money,
     catName: catName, product: product, products: products, priceOf: priceOf,
     activeOffers: activeOffers, summary: summary, waUrl: waUrl,
+    zones: zones, zone: zone, bundleSum: bundleSum, bundleItems: bundleItems, reviews: reviewList,
+    gift: giftDetails, setGift: setGift,
     cart: { read: readCart, add: addToCart, setQty: setQty, remove: removeFromCart, clear: clearCart, count: cartCount }
   };
 })();

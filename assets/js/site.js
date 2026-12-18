@@ -35,9 +35,10 @@
   /* ---------- كروت ---------- */
   function cardHTML(p) {
     var pr = Z.priceOf(p);
+    var bSum = Z.bundleSum(p);
     var img = p.image || 'assets/img/farah-box.svg';
-    var oldP = (p.oldPrice && p.oldPrice > pr.final) ? p.oldPrice : (pr.off > 0 ? pr.base : 0);
-    var badge = pr.pct > 0 ? '<span class="badge">-' + pr.pct + '٪</span>' : (oldP > 0 ? '<span class="badge gold">عرض</span>' : '');
+    var oldP = (p.oldPrice && p.oldPrice > pr.final) ? p.oldPrice : (bSum > pr.final ? bSum : (pr.off > 0 ? pr.base : 0));
+    var badge = (p.bundle && p.bundle.length) ? '<span class="badge gold">باكدج</span>' : (pr.pct > 0 ? '<span class="badge">-' + pr.pct + '٪</span>' : (oldP > 0 ? '<span class="badge gold">عرض</span>' : ''));
     var url = 'product.html?p=' + encodeURIComponent(p.slug);
     return '<article class="card">' +
       '<div class="card-media">' + badge +
@@ -67,7 +68,6 @@
   }
 
   /* ---------- السلة ---------- */
-  var giftDetails = {wrap:'', card:'', recipient:'', date:'', area:'', note:''};
   var giftOpen = false;
   function minDate() {
     var parts = new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
@@ -75,16 +75,35 @@
     return m.year + '-' + m.month + '-' + m.day;
   }
   function giftPanel() {
-    function f(key,label,type,max) {
-      return '<label class="field">' + label + '<input data-gift="' + key + '" type="' + type + '" maxlength="' + max + '" value="' + Z.esc(giftDetails[key]) + '"' + (type === 'date' ? ' min="' + minDate() + '"' : '') + '></label>';
+    var g = Z.gift();
+    function f(key,label,type,max,ph) {
+      return '<label class="field">' + label + '<input data-gift="' + key + '" type="' + type + '" maxlength="' + max + '" placeholder="' + Z.esc(ph || '') + '" value="' + Z.esc(g[key]) + '"' + (type === 'date' ? ' min="' + minDate() + '"' : '') + '></label>';
     }
     var wraps = [['','بدون اختيار'],['gift','تغليف هدية'],['simple','تغليف بسيط للتوزيعات']];
-    return '<details id="giftOptions" class="gift-panel"' + (giftOpen ? ' open' : '') + '><summary>تغليف، كارت إهداء وميعاد التوصيل (اختياري)</summary><div class="gift-fields">' +
-      '<label class="field">التغليف<select data-gift="wrap">' + wraps.map(function(w){return '<option value="' + w[0] + '"' + (giftDetails.wrap === w[0] ? ' selected' : '') + '>' + w[1] + '</option>';}).join('') + '</select></label>' +
-      f('recipient','اسم صاحب الهدية','text',50) +
-      '<label class="field">رسالة كارت الإهداء<textarea data-gift="card" rows="2" maxlength="160">' + Z.esc(giftDetails.card) + '</textarea></label>' +
-      f('date','يوم التوصيل المطلوب','date',10) + f('area','المنطقة داخل القاهرة','text',60) + f('note','ملاحظات: اللون أو تفاصيل الاستلام','text',120) +
-      '<p class="form-note">اليوم ده طلب مبدئي، والميعاد ورسوم التوصيل بيتأكدوا على واتساب. من غير كتابة العنوان الكامل هنا.</p></div></details>';
+    return '<details id="giftOptions" class="gift-panel"' + (giftOpen ? ' open' : '') + '><summary>بيانات الهدية: المرسل والمستلم وكارت الإهداء</summary><div class="gift-fields">' +
+      f('sender','اسم المرسل (إنت)','text',50,'مثال: محمد') +
+      f('recipient','اسم المستلم','text',50,'مثال: منة') +
+      f('recipientPhone','تليفون المستلم (اختياري)','tel',20,'01xxxxxxxxx') +
+      '<label class="field">التغليف<select data-gift="wrap">' + wraps.map(function(w){return '<option value="' + w[0] + '"' + (g.wrap === w[0] ? ' selected' : '') + '>' + w[1] + '</option>';}).join('') + '</select></label>' +
+      '<label class="field">رسالة كارت الإهداء<textarea data-gift="card" rows="2" maxlength="160" placeholder="الرسالة اللي هتتكتب على الكارت">' + Z.esc(g.card) + '</textarea></label>' +
+      f('date','يوم التوصيل المطلوب','date',10) + f('area','المنطقة داخل المحافظة','text',60) + f('note','ملاحظات: اللون أو تفاصيل الاستلام','text',120) +
+      '<p class="form-note">اليوم ده طلب مبدئي، والميعاد بيتأكد على واتساب. من غير كتابة العنوان الكامل هنا.</p></div></details>';
+  }
+  function zonePanel() {
+    var g = Z.gift();
+    var list = Z.zones();
+    var has = list.some(function (z) { return z.id === g.zone; });
+    return '<div class="zone-pick">' +
+      '<label class="field">محافظة التوصيل<select data-zone>' +
+        '<option value=""' + (has ? '' : ' selected') + '>اختار المحافظة</option>' +
+        list.map(function (z) {
+          return '<option value="' + Z.esc(z.id) + '"' + (g.zone === z.id ? ' selected' : '') + '>' + Z.esc(z.name) + ' — ' + Z.money(z.price) + '</option>';
+        }).join('') +
+      '</select></label>' +
+      '<p class="form-note">' + (has
+        ? 'التوصيل لـ' + Z.esc(Z.zone(g.zone).name) + ' (' + Z.esc(Z.zone(g.zone).eta) + ') بيتحسب في الإجمالي.'
+        : 'اختار المحافظة عشان رسوم التوصيل تتحسب في الإجمالي وفي رسالة الواتساب.') + '</p>' +
+    '</div>';
   }
   function cartBadge() {
     var n = Z.cart.count(), el = q('#cartCount');
@@ -95,13 +114,15 @@
 
   function orderText() {
     var s = Z.summary();
+    var g = Z.gift();
     var lines = s.lines.map(function (l) { return '• ' + l.product.name + ' × ' + l.qty + ' = ' + Z.money(l.total); });
     var t = 'السلام عليكم، عايز أطلب من زينة:' + '\n' + lines.join('\n') + '\n';
     if (s.gift > 0) t += 'هدية (اشتري ٢ والتالت هدية): -' + Z.money(s.gift) + '\n';
+    t += 'التوصيل' + (s.zone ? ' (' + s.zone.name + ' · ' + s.zone.eta + ')' : '') + ': ' + (s.zone ? Z.money(s.shipping) : 'المحافظة لسه مش محددة') + '\n';
     t += 'الإجمالي: ' + Z.money(s.total) + '\n';
-    var labels = {wrap:'التغليف',recipient:'اسم صاحب الهدية',card:'رسالة الكارت',date:'التاريخ المطلوب',area:'المنطقة',note:'ملاحظات'};
+    var labels = {sender:'المرسل',recipient:'المستلم',recipientPhone:'تليفون المستلم',wrap:'التغليف',card:'رسالة الكارت',date:'التاريخ المطلوب',area:'المنطقة',note:'ملاحظات'};
     Object.keys(labels).forEach(function(k){
-      if (giftDetails[k]) t += labels[k] + ': ' + (k === 'wrap' ? ({gift:'تغليف هدية',simple:'تغليف بسيط للتوزيعات'})[giftDetails[k]] : giftDetails[k]).trim() + '\n';
+      if (g[k]) t += labels[k] + ': ' + (k === 'wrap' ? ({gift:'تغليف هدية',simple:'تغليف بسيط للتوزيعات'})[g[k]] : g[k]).trim() + '\n';
     });
     t += 'يرجى تأكيد التوفر والميعاد ورسوم التوصيل.';
     return t;
@@ -129,15 +150,16 @@
           '<button type="button" data-inc="' + Z.esc(l.product.slug) + '" aria-label="زيادة الكمية">+</button>' +
         '</div>' +
       '</div>';
-    }).join('') + giftPanel() + '<a class="policy" href="delivery.html">التوصيل والاستبدال</a>';
+    }).join('') + zonePanel() + giftPanel() + '<a class="policy" href="delivery.html">التوصيل والاستبدال</a>';
     var panel = q('#giftOptions');
     panel.addEventListener('toggle', function(){ if (panel.isConnected) giftOpen = panel.open; });
     foot.innerHTML =
       '<div class="sum-row"><span>الإجمالي قبل الهدية</span><span>' + Z.money(s.subtotal) + '</span></div>' +
       (s.gift > 0 ? '<div class="sum-row gift"><span>هدية (اشتري ٢ والتالت هدية)</span><span>- ' + Z.money(s.gift) + '</span></div>' : '') +
+      '<div class="sum-row"><span>التوصيل' + (s.zone ? ' · ' + Z.esc(s.zone.name) : '') + '</span><span>' + (s.zone ? Z.money(s.shipping) : 'بيتحسب بعد اختيار المحافظة') + '</span></div>' +
       '<div class="sum-row total"><span>الإجمالي</span><span>' + Z.money(s.total) + '</span></div>' +
       '<button class="btn btn-wa btn-block" id="cartWa" type="button">اطلب على واتساب</button>' +
-      '<p class="drawer-note">الطلب بيتبعت رسالة واتساب فيها المنتجات والإجمالي، وبنأكد معاك قبل التجهيز.</p>';
+      '<p class="drawer-note">الطلب بيتبعت رسالة واتساب فيها المنتجات والتوصيل والإجمالي، وبنأكد معاك قبل التجهيز.</p>';
   }
 
   function openCart(open) {
@@ -179,7 +201,17 @@
 
   document.addEventListener('input', function (e) {
     var key = e.target && e.target.getAttribute('data-gift');
-    if (key && Object.hasOwn(giftDetails,key)) giftDetails[key] = e.target.value;
+    if (key) { var p = {}; p[key] = e.target.value; Z.setGift(p); }
+  });
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (!el) return;
+    if (el.hasAttribute('data-zone')) {
+      Z.setGift({ zone: el.value });
+      renderCart();
+    } else if (el.hasAttribute('data-gift')) {
+      var p = {}; p[el.getAttribute('data-gift')] = el.value; Z.setGift(p);
+    }
   });
 
   document.addEventListener('zeina:cart', function () {
@@ -307,11 +339,21 @@
     q('[data-pd-media]').innerHTML = '<img src="' + Z.esc(p.image || 'assets/img/farah-box.svg') + '" alt="' + Z.esc(p.name) + '">';
     q('[data-pd-cat]').textContent = Z.catName(p.cat);
     q('[data-pd-name]').textContent = p.name;
-    var oldP = (p.oldPrice && p.oldPrice > pr.final) ? p.oldPrice : (pr.off > 0 ? pr.base : 0);
+    var bSumTop = Z.bundleSum(p);
+    var oldP = (p.oldPrice && p.oldPrice > pr.final) ? p.oldPrice : (bSumTop > pr.final ? bSumTop : (pr.off > 0 ? pr.base : 0));
     q('[data-pd-price]').innerHTML = '<b>' + Z.money(pr.final) + '</b>' +
       (oldP > pr.final ? '<s>' + Z.money(oldP) + '</s>' : '') +
       (pr.pct > 0 ? '<span class="off">-' + pr.pct + '٪</span>' : '');
     q('[data-pd-desc]').textContent = p.desc || '';
+    var items = Z.bundleItems(p);
+    var bSum = Z.bundleSum(p);
+    if (items.length) {
+      q('[data-pd-desc]').insertAdjacentHTML('afterend',
+        '<div class="bundle-box"><b>الباكدج فيه:</b><ul>' + items.map(function (it) {
+          return '<li>' + Z.esc(it.product.name) + ' × ' + it.qty + '<span>' + Z.money(it.product.price * it.qty) + '</span></li>';
+        }).join('') + '</ul>' +
+        '<p class="bundle-save">لو طلبتهم لوحدهم: <s>' + Z.money(bSum) + '</s> — مع الباكدج بتوفر ' + Z.money(Math.max(0, bSum - pr.final)) + '</p></div>');
+    }
     if (p.meta) {
       var d = q('[data-pd-desc]');
       d.insertAdjacentHTML('beforebegin', '<p class="card-meta" style="font-size:13px;margin-top:-6px">' + Z.esc(p.meta) + '</p>');
@@ -340,6 +382,142 @@
       if (!others.length) others = Z.products({}).filter(function (x) { return x.slug !== p.slug; }).slice(0, 4);
       rel.innerHTML = others.map(cardHTML).join('');
     }
+    productGiftFields();
+    renderReviews(q('[data-pd-reviews]'), p.slug, 4);
+  }
+
+  /* ---------- هدية في دقيقة ---------- */
+  function giftQuiz() {
+    var form = q('#quizForm');
+    if (!form) return;
+    var out = q('#quizOut');
+    var audSel = q('[data-quiz="audience"]');
+    var catSel = q('[data-quiz="cat"]');
+    var budSel = q('[data-quiz="budget"]');
+
+    audSel.innerHTML = '<option value="">مش مهم</option>' + Z.data().audiences.map(function (a) {
+      return '<option value="' + Z.esc(a.id) + '">' + Z.esc(a.name) + '</option>';
+    }).join('');
+    catSel.innerHTML = '<option value="">أي مناسبة</option>' + Z.data().categories.map(function (c) {
+      return '<option value="' + Z.esc(c.id) + '">' + Z.esc(c.name) + '</option>';
+    }).join('');
+
+    /* الميزانية بتتحسب من أسعار المنتجات اللي في اللوحة */
+    var prices = Z.products({}).map(function (p) { return Z.priceOf(p).final; }).sort(function (a, b) { return a - b; });
+    var bands = [];
+    if (prices.length) {
+      var lo = prices[0], hi = prices[prices.length - 1];
+      var b1 = Math.round(prices[Math.floor((prices.length - 1) / 3)] / 10) * 10;
+      var b2 = Math.round(prices[Math.floor((prices.length - 1) * 2 / 3)] / 10) * 10;
+      if (b2 <= b1) b2 = b1 + 10;
+      bands = [
+        { id: 'b1', label: 'لحد ' + Z.money(b1), max: b1 },
+        { id: 'b2', label: Z.money(b1 + 1) + ' – ' + Z.money(b2), min: b1, max: b2 },
+        { id: 'b3', label: 'أكتر من ' + Z.money(b2), min: b2 }
+      ];
+      if (lo === hi) bands = [{ id: 'b1', label: 'أي ميزانية', min: null, max: null }];
+    }
+    budSel.innerHTML = '<option value="">أي ميزانية</option>' + bands.map(function (b) {
+      return '<option value="' + b.id + '">' + Z.esc(b.label) + '</option>';
+    }).join('');
+
+    function inBand(p, band) {
+      if (!band) return true;
+      var f = Z.priceOf(p).final;
+      if (band.min != null && f <= band.min) return false;
+      if (band.max != null && f > band.max) return false;
+      return true;
+    }
+
+    function run() {
+      var aud = audSel.value, cat = catSel.value;
+      var band = bands.filter(function (b) { return b.id === budSel.value; })[0] || null;
+      var list = Z.products({ cat: cat || 'all' }).filter(function (p) {
+        if (aud && (p.audience || []).indexOf(aud) < 0) return false;
+        return inBand(p, band);
+      });
+      var relaxed = '';
+      if (!list.length && aud) {
+        list = Z.products({ cat: cat || 'all' }).filter(function (p) { return inBand(p, band); });
+        relaxed = 'مفيش حاجة مناسبة للمستلم ده في الميزانية دي، فجبنالك أقرب اختيارات.';
+      }
+      if (!list.length && band) {
+        list = Z.products({ cat: cat || 'all' }).filter(function (p) { return !aud || (p.audience || []).indexOf(aud) > -1; });
+        relaxed = 'الميزانية دي ملهاش اختيار جاهز، فجبنالك أقرب حاجة في نفس المناسبة.';
+      }
+      if (!list.length) list = Z.products({}).slice(0, 3);
+
+      /* الباكدجات بتتقدّم لو ميزانيتها مناسبة */
+      list = list.slice().sort(function (a, b) {
+        var ab = a.bundle && a.bundle.length ? 0 : 1, bb = b.bundle && b.bundle.length ? 0 : 1;
+        if (ab !== bb) return ab - bb;
+        return Z.priceOf(a).final - Z.priceOf(b).final;
+      }).slice(0, 3);
+
+      out.innerHTML = (relaxed ? '<p class="form-note">' + Z.esc(relaxed) + '</p>' : '') +
+        '<div class="quiz-results">' + list.map(function (p) {
+          var pr = Z.priceOf(p);
+          var url = 'product.html?p=' + encodeURIComponent(p.slug);
+          return '<article class="quiz-card">' +
+            '<img src="' + Z.esc(p.image || 'assets/img/farah-box.svg') + '" alt="' + Z.esc(p.name) + '" loading="lazy">' +
+            '<div><b>' + Z.esc(p.name) + '</b>' +
+              (p.meta ? '<small>' + Z.esc(p.meta) + '</small>' : '') +
+              '<span class="price"><b>' + Z.money(pr.final) + '</b></span>' +
+            '</div>' +
+            '<a class="btn btn-primary btn-sm" href="' + url + '">اطلب</a>' +
+          '</article>';
+        }).join('') + '</div>';
+      out.hidden = false;
+    }
+
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+    qa('[data-quiz]', form).forEach(function (s) { s.addEventListener('change', run); });
+  }
+
+  /* ---------- تقييمات ---------- */
+  function starsHTML(n) {
+    var k = Math.max(1, Math.min(5, Number(n) || 5)), s = '';
+    for (var i = 0; i < 5; i++) s += i < k ? '★' : '☆';
+    return '<span class="stars" aria-label="' + k + ' من 5">' + s + '</span>';
+  }
+  function renderReviews(el, slug, limit) {
+    if (!el) return;
+    var list = Z.reviews(slug).slice(0, limit || 3);
+    if (!list.length) { el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = '<div class="review-grid">' + list.map(function (r) {
+      return '<article class="review-card">' +
+        starsHTML(r.stars) +
+        '<p>' + Z.esc(r.text) + '</p>' +
+        '<small>' + Z.esc(r.name) + (r.date ? ' · ' + Z.esc(r.date) : '') + '</small>' +
+      '</article>';
+    }).join('') + '</div>' +
+    '<p class="form-note">التقييمات دي نصوص تجريبية للعرض — الأسماء والتواريخ والتجارب مبدئية، وبتتغير من لوحة الإدارة.</p>';
+  }
+
+  /* ---------- بيانات الهدية في صفحة المنتج ---------- */
+  function productGiftFields() {
+    var box = q('[data-pd-gift]');
+    if (!box) return;
+    var g = Z.gift();
+    box.innerHTML =
+      '<label class="field">اسم المرسل (إنت)<input data-gift="sender" type="text" maxlength="50" placeholder="مثال: محمد" value="' + Z.esc(g.sender) + '"></label>' +
+      '<label class="field">اسم المستلم<input data-gift="recipient" type="text" maxlength="50" placeholder="مثال: منة" value="' + Z.esc(g.recipient) + '"></label>' +
+      '<label class="field">تليفون المستلم (اختياري)<input data-gift="recipientPhone" type="tel" maxlength="20" placeholder="01xxxxxxxxx" value="' + Z.esc(g.recipientPhone) + '"></label>' +
+      '<p class="form-note">البيانات دي بتتحفظ وتلاقيها في السلة، وبتتكتب في رسالة الطلب.</p>';
+  }
+
+  /* ---------- صفحة التوصيل ---------- */
+  function deliveryPage() {
+    var box = q('[data-ship-table]');
+    if (!box) return;
+    var list = Z.zones();
+    if (!list.length) { box.innerHTML = '<p class="form-note">مفيش محافظات مضافة في اللوحة لسه.</p>'; return; }
+    box.innerHTML = '<table class="ship"><thead><tr><th>المحافظة</th><th>رسوم التوصيل</th><th>المدة المتوقعة</th></tr></thead><tbody>' +
+      list.map(function (z) {
+        return '<tr><td><b>' + Z.esc(z.name) + '</b>' + (z.note ? '<small>' + Z.esc(z.note) + '</small>' : '') + '</td>' +
+          '<td>' + Z.money(z.price) + '</td><td>' + Z.esc(z.eta) + '</td></tr>';
+      }).join('') + '</tbody></table>';
   }
 
   /* ---------- تواصل ---------- */
@@ -366,9 +544,12 @@
     bindMenu();
     bindHeader();
     homePage();
+    giftQuiz();
+    renderReviews(q('[data-reviews-home]'), '', 3);
     shopPage();
     productPage();
     contactPage();
+    deliveryPage();
     renderCart();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

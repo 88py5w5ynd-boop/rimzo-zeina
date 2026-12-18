@@ -326,3 +326,4 @@ html[dir="rtl"] .drawer{transform:translateX(-104%)}
 .sec-more svg{width:13px;height:13px}
 .scene-card.no-webgl :is(.scene-hint,.scene-tag){display:none}
 .card-name,.pd-info h1{overflow-wrap:anywhere}
+[data-phone-text]{direction:ltr;unicode-bidi:isolate;display:inline-block}

@@ -1,6 +1,7 @@
 /* زينة — تشغيل الصفحات: الأقسام، المنتجات، السلة، واتساب */
 (function () {
   var Z = window.Z;
+  var ICON_TRUCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10v8H3z"/><path d="M13 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg>';
   var ICON_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
   function q(sel, root) { return (root || document).querySelector(sel); }
@@ -50,8 +51,9 @@
         (p.meta ? '<p class="card-meta">' + Z.esc(p.meta) + '</p>' : '') +
         '<div class="card-foot">' +
           '<div class="price"><b>' + Z.money(pr.final) + '</b>' + (oldP > pr.final ? '<s>' + Z.money(oldP) + '</s>' : '') + '</div>' +
-          '<button class="add-btn" data-add-slug="' + Z.esc(p.slug) + '" aria-label="أضف ' + Z.esc(p.name) + ' للسلة">' + ICON_PLUS + '</button>' +
         '</div>' +
+        '<button class="card-add" type="button" data-add-slug="' + Z.esc(p.slug) + '">أضف للسلة</button>' +
+        '<span class="card-deliv">' + ICON_TRUCK + 'توصيل القاهرة ٢–٣ أيام</span>' +
       '</div>' +
     '</article>';
   }
@@ -554,4 +556,45 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+/* تنقل سفلي على الموبايل */
+(function () {
+  function cartOpen() {
+    if (window.lamsaCart && window.lamsaCart.open) return window.lamsaCart.open();
+    if (window.BesmakCart && window.BesmakCart.open) return window.BesmakCart.open();
+    var b = document.querySelector('#cartBtn, [data-cart-open], .cartBtn, .cart-open');
+    if (b) b.click();
+  }
+  function mount() {
+    if (document.querySelector('.bottom-nav')) return;
+    var page = (location.pathname.split('/').pop() || 'index.html');
+    var nav = document.createElement('nav');
+    nav.className = 'bottom-nav';
+    nav.setAttribute('aria-label', 'تنقل سريع');
+    nav.innerHTML =
+      '<a href="index.html" class="' + (page === 'index.html' || page === '' ? 'on' : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/></svg><span>الرئيسية</span></a>' +
+      '<a href="shop.html" class="' + (/^(shop|product)\.html$/.test(page) ? 'on' : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1.4 11.2a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8L4 8Z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/></svg><span>المتجر</span></a>' +
+      '<a href="#" data-bn-cart><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L20 7H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>السلة</span><i class="bn-count" hidden>0</i></a>' +
+      '<a href="contact.html" class="' + (page === 'contact.html' ? 'on' : '') + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.44a9.9 9.9 0 0 0 4.68 1.2h.01c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm5.74 13.9c-.24.68-1.4 1.3-1.92 1.36-.5.06-1.1.08-1.74-.1-.4-.12-.9-.3-1.56-.58-2.74-1.18-4.54-3.94-4.68-4.12-.14-.18-1.12-1.48-1.12-2.84 0-1.36.72-2.02.96-2.3.24-.28.54-.34.72-.34h.5c.16 0 .4-.06.62.48.24.56.8 1.94.86 2.08.06.14.1.3.02.48-.08.18-.14.3-.28.46l-.42.48c-.14.14-.28.3-.12.58.16.28.7 1.16 1.52 1.88 1.04.92 1.92 1.2 2.2 1.34.28.14.44.12.6-.06.16-.18.7-.82.88-1.1.18-.28.38-.22.64-.14.26.1 1.64.78 1.92.92.28.14.46.2.54.32.08.12.08.7-.16 1.38Z"/></svg><span>تواصل</span></a>';
+    document.body.appendChild(nav);
+    nav.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-bn-cart]');
+      if (a) { e.preventDefault(); cartOpen(); }
+    });
+    var src = document.querySelector('#cartCount, [data-cart-count], .cart-count, #cartBadge');
+    var dst = nav.querySelector('.bn-count');
+    if (src && dst) {
+      function sync() {
+        var n = parseInt((src.textContent || '').trim(), 10);
+        if (!isNaN(n) && n > 0) { dst.hidden = false; dst.textContent = n; }
+        else { dst.hidden = true; }
+      }
+      sync();
+      new MutationObserver(sync).observe(src, { childList: true, characterData: true, subtree: true });
+      document.addEventListener('cart:change', function () { setTimeout(sync, 30); });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
 })();

@@ -67,7 +67,25 @@
   }
 
   /* ---------- السلة ---------- */
-  var noteText = '';
+  var giftDetails = {wrap:'', card:'', recipient:'', date:'', area:'', note:''};
+  var giftOpen = false;
+  function minDate() {
+    var parts = new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    var m = Object.fromEntries(parts.map(function(p){return [p.type,p.value];}));
+    return m.year + '-' + m.month + '-' + m.day;
+  }
+  function giftPanel() {
+    function f(key,label,type,max) {
+      return '<label class="field">' + label + '<input data-gift="' + key + '" type="' + type + '" maxlength="' + max + '" value="' + Z.esc(giftDetails[key]) + '"' + (type === 'date' ? ' min="' + minDate() + '"' : '') + '></label>';
+    }
+    var wraps = [['','بدون اختيار'],['gift','تغليف هدية'],['simple','تغليف بسيط للتوزيعات']];
+    return '<details id="giftOptions" class="gift-panel"' + (giftOpen ? ' open' : '') + '><summary>تغليف، كارت إهداء وميعاد التوصيل (اختياري)</summary><div class="gift-fields">' +
+      '<label class="field">التغليف<select data-gift="wrap">' + wraps.map(function(w){return '<option value="' + w[0] + '"' + (giftDetails.wrap === w[0] ? ' selected' : '') + '>' + w[1] + '</option>';}).join('') + '</select></label>' +
+      f('recipient','اسم صاحب الهدية','text',50) +
+      '<label class="field">رسالة كارت الإهداء<textarea data-gift="card" rows="2" maxlength="160">' + Z.esc(giftDetails.card) + '</textarea></label>' +
+      f('date','يوم التوصيل المطلوب','date',10) + f('area','المنطقة داخل القاهرة','text',60) + f('note','ملاحظات: اللون أو تفاصيل الاستلام','text',120) +
+      '<p class="form-note">اليوم ده طلب مبدئي، والميعاد ورسوم التوصيل بيتأكدوا على واتساب. من غير كتابة العنوان الكامل هنا.</p></div></details>';
+  }
   function cartBadge() {
     var n = Z.cart.count(), el = q('#cartCount');
     if (!el) return;
@@ -81,16 +99,19 @@
     var t = 'السلام عليكم، عايز أطلب من زينة:' + '\n' + lines.join('\n') + '\n';
     if (s.gift > 0) t += 'هدية (اشتري ٢ والتالت هدية): -' + Z.money(s.gift) + '\n';
     t += 'الإجمالي: ' + Z.money(s.total) + '\n';
-    var note = q('#cartNote');
-    var nv = note ? note.value.trim() : noteText;
-    if (nv) t += 'ملاحظات: ' + nv + '\n';
-    t += 'الاسم والعنوان: ';
+    var labels = {wrap:'التغليف',recipient:'اسم صاحب الهدية',card:'رسالة الكارت',date:'التاريخ المطلوب',area:'المنطقة',note:'ملاحظات'};
+    Object.keys(labels).forEach(function(k){
+      if (giftDetails[k]) t += labels[k] + ': ' + (k === 'wrap' ? ({gift:'تغليف هدية',simple:'تغليف بسيط للتوزيعات'})[giftDetails[k]] : giftDetails[k]).trim() + '\n';
+    });
+    t += 'يرجى تأكيد التوفر والميعاد ورسوم التوصيل.';
     return t;
   }
 
   function renderCart() {
     var body = q('#cartBody'), foot = q('#cartFoot');
     if (!body || !foot) return;
+    var priorPanel = q('#giftOptions');
+    if (priorPanel) giftOpen = priorPanel.open;
     var s = Z.summary();
     if (!s.lines.length) {
       body.innerHTML = '<div class="cart-empty">السلة فاضية لسه.<br>اختار توزيعة من المتجر وابدأ الطلب.</div>';
@@ -108,12 +129,13 @@
           '<button type="button" data-inc="' + Z.esc(l.product.slug) + '" aria-label="زيادة الكمية">+</button>' +
         '</div>' +
       '</div>';
-    }).join('');
+    }).join('') + giftPanel() + '<a class="policy" href="delivery.html">التوصيل والاستبدال</a>';
+    var panel = q('#giftOptions');
+    panel.addEventListener('toggle', function(){ if (panel.isConnected) giftOpen = panel.open; });
     foot.innerHTML =
       '<div class="sum-row"><span>الإجمالي قبل الهدية</span><span>' + Z.money(s.subtotal) + '</span></div>' +
       (s.gift > 0 ? '<div class="sum-row gift"><span>هدية (اشتري ٢ والتالت هدية)</span><span>- ' + Z.money(s.gift) + '</span></div>' : '') +
       '<div class="sum-row total"><span>الإجمالي</span><span>' + Z.money(s.total) + '</span></div>' +
-      '<textarea class="note-input" id="cartNote" rows="2" placeholder="ملاحظات: العنوان، ميعاد التسليم، الألوان...">' + Z.esc(noteText) + '</textarea>' +
       '<button class="btn btn-wa btn-block" id="cartWa" type="button">اطلب على واتساب</button>' +
       '<p class="drawer-note">الطلب بيتبعت رسالة واتساب فيها المنتجات والإجمالي، وبنأكد معاك قبل التجهيز.</p>';
   }
@@ -141,7 +163,8 @@
     } else if (t.id === 'cartClose' || t.id === 'overlay') {
       openCart(false);
     } else if (t.id === 'cartWa') {
-      var note = q('#cartNote'); if (note) noteText = note.value;
+      var date = q('[data-gift="date"]');
+      if (date && date.value && !date.checkValidity()) { q('#giftOptions').open = true; date.reportValidity(); return; }
       window.open(Z.waUrl(orderText()), '_blank', 'noopener');
     } else if (t.hasAttribute('data-inc')) {
       var slug = t.getAttribute('data-inc');
@@ -155,7 +178,8 @@
   });
 
   document.addEventListener('input', function (e) {
-    if (e.target && e.target.id === 'cartNote') noteText = e.target.value;
+    var key = e.target && e.target.getAttribute('data-gift');
+    if (key && Object.hasOwn(giftDetails,key)) giftDetails[key] = e.target.value;
   });
 
   document.addEventListener('zeina:cart', function () {
@@ -301,12 +325,8 @@
     });
     var wa = q('[data-wa-product]');
     if (wa) {
-      var syncWA = function () { wa.href = Z.waUrl('السلام عليكم، عايز أطلب: ' + p.name + ' × ' + qty + ' (' + Z.money(pr.final) + ' للواحدة)'); };
-      syncWA();
-      q('[data-qty-plus]').addEventListener('click', syncWA);
-      q('[data-qty-minus]').addEventListener('click', syncWA);
-      wa.setAttribute('target', '_blank');
-      wa.setAttribute('rel', 'noopener');
+      wa.addEventListener('click', function(e){ e.preventDefault(); Z.cart.add(p.slug, qty); openCart(true); var gift = q('#giftOptions'); if (gift) { gift.open = true; gift.scrollIntoView({block:'nearest'}); } });
+
     }
     var sp = q('[data-sticky-price]');
     if (sp) sp.innerHTML = '<b>' + Z.money(pr.final) + '</b>';

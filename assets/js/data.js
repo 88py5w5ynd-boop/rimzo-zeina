@@ -38,10 +38,10 @@ window.ZEINA_DEFAULTS = {
     { slug: 'box-farah-kamel', name: 'بوكس العروسة الكامل', cat: 'farah', audience: ['bride'], price: 890, order: 4, active: true, image: 'assets/img/farah-box.svg', meta: 'صندوق هدية + بوكيه ورد', desc: 'البوكس الكامل للعروسة: صندوق الهدية الكبير مع بوكيه الورد الصناعي، بيتجهزوا سوا في علبة واحدة بسعر أقل من إنك تطلبهم لوحدهم. التغليف والشريطة على حسابنا.', bundle: [{ slug: 'farah-box', qty: 1 }, { slug: 'farah-bouquet', qty: 1 }] },
   ],
   shipping: [
-    { id: 'cairo', name: 'القاهرة', price: 60, eta: '١–٢ يوم عمل', note: 'توصيل لحد باب البيت داخل القاهرة' },
+    { id: 'cairo', name: 'القاهرة', price: 60, eta: '٢–٣ أيام عمل', note: 'توصيل لحد باب البيت داخل القاهرة، شامل تجهيز الطلب' },
     { id: 'giza',  name: 'الجيزة',  price: 70, eta: '٢–٣ أيام عمل', note: 'التوصيل بيتأكد على واتساب حسب المنطقة' },
-    { id: 'alex',  name: 'الإسكندرية', price: 95, eta: '٢–٣ أيام عمل', note: 'شحن خارج القاهرة' },
-    { id: 'other', name: 'باقي المحافظات', price: 120, eta: '٣–٥ أيام عمل', note: 'شحن لباقي المحافظات، ويتأكد قبل التجهيز' }
+    { id: 'alex',  name: 'الإسكندرية', price: 95, eta: '٣–٤ أيام عمل', note: 'شحن خارج القاهرة' },
+    { id: 'other', name: 'باقي المحافظات', price: 120, eta: '٤–٦ أيام عمل', note: 'شحن لباقي المحافظات، ويتأكد قبل التجهيز' }
   ],
   audiences: [
     { id: 'kids',   name: 'طفل' },

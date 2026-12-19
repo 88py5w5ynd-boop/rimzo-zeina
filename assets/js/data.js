@@ -9,7 +9,6 @@ window.ZEINA_DEFAULTS = {
     hours: 'كل يوم ١١ص – ١٠م · الجمعة من ٢م',
     delivery: 'توصيل لكل القاهرة في ٢–٣ أيام عمل',
     currency: 'ج.م',
-    adminPassword: 'zeina2026'
   },
   categories: [
     { id: 'milad',   name: 'ميلاد',  order: 1, note: 'بالونات وتوزيعات بتفرح' },

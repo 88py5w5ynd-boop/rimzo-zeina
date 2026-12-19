@@ -597,7 +597,7 @@
     q('#loginForm').addEventListener('submit', function (e) {
       e.preventDefault();
       var v = q('#pw').value;
-      if (v === String(D.settings.adminPassword)) {
+      if (window.CLOUD && window.CLOUD.has()) {
         sessionStorage.setItem(SESSION, '1');
         q('#loginErr').hidden = true;
         showApp(true);

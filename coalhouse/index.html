@@ -403,6 +403,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .rv{opacity:1;transform:none}
 }
 </style>
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -743,16 +744,31 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     top.classList.toggle('is-scrolled', window.scrollY > 20);
   }, {passive:true});
 
-  // reveal on scroll
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  // reveal on scroll (rect-based so it never depends on a single API)
+  var rvs = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+  rvs.forEach(function(el, i){ el.style.transitionDelay = (Math.min(i,6)*0.04)+'s'; });
+  var pending = rvs.slice();
+  function reveal(){
+    if(!pending.length) return;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    pending = pending.filter(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.top < vh * 0.92 && r.bottom > 0){ el.classList.add('in'); return false; }
+      return true;
     });
-  }, {threshold:.14, rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.rv').forEach(function(el, i){
-    el.style.transitionDelay = (Math.min(i,6)*0.04)+'s';
-    io.observe(el);
-  });
+  }
+  var tick = false;
+  function onScroll(){
+    if(tick) return;
+    tick = true;
+    setTimeout(function(){ tick = false; reveal(); }, 80);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('load', reveal);
+  reveal();
+  setTimeout(reveal, 400);
+  setTimeout(reveal, 1200);
 
   // active category + tab
   var secs = Array.prototype.slice.call(document.querySelectorAll('[data-sec]'));

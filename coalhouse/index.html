@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>COALHOUSE — برجر على الفحم، سموحة الإسكندرية</title>
+<meta name="description" content="كول هاوس — برجر بيف طازج متشوي على الفحم الحقيقي. سموحة، الإسكندرية. اطلب على واتساب.">
+<meta name="theme-color" content="#080B09">
+<meta property="og:type" content="website">
+<meta property="og:title" content="COALHOUSE — برجر على الفحم">
+<meta property="og:description" content="بيف طازج، فحم حقيقي، ومفيش حاجة مجمدة. سموحة، الإسكندرية.">
+<meta property="og:image" content="https://88py5w5ynd-boop.github.io/rimzo-coalhouse/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080B09'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-size='36' font-weight='900' fill='%23FF5A1F' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080B09;
+  --bg2:#0C1210;
+  --panel:#111814;
+  --panel2:#0F1613;
+  --line:rgba(244,238,228,.10);
+  --line2:rgba(244,238,228,.18);
+  --bone:#F4EEE4;
+  --muted:#98A29A;
+  --ember:#FF5A1F;
+  --ember2:#FFA05C;
+  --radius:26px;
+  --top:60px;
+  --pad:20px;
+  --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--bone);
+  font-family:"Almarai",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-weight:400;
+  line-height:1.7;
+  overflow-x:hidden;
+  padding-bottom:88px;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--ember);color:#0A0A0A}
+
+/* ---------- grain ---------- */
+.grain{
+  position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.7'/></svg>");
+  mix-blend-mode:overlay;
+}
+
+/* ---------- top bar ---------- */
+.top{
+  position:fixed;inset-inline:0;top:0;z-index:60;height:var(--top);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;
+  background:linear-gradient(180deg,rgba(8,11,9,.94),rgba(8,11,9,.55) 70%,transparent);
+  transition:background .3s ease,backdrop-filter .3s ease;
+}
+.top.is-scrolled{background:rgba(8,11,9,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand-badge{
+  display:inline-flex;flex-direction:column;line-height:1;
+  border:1.5px solid var(--bone);border-radius:7px;
+  padding:6px 9px 5px;
+  font-family:"Anton",Impact,sans-serif;
+  font-size:11px;letter-spacing:.16em;
+  transform:translateZ(0);
+}
+.brand-badge span+span{margin-top:3px;color:var(--ember)}
+.top__right{display:flex;align-items:center;gap:10px}
+.top__order{
+  font-size:12.5px;font-weight:700;letter-spacing:.02em;
+  border:1px solid var(--line2);border-radius:999px;padding:8px 15px;
+  background:rgba(244,238,228,.04);
+}
+.top__menu{
+  width:40px;height:40px;display:grid;place-items:center;
+  border:1px solid var(--line2);border-radius:50%;
+}
+.top__menu svg{width:17px;height:17px;stroke:var(--bone);stroke-width:1.8;fill:none;stroke-linecap:round}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:calc(var(--top) + 6px) var(--pad) 0;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;left:50%;top:34%;width:150vw;height:150vw;
+  transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(circle,rgba(255,90,31,.20),rgba(255,90,31,.05) 42%,transparent 66%);
+  filter:blur(10px);
+}
+.hero__ghost{
+  position:absolute;left:50%;top:16%;transform:translateX(-50%);
+  font-family:"Anton",Impact,sans-serif;
+  font-size:min(38vw,300px);line-height:.8;letter-spacing:.02em;
+  color:transparent;-webkit-text-stroke:1px rgba(244,238,228,.12);
+  white-space:nowrap;pointer-events:none;user-select:none;
+}
+.hero__kicker{
+  position:relative;z-index:2;margin-top:4px;
+  font-size:11.5px;letter-spacing:.22em;color:var(--muted);
+  display:flex;align-items:center;gap:10px;
+}
+.hero__kicker::before,.hero__kicker::after{content:"";width:22px;height:1px;background:var(--line2)}
+.hero__pic{
+  position:relative;z-index:2;width:min(92vw,470px);margin:0 auto -26px;
+  filter:contrast(1.06) saturate(1.06) drop-shadow(0 40px 50px rgba(0,0,0,.85));
+  -webkit-mask-image:radial-gradient(ellipse 66% 58% at 50% 47%,#000 52%,rgba(0,0,0,.55) 72%,transparent 88%);
+  mask-image:radial-gradient(ellipse 66% 58% at 50% 47%,#000 52%,rgba(0,0,0,.55) 72%,transparent 88%);
+  animation:float 7s ease-in-out infinite;
+}
+.hero__shadow{
+  position:absolute;z-index:1;left:50%;bottom:34%;width:62vw;max-width:330px;height:34px;
+  transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,0,0,.85),rgba(0,0,0,0) 70%);
+  filter:blur(6px);
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero__mark{
+  position:relative;z-index:3;text-align:center;
+  font-family:"Anton",Impact,sans-serif;
+  font-size:clamp(46px,15.5vw,110px);line-height:.86;letter-spacing:.015em;
+}
+.hero__mark span{display:block}
+.hero__mark span:last-child{
+  color:transparent;-webkit-text-stroke:1.6px var(--bone);
+  letter-spacing:.06em;
+}
+.hero__ar{
+  position:relative;z-index:3;margin-top:14px;text-align:center;
+  font-size:15px;font-weight:700;color:#DCD5C8;
+}
+.hero__ar b{color:var(--ember);font-weight:800}
+.hero__cta{position:relative;z-index:3;display:flex;gap:10px;margin-top:20px;width:100%;max-width:400px}
+.btn{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+  height:52px;border-radius:999px;font-weight:800;font-size:14.5px;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn--fill{
+  background:linear-gradient(135deg,var(--ember),#E8420E);
+  color:#120703;box-shadow:0 12px 30px rgba(255,90,31,.28);
+}
+.btn--ghost{border:1px solid var(--line2);background:rgba(244,238,228,.04);color:var(--bone);font-weight:700}
+.hero__scroll{
+  position:relative;z-index:3;margin-top:auto;padding:18px 0 6px;
+  font-size:10.5px;letter-spacing:.2em;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.hero__scroll i{display:block;width:1px;height:26px;background:linear-gradient(var(--ember),transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{opacity:0;transform:translateY(-6px)}50%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
+
+/* ---------- marquee ---------- */
+.marquee{
+  position:relative;z-index:3;width:100%;overflow:hidden;
+  border-block:1px solid var(--line);
+  background:rgba(244,238,228,.02);
+  margin-top:6px;
+}
+.marquee__row{
+  display:flex;gap:26px;width:max-content;padding:11px 0;
+  animation:slide 26s linear infinite;
+  font-family:"Anton",Impact,sans-serif;font-size:12.5px;letter-spacing:.26em;color:#C9C2B5;
+}
+.marquee__row span{display:flex;align-items:center;gap:26px;white-space:nowrap}
+.marquee__row b{color:var(--ember);font-weight:400}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* ---------- category nav ---------- */
+.cats{
+  position:sticky;top:var(--top);z-index:50;
+  display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
+  padding:11px var(--pad);
+  background:rgba(8,11,9,.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.cats::-webkit-scrollbar{display:none}
+.cat{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;
+  padding:8px 14px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(244,238,228,.03);
+  font-size:12.5px;font-weight:700;color:#BDB6AA;
+  transition:all .22s ease;
+}
+.cat i{font-style:normal;font-family:"Anton",Impact,sans-serif;font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
+.cat.is-active{background:var(--bone);color:#0B0B0B;border-color:var(--bone)}
+.cat.is-active i{color:#0B0B0B;opacity:.55}
+
+/* ---------- sections ---------- */
+.sec{position:relative;padding:44px 0 6px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.sec__head{position:relative;margin-bottom:20px;padding-top:6px}
+.sec__num{
+  font-family:"Anton",Impact,sans-serif;font-size:13px;letter-spacing:.2em;color:var(--ember);
+}
+.sec__title{font-size:27px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin-top:2px}
+.sec__sub{font-size:13px;color:var(--muted);margin-top:6px}
+.sec__ghost{
+  position:absolute;inset-inline-start:0;top:-18px;z-index:-1;
+  font-family:"Anton",Impact,sans-serif;font-size:clamp(64px,19vw,150px);line-height:.8;
+  color:transparent;-webkit-text-stroke:1px rgba(244,238,228,.075);
+  pointer-events:none;user-select:none;white-space:nowrap;
+  -webkit-mask-image:linear-gradient(to left,#000 55%,transparent 96%);
+  mask-image:linear-gradient(to left,#000 55%,transparent 96%);
+}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:16px}
+.card{
+  position:relative;border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0));
+  overflow:hidden;
+}
+.card__media{
+  position:relative;aspect-ratio:1/1;overflow:hidden;
+  background:
+    radial-gradient(120% 80% at 50% 15%,rgba(255,90,31,.16),transparent 62%),
+    linear-gradient(170deg,#18211B,#0B100D);
+}
+.card__media img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.card:hover .card__media img{transform:scale(1.045)}
+.card__badge{
+  position:absolute;top:12px;inset-inline-start:12px;
+  font-size:10.5px;font-weight:800;letter-spacing:.04em;
+  padding:5px 11px;border-radius:999px;
+  background:var(--ember);color:#140702;
+}
+.card__body{padding:14px 15px 16px}
+.card__row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.card__name{font-size:19px;font-weight:800;line-height:1.3}
+.card__price{font-family:"Anton",Impact,sans-serif;font-size:19px;letter-spacing:.02em;white-space:nowrap}
+.card__price i{font-family:"Almarai",sans-serif;font-style:normal;font-size:11px;font-weight:400;color:var(--muted);margin-inline-start:2px}
+.card__desc{font-size:12.8px;color:#A9B2A9;margin-top:5px;line-height:1.65}
+.card__meta{display:flex;align-items:center;gap:12px;margin-top:11px;font-size:11px;color:var(--muted)}
+.card__meta b{color:#D8D1C4;font-weight:700}
+.card__add{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  margin-top:13px;height:44px;border-radius:14px;
+  border:1px solid var(--line2);background:rgba(244,238,228,.05);
+  font-size:13px;font-weight:800;color:var(--bone);
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.card__add svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card__add:hover,.card__add:focus-visible{background:var(--bone);color:#0B0B0B;border-color:var(--bone)}
+
+/* ---------- story ---------- */
+.story{position:relative;margin:56px 0 0;border-block:1px solid var(--line);overflow:hidden;background:var(--bg2)}
+.story__media{position:relative;aspect-ratio:4/3;overflow:hidden}
+.story__media img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05) contrast(1.05)}
+.story__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,9,.25) 0%,rgba(8,11,9,.45) 55%,rgba(8,11,9,.97) 92%,#0C1210 100%)}
+.story__body{padding:24px var(--pad) 30px;margin-top:-64px;position:relative;z-index:2}
+.kicker{
+  display:inline-block;font-size:10.5px;letter-spacing:.2em;color:var(--ember);
+  border:1px solid rgba(255,90,31,.35);border-radius:999px;padding:5px 11px;background:rgba(255,90,31,.08);
+}
+.story h2{font-size:26px;font-weight:800;line-height:1.28;margin-top:12px;letter-spacing:-.01em}
+.story p{font-size:13.5px;color:#A9B2A9;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px;list-style:none}
+.stats li{border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center;background:rgba(244,238,228,.03)}
+.stats b{display:block;font-family:"Anton",Impact,sans-serif;font-size:19px;letter-spacing:.03em;color:var(--bone)}
+.stats span{display:block;font-size:10.5px;color:var(--muted);margin-top:3px}
+
+/* ---------- reviews ---------- */
+.revs{padding:48px 0 8px}
+.rev{
+  border:1px solid var(--line);border-radius:22px;padding:18px;
+  background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.01));
+  margin-bottom:12px;
+}
+.rev__stars{color:var(--ember);font-size:12px;letter-spacing:3px}
+.rev p{font-size:13.5px;color:#D6CFC2;margin-top:8px;line-height:1.75}
+.rev__who{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:11.5px;color:var(--muted)}
+.rev__av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(244,238,228,.08);font-weight:800;font-size:11px;color:#D6CFC2}
+
+/* ---------- visit ---------- */
+.visit{padding:44px 0 20px}
+.visit__card{
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  background:linear-gradient(180deg,#101813,#0A0F0C);
+}
+.map{
+  position:relative;height:170px;overflow:hidden;
+  background:
+    repeating-linear-gradient(90deg,rgba(244,238,228,.055) 0 1px,transparent 1px 46px),
+    repeating-linear-gradient(0deg,rgba(244,238,228,.055) 0 1px,transparent 1px 46px),
+    radial-gradient(circle at 60% 45%,rgba(255,90,31,.22),transparent 55%),
+    #0C120F;
+}
+.map__pin{
+  position:absolute;left:60%;top:45%;transform:translate(-50%,-50%);
+  width:14px;height:14px;border-radius:50%;background:var(--ember);
+  box-shadow:0 0 0 8px rgba(255,90,31,.18),0 0 26px rgba(255,90,31,.7);
+}
+.map__pin::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(255,90,31,.35);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.visit__body{padding:18px 16px 20px}
+.visit__row{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.visit__row:last-of-type{border-bottom:0}
+.visit__ico{width:34px;height:34px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;background:rgba(255,90,31,.1);border:1px solid rgba(255,90,31,.22)}
+.visit__ico svg{width:16px;height:16px;stroke:var(--ember2);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.visit__k{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.visit__v{font-size:13.5px;font-weight:700;margin-top:1px}
+.visit__cta{
+  display:flex;align-items:center;justify-content:center;gap:9px;margin-top:14px;height:52px;
+  border-radius:16px;background:linear-gradient(135deg,var(--ember),#E8420E);color:#140702;font-weight:800;font-size:14px;
+  box-shadow:0 14px 34px rgba(255,90,31,.25);
+}
+.visit__cta svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- footer ---------- */
+.foot{padding:34px var(--pad) 26px;border-top:1px solid var(--line);margin-top:24px;text-align:center}
+.foot__mark{font-family:"Anton",Impact,sans-serif;font-size:34px;letter-spacing:.04em;line-height:.9}
+.foot__mark span{display:block;color:transparent;-webkit-text-stroke:1px rgba(244,238,228,.5);font-size:22px;letter-spacing:.28em;margin-top:6px}
+.foot p{font-size:11px;color:var(--muted);margin-top:12px;letter-spacing:.06em}
+.foot__links{display:flex;justify-content:center;gap:16px;margin-top:14px;font-size:11.5px;color:#BDB6AA}
+.foot__links a{border-bottom:1px solid var(--line2);padding-bottom:1px}
+
+/* ---------- bottom tabbar ---------- */
+.tabbar{
+  position:fixed;inset-inline:0;bottom:0;z-index:70;
+  display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:4px;
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(9,12,10,.93);backdrop-filter:blur(18px);
+  border-top:1px solid var(--line);
+}
+.tab{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:6px 4px;border-radius:14px;font-size:10.5px;font-weight:700;color:var(--muted);
+  transition:color .2s ease,background .2s ease;
+}
+.tab svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tab.is-active{color:var(--bone);background:rgba(244,238,228,.06)}
+.tab--cta{color:#140702;background:linear-gradient(135deg,var(--ember),#E8420E);box-shadow:0 8px 22px rgba(255,90,31,.3)}
+.tab--cta svg{stroke-width:1.9}
+
+/* ---------- sheet menu ---------- */
+.sheet{
+  position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;
+  padding:18px var(--pad) 30px;
+  background:rgba(7,10,8,.97);backdrop-filter:blur(20px);
+  transform:translateY(-100%);opacity:0;pointer-events:none;
+  transition:transform .45s cubic-bezier(.6,.05,.3,1),opacity .35s ease;
+}
+.sheet.is-open{transform:none;opacity:1;pointer-events:auto}
+.sheet__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.sheet__close{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center}
+.sheet__close svg{width:16px;height:16px;stroke:var(--bone);stroke-width:1.8;fill:none;stroke-linecap:round}
+.sheet__nav{display:flex;flex-direction:column;gap:2px}
+.sheet__nav a{
+  display:flex;align-items:baseline;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line);
+  font-size:26px;font-weight:800;letter-spacing:-.01em;
+}
+.sheet__nav a i{font-style:normal;font-family:"Anton",Impact,sans-serif;font-size:11px;color:var(--ember);letter-spacing:.1em}
+.sheet__foot{margin-top:auto;font-size:11.5px;color:var(--muted);letter-spacing:.05em}
+.sheet__foot b{display:block;color:#D6CFC2;font-size:13px;letter-spacing:0;margin-top:4px}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- desktop ---------- */
+@media (min-width:860px){
+  :root{--pad:32px}
+  .hero{min-height:100svh;padding-top:calc(var(--top) + 16px)}
+  .hero__pic{width:min(46vw,470px)}
+  .hero__mark{font-size:clamp(80px,9vw,130px)}
+  .hero__ghost{top:9%;-webkit-text-stroke:1px rgba(244,238,228,.055);font-size:min(30vw,260px)}
+  .hero__ar{font-size:17px}
+  .hero__cta{max-width:440px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:20px}
+  .sec__title{font-size:34px}
+  .story{display:grid;grid-template-columns:1.05fr 1fr;align-items:center}
+  .story__media{aspect-ratio:auto;height:100%;min-height:420px}
+  .story__body{margin:0;padding:52px 44px}
+  .revs .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .rev{margin-bottom:0}
+  .visit__card{display:grid;grid-template-columns:1fr 1fr}
+  .map{height:100%;min-height:300px}
+  .visit__body{padding:26px}
+  .tabbar{max-width:520px;margin:0 auto;border:1px solid var(--line);border-radius:22px;bottom:14px;border-top:1px solid var(--line)}
+  body{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <a class="brand-badge" href="#top" aria-label="كول هاوس"><span>COAL</span><span>HOUSE</span></a>
+  <div class="top__right">
+    <a class="top__order" href="https://wa.me/201000000000" target="_blank" rel="noopener">اطلب</a>
+    <button class="top__menu" id="menuBtn" aria-label="افتح القائمة" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="hero__ghost" aria-hidden="true">COAL</span>
+    <p class="hero__kicker">مشويات على الفحم · سموحة</p>
+    <span class="hero__shadow" aria-hidden="true"></span>
+    <img class="hero__pic" src="img/hero.jpg" alt="برجر بيف دبل بالشيدر السايح" width="900" height="1125" fetchpriority="high">
+    <h1 class="hero__mark"><span>COAL</span><span>HOUSE</span></h1>
+    <p class="hero__ar">بيف طازج، <b>فحم حقيقي</b>، ومفيش حاجة مجمدة</p>
+    <div class="hero__cta">
+      <a class="btn btn--fill" href="https://wa.me/201000000000" target="_blank" rel="noopener">اطلب دلوقتي</a>
+      <a class="btn btn--ghost" href="#menu">شوف المنيو</a>
+    </div>
+    <div class="hero__scroll" aria-hidden="true"><span>SCROLL</span><i></i></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__row">
+      <span>SMASHED <b>·</b> CHARRED <b>·</b> SMOKED <b>·</b> HAND CUT FRIES <b>·</b> 100% FRESH BEEF <b>·</b></span>
+      <span>SMASHED <b>·</b> CHARRED <b>·</b> SMOKED <b>·</b> HAND CUT FRIES <b>·</b> 100% FRESH BEEF <b>·</b></span>
+    </div>
+  </div>
+
+  <nav class="cats" id="cats" aria-label="أقسام المنيو">
+    <a class="cat is-active" href="#beef" data-cat="beef"><i>01</i> برجر</a>
+    <a class="cat" href="#chicken" data-cat="chicken"><i>02</i> دجاج</a>
+    <a class="cat" href="#sides" data-cat="sides"><i>03</i> سايدز</a>
+    <a class="cat" href="#sweets" data-cat="sweets"><i>04</i> حلو ومشروبات</a>
+  </nav>
+
+  <div id="menu">
+  <section class="sec" id="beef" data-sec="beef">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <span class="sec__ghost" aria-hidden="true">BEEF</span>
+        <div class="sec__num">01</div>
+        <h2 class="sec__title">برجر البيف</h2>
+        <p class="sec__sub">لحمة بلدي مفرومة كل يوم، بتتسحق على الفحم لحد ما تعمل قشرة كراميلية.</p>
+      </div>
+      <div class="grid">
+        <article class="card rv">
+          <div class="card__media">
+            <span class="card__badge">الأكثر طلبًا</span>
+            <img src="img/hero.jpg" alt="الدبل سموك" loading="lazy" width="900" height="1125">
+          </div>
+          <div class="card__body">
+            <div class="card__row"><h3 class="card__name">الدبل سموك</h3><span class="card__price">165<i>جنيه</i></span></div>
+            <p class="card__desc">قطعتين بيف سماش، شيدر سايح، بصل مكرمل، وصوص كول هاوس السري.</p>
+            <div class="card__meta"><span><b>720</b> كالوري</span><span>★ <b>4.9</b></span><span>مش حار</span></div>
+            <a class="card__add" href="https://wa.me/201000000000" data-item="الدبل سموك" data-price="165">أضف للطلب <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card rv">
+          <div class="card__media">
+            <img src="img/bacon.jpg" alt="البيكون كرانش" loading="lazy" width="900" height="1125">
+          </div>
+          <div class="card__body">
+            <div class="card__row"><h3 class="card__name">البيكون كرانش</h3><span class="card__price">175<i>جنيه</i></span></div>
+            <p class="card__desc">بيف سماش، بيكون مقرمش، شيدر، مخلل، وصوص خردل حلو.</p>
+            <div class="card__meta"><span><b>780</b> كالوري</span><span>★ <b>4.8</b></span><span>مفضّل الشيف</span></div>
+            <a class="card__add" href="https://wa.me/201000000000" data-item="البيكون كرانش" data-price="175">أضف للطلب <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card rv">
+          <div class="card__media">
+            <img src="img/classic.jpg" alt="الكلاسيك" loading="lazy" width="900" height="1125">
+          </div>
+          <div class="card__body">
+            <div class="card__row"><h3 class="card__name">الكلاسيك</h3><span class="card__price">130<i>جنيه</i></span></div>
+            <p class="card__desc">بيف سماش، شيدر، مخلل، بصل، كاتشب ومسطردة. زي ما المفروض يكون.</p>
+            <div class="card__meta"><span><b>610</b> كالوري</span><span>★ <b>4.7</b></span><span>بسيط</span></div>
+            <a class="card__add" href="https://wa.me/201000000000" data-item="الكلاسيك" data-price="130">أضف للطلب <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="chicken" data-sec="chicken">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <span class="sec__ghost" aria-hidden="true">CHICKEN</span>
+        <div class="sec__num">02</div>
+        <h2 class="sec__title">الدجاج</h2>
+        <p class="sec__sub">صدور دجاج متتبلة 12 ساعة، بتتعمل بقشرة كرانشي سميكة.</p>
+      </div>
+      <div class="grid">
+        <article class="card rv">
+          <div class="card__media">
+            <img src="img/chicken.jpg" alt="كريسبي كول" loading="lazy" width="900" height="1125">
+          </div>
+          <div class="card__body">
+            <div class="card__row"><h3 class="card__name">كريسبي كول</h3><span class="card__price">145<i>جنيه</i></span></div>
+            <p class="card__desc">دجاج مقرمش، كول سلو بارد، وصوص حار خفيف في خبز بريوش.</p>
+            <div class="card__meta"><span><b>650</b> كالوري</span><span>★ <b>4.8</b></span><span>حار خفيف</span></div>
+            <a class="card__add" href="https://wa.me/201000000000" data-item="كريسبي كول" data-price="145">أضف للطلب <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card rv">
+          <div class="card__media">
+            <img src="img/wings.jpg" alt="أجنحة بافلو" loading="lazy" width="900" height="1125">
+          </div>
+          <div class="card__body">
+            <div class="card__row"><h3 class="card__name">أجنحة بافلو</h3><span class="card__price">120<i>جنيه</i></span></div>
+            <p class="card__desc">6 قطع أجنحة بصوص بافلو حار، مع رانش بارد للتخفيف.</p>
+            <div class="card__meta"><span><b>540</b> كالوري</span><span>★ <b>4.7</b></span><span>حار</span></div>
+            <a class="card__add" href="https://wa.me/201000000000" data-item="أجنحة بافلو" data-price="120">أضف للطلب <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sides" data-sec="sides">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <span class="sec__ghost" aria-hidden="true">SIDES</span>
+        <div class="sec__num">03</div>
+        <h2 class="sec__title">السايدز</h2>
+        <p class="sec__sub">كل حاجة بتتعمل في المطبخ، مفيش فرايز مجمدة.</p>
+      </div>
+      <div class="grid">
+        <article class="card rv">
+          <div class="card__media">
+            <img src="img/fries.jpg" alt="فرايز بالشيدر" loading="lazy" width="900" height="1125">
+          </div>
+          <div class="card__body">
+            <div class="card__row"><h3 class="card__name">فرايز بالشيدر</h3><span class="card__price">95<i>جنيه</i></span></div>
+            <p class="card__desc">فرايز مقرمشة من برة وطرية من جوة، شيدر سايح وهالبينو.</p>
+            <div class="card__meta"><span><b>480</b> كالوري</span><span>★ <b>4.9</b></span><span>يكفي اتنين</span></div>
+            <a class="card__add" href="https://wa.me/201000000000" data-item="فرايز بالشيدر" data-price="95">أضف للطلب <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card rv">
+          <div class="card__media">
+            <img src="img/onion.jpg" alt="أونيون رينجز" loading="lazy" width="900" height="1125">
+          </div>
+          <div class="card__body">
+            <div class="card__row"><h3 class="card__name">أونيون رينجز</h3><span class="card__price">75<i>جنيه</i></span></div>
+            <p class="card__desc">8 حلقات بصل بقشرة مقرمشة، مع صوص باربكيو مدخن.</p>
+            <div class="card__meta"><span><b>390</b> كالوري</span><span>★ <b>4.7</b></span><span>مقرمش</span></div>
+            <a class="card__add" href="https://wa.me/201000000000" data-item="أونيون رينجز" data-price="75">أضف للطلب <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sweets" data-sec="sweets">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <span class="sec__ghost" aria-hidden="true">SWEETS</span>
+        <div class="sec__num">04</div>
+        <h2 class="sec__title">حلو ومشروبات</h2>
+        <p class="sec__sub">قفلة باردة بعد الفحم.</p>
+      </div>
+      <div class="grid">
+        <article class="card rv">
+          <div class="card__media">
+            <img src="img/shake.jpg" alt="ميلك شيك شوكولاتة" loading="lazy" width="900" height="1125">
+          </div>
+          <div class="card__body">
+            <div class="card__row"><h3 class="card__name">ميلك شيك شوكولاتة</h3><span class="card__price">85<i>جنيه</i></span></div>
+            <p class="card__desc">آيس كريم شوكولاتة سميك، كريمة مخفوقة، وشوكولاتة مبشورة.</p>
+            <div class="card__meta"><span><b>420</b> كالوري</span><span>★ <b>4.8</b></span><span>سميك</span></div>
+            <a class="card__add" href="https://wa.me/201000000000" data-item="ميلك شيك شوكولاتة" data-price="85">أضف للطلب <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card rv">
+          <div class="card__media">
+            <img src="img/cookies.jpg" alt="كوكيز بالشوكولاتة" loading="lazy" width="900" height="1125">
+          </div>
+          <div class="card__body">
+            <div class="card__row"><h3 class="card__name">كوكيز بالشوكولاتة</h3><span class="card__price">60<i>جنيه</i></span></div>
+            <p class="card__desc">طالعة من الفرن سخنة، شوكولاتة سايحة ورشة ملح.</p>
+            <div class="card__meta"><span><b>320</b> كالوري</span><span>★ <b>4.9</b></span><span>سخنة</span></div>
+            <a class="card__add" href="https://wa.me/201000000000" data-item="كوكيز بالشوكولاتة" data-price="60">أضف للطلب <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <section class="story" id="story">
+    <div class="story__media">
+      <img src="img/grill.jpg" alt="بيف بيتشوي على الفحم" loading="lazy" width="900" height="1125">
+    </div>
+    <div class="story__body">
+      <span class="kicker">الفحم مش ديكور</span>
+      <h2>بنشوي على فحم حقيقي، مش على صاج كهربا</h2>
+      <p>الفحم بيدي الطعم اللي مش بيتقلد: قشرة كراميلية من برة، ولحمة طرية من جوة. بنفرم اللحمة كل يوم، وبنتبلها 48 ساعة قبل ما تقرب من النار.</p>
+      <ul class="stats">
+        <li><b>48h</b><span>تتبيل</span></li>
+        <li><b>100%</b><span>بيف طازج</span></li>
+        <li><b>0</b><span>مجمدات</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="revs">
+    <div class="wrap">
+      <div class="rev rv">
+        <div class="rev__stars">★★★★★</div>
+        <p>«أحسن برجر أكلته في إسكندرية. اللحمة طالعة سخنة والفحم باين في الطعم.»</p>
+        <div class="rev__who"><span class="rev__av">ك</span> كريم · طلب توصيل</div>
+      </div>
+      <div class="rev rv">
+        <div class="rev__stars">★★★★★</div>
+        <p>«الفرايز بالشيدر لوحدها تستاهل تروح مخصوص.»</p>
+        <div class="rev__who"><span class="rev__av">م</span> مريم · من الفرع</div>
+      </div>
+      <div class="rev rv">
+        <div class="rev__stars">★★★★★</div>
+        <p>«طلبت الساعة ١١، وصل سخن في ٢٥ دقيقة والتغليف نضيف.»</p>
+        <div class="rev__who"><span class="rev__av">ي</span> يوسف · طلب توصيل</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <span class="sec__ghost" aria-hidden="true">VISIT</span>
+        <div class="sec__num">05</div>
+        <h2 class="sec__title">تعالى عندنا</h2>
+        <p class="sec__sub">الفرع مفتوح لحد متأخر، والتوصيل بيغطي سموحة وسيدي جابر.</p>
+      </div>
+      <div class="visit__card rv">
+        <div class="map" role="img" aria-label="خريطة موقع الفرع"><span class="map__pin"></span></div>
+        <div class="visit__body">
+          <div class="visit__row">
+            <span class="visit__ico"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+            <div><div class="visit__k">العنوان</div><div class="visit__v">12 شارع فوزي معاذ، سموحة، الإسكندرية</div></div>
+          </div>
+          <div class="visit__row">
+            <span class="visit__ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg></span>
+            <div><div class="visit__k">المواعيد</div><div class="visit__v">كل يوم · 1 الضهر — 2 بالليل</div></div>
+          </div>
+          <div class="visit__row">
+            <span class="visit__ico"><svg viewBox="0 0 24 24"><path d="M20 15.5a2 2 0 0 1-2.2 2 17 17 0 0 1-7.4-2.6 17 17 0 0 1-5.2-5.2A17 17 0 0 1 2.6 2.3 2 2 0 0 1 4.6.1h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.6 8a13 13 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <div><div class="visit__k">الطلب والتوصيل</div><div class="visit__v" dir="ltr">010 0000 0000</div></div>
+          </div>
+          <a class="visit__cta" href="https://wa.me/201000000000" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2.2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+            اطلب على واتساب
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__mark">COAL<span>HOUSE</span></div>
+  <p>برجر على الفحم · سموحة، الإسكندرية</p>
+  <div class="foot__links">
+    <a href="#menu">المنيو</a>
+    <a href="#story">حكايتنا</a>
+    <a href="#visit">الفروع</a>
+    <a href="https://wa.me/201000000000" target="_blank" rel="noopener">واتساب</a>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="تنقل سريع">
+  <a class="tab is-active" href="#menu" data-tab="menu">
+    <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    <span>المنيو</span>
+  </a>
+  <a class="tab" href="#visit" data-tab="visit">
+    <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+    <span>الفروع</span>
+  </a>
+  <a class="tab tab--cta" href="https://wa.me/201000000000" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2.2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+    <span>اطلب</span>
+  </a>
+</nav>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet__top">
+    <span class="brand-badge"><span>COAL</span><span>HOUSE</span></span>
+    <button class="sheet__close" id="sheetClose" aria-label="اقفل القائمة">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav class="sheet__nav">
+    <a href="#menu" data-close><i>01</i> المنيو</a>
+    <a href="#story" data-close><i>02</i> حكايتنا</a>
+    <a href="#visit" data-close><i>03</i> الفروع والمواعيد</a>
+    <a href="https://wa.me/201000000000" target="_blank" rel="noopener"><i>04</i> اطلب على واتساب</a>
+  </nav>
+  <div class="sheet__foot">سموحة، الإسكندرية<b dir="ltr">010 0000 0000</b></div>
+</div>
+
+<script>
+(function(){
+  var top = document.getElementById('top');
+  var sheet = document.getElementById('sheet');
+  var menuBtn = document.getElementById('menuBtn');
+  var sheetClose = document.getElementById('sheetClose');
+
+  function openSheet(){
+    sheet.classList.add('is-open');
+    sheet.setAttribute('aria-hidden','false');
+    menuBtn.setAttribute('aria-expanded','true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheet(){
+    sheet.classList.remove('is-open');
+    sheet.setAttribute('aria-hidden','true');
+    menuBtn.setAttribute('aria-expanded','false');
+    document.body.style.overflow = '';
+  }
+  menuBtn.addEventListener('click', openSheet);
+  sheetClose.addEventListener('click', closeSheet);
+  sheet.querySelectorAll('[data-close]').forEach(function(a){ a.addEventListener('click', closeSheet); });
+
+  window.addEventListener('scroll', function(){
+    top.classList.toggle('is-scrolled', window.scrollY > 20);
+  }, {passive:true});
+
+  // reveal on scroll
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el, i){
+    el.style.transitionDelay = (Math.min(i,6)*0.04)+'s';
+    io.observe(el);
+  });
+
+  // active category + tab
+  var secs = Array.prototype.slice.call(document.querySelectorAll('[data-sec]'));
+  var cats = Array.prototype.slice.call(document.querySelectorAll('.cat'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab[data-tab]'));
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var id = e.target.getAttribute('data-sec');
+      cats.forEach(function(c){ c.classList.toggle('is-active', c.getAttribute('data-cat') === id); });
+      var t = id === 'beef' || id === 'chicken' || id === 'sides' || id === 'sweets' ? 'menu' : id;
+      tabs.forEach(function(x){ x.classList.toggle('is-active', x.getAttribute('data-tab') === t); });
+    });
+  }, {threshold:.3, rootMargin:'-20% 0px -50% 0px'});
+  secs.forEach(function(s){ spy.observe(s); });
+
+  // WhatsApp order text per item
+  document.querySelectorAll('.card__add').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      var item = a.getAttribute('data-item');
+      var price = a.getAttribute('data-price');
+      var msg = 'مرحبا كول هاوس 👋\nعايز أطلب: ' + item + ' (' + price + ' جنيه)';
+      a.href = 'https://wa.me/201000000000?text=' + encodeURIComponent(msg);
+    });
+  });
+})();
+</script>
+</body>
+</html>

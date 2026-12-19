@@ -16,6 +16,17 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/almarai-400-arabic.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=15">
+<style id="s3d">
+/* s3d — مجسم WebGL واحد بيتنقل بين الأقسام. لو WebGL مش متاح الجسم بياخد .no-3d */
+.s3d-host{position:relative;inset:auto;width:100%;height:58vh;z-index:0;pointer-events:none;overflow:hidden;contain:layout paint}
+.s3d-host canvas{display:block;width:100%;height:100%;opacity:1;transition:opacity .18s ease}
+.s3d-host::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(58% 52% at 50% 46%, rgba(255,233,199,.13), rgba(255,233,199,0) 72%)}
+.s3d-host[data-light="1"]::before{background:radial-gradient(58% 52% at 50% 46%, rgba(0,0,0,.07), rgba(0,0,0,0) 72%)}
+@media (max-width:900px){
+  .s3d-host{height:48vh}
+}
+</style>
 </head>
 <body>
 <div class="rail" aria-hidden="true">
@@ -232,5 +243,6 @@
 function go(){import('./assets/js/scene.js?v=15').catch(function(){if(c)c.classList.add('no-webgl');});
   setTimeout(function(){if(c&&!c.dataset.ready)c.classList.add('no-webgl');},9000);}
 if(document.readyState==='complete')go();else window.addEventListener('load',go,{once:true});})();</script>
+<script type="module" src="s3d.js?v=1"></script>
 </body>
 </html>

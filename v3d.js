@@ -20,6 +20,9 @@
     '.v3d-fade{opacity:1}',
     '.v3d-in{opacity:1;transform:none}',
     '.v3d-hero-wrap{display:block;width:100%}',
+    '.v3d-hero-bd{position:absolute;inset:0;z-index:0;overflow:hidden}',
+    '.v3d-hero-bd img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}',
+    '.v3d-hero-sh{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.90) 0%,rgba(0,0,0,.62) 45%,rgba(0,0,0,.30) 100%)}',
     '.v3d-hero-ov{position:absolute;left:0;right:0;bottom:0;height:56%;z-index:2;pointer-events:none;display:grid;place-items:end center;padding:0 4% 3%}',
     '.v3d-hero-ov .v3d-stage{height:100%;width:100%;display:grid;place-items:end center}',
     '.v3d-hero-ov img{max-height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:0;box-shadow:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}',
@@ -68,7 +71,7 @@
     return fig;
   }
 
-  var hero = heroEl();
+  var hero = (CFG && CFG.heroSel) ? document.querySelector(CFG.heroSel) : heroEl();
 
   function doHero() {
     if (!hero) return;
@@ -80,11 +83,50 @@
     var hrr0 = hero.getBoundingClientRect();
     var full = hrr0.height > (window.innerHeight || 800) * 0.72;
     if (full) {
-      var ov = document.createElement('div');
-      ov.className = 'v3d-hero-wrap';
-      var st0 = buildStage(CFG.hero);
-      ov.appendChild(st0);
-      hero.parentNode.insertBefore(ov, hero.nextSibling);
+      var hA0 = hero.getBoundingClientRect();
+      hero.style.setProperty('background-image', 'url("' + CFG.hero + '")', 'important');
+      hero.style.setProperty('background-size', 'cover', 'important');
+      hero.style.setProperty('background-position', 'center', 'important');
+      hero.style.setProperty('background-repeat', 'no-repeat', 'important');
+      hero.style.setProperty('background-color', 'transparent', 'important');
+      hero.style.setProperty('background-attachment', 'fixed', 'important');
+      [].slice.call(hero.children).forEach(function (c) { if (c === shade) return; c.style.setProperty('background-image', 'none', 'important'); c.style.setProperty('background-color', 'transparent', 'important'); });
+      if (CFG.hideSel) {
+        try { [].slice.call(document.querySelectorAll(CFG.hideSel)).forEach(function (e2) { e2.style.setProperty('display', 'none', 'important'); }); } catch (e3) {}
+      }
+      [].slice.call(hero.querySelectorAll('img,picture,video,canvas,div,section,span')).forEach(function (c) {
+        var r = c.getBoundingClientRect();
+        if (!r.height || !r.width) return;
+        if ((r.width * r.height) < (hA0.width * hA0.height) * 0.45) return;
+        if ((c.textContent || '').trim().length > 2) return;
+        c.style.setProperty('opacity', '0', 'important');
+      });
+      var shade = document.createElement('div');
+      shade.className = 'v3d-hero-sh';
+      shade.style.zIndex = '1';
+      if (CFG.shade) shade.style.background = CFG.shade;
+      hero.insertBefore(shade, hero.firstChild);
+      if (CFG.panelSel) {
+        try {
+          [].slice.call(document.querySelectorAll(CFG.panelSel)).forEach(function (pn) {
+            pn.style.setProperty('background', 'rgba(12,9,7,.62)', 'important');
+            pn.style.setProperty('backdrop-filter', 'blur(6px)', 'important');
+            pn.style.setProperty('border-radius', '18px', 'important');
+            pn.style.setProperty('padding', '18px 16px', 'important');
+            pn.style.setProperty('margin', '0 14px', 'important');
+            pn.style.setProperty('position', 'relative', 'important');
+            pn.style.setProperty('z-index', '3', 'important');
+          });
+        } catch (e4) {}
+      }
+      [].slice.call(hero.querySelectorAll('h1,h2,p,a,button,span,strong')).forEach(function (t) {
+        t.style.setProperty('text-shadow', '0 2px 16px rgba(0,0,0,.9), 0 1px 3px rgba(0,0,0,.7)', 'important');
+        if (CFG.panelSel) {
+          t.style.setProperty('color', '#F7F0E7', 'important');
+          t.style.setProperty('-webkit-text-fill-color', '#F7F0E7', 'important');
+          t.style.setProperty('background', 'none', 'important');
+        }
+      });
       hero.classList.add('v3d-has-hero');
       document.body.classList.add('has-hero-3d');
       return;

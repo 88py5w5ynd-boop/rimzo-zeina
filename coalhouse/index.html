@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://88py5w5ynd-boop.github.io/rimzo-zeina/coalhouse/img/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080B09'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-size='36' font-weight='900' fill='%23FF5A1F' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="image" href="img/hero.jpg">
+<link rel="preload" as="image" href="img/hero-cut.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
@@ -91,21 +91,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero{
   position:relative;min-height:100svh;
   display:flex;flex-direction:column;align-items:center;
-  padding:calc(var(--top) + 6px) var(--pad) 0;
+  padding:calc(var(--top) + 4px) var(--pad) 0;
   overflow:hidden;
 }
 .hero::before{
   content:"";position:absolute;left:50%;top:34%;width:150vw;height:150vw;
   transform:translate(-50%,-50%);pointer-events:none;
-  background:radial-gradient(circle,rgba(255,90,31,.20),rgba(255,90,31,.05) 42%,transparent 66%);
+  background:radial-gradient(circle,rgba(255,90,31,.18),rgba(255,90,31,.04) 42%,transparent 66%);
   filter:blur(10px);
-}
-.hero__ghost{
-  position:absolute;left:50%;top:16%;transform:translateX(-50%);
-  font-family:"Anton",Impact,sans-serif;
-  font-size:min(38vw,300px);line-height:.8;letter-spacing:.02em;
-  color:transparent;-webkit-text-stroke:1px rgba(244,238,228,.12);
-  white-space:nowrap;pointer-events:none;user-select:none;
 }
 .hero__kicker{
   position:relative;z-index:2;margin-top:4px;
@@ -113,24 +106,85 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   display:flex;align-items:center;gap:10px;
 }
 .hero__kicker::before,.hero__kicker::after{content:"";width:22px;height:1px;background:var(--line2)}
+.hero__ghost{
+  position:absolute;left:50%;top:11%;transform:translateX(-50%);
+  font-family:"Anton",Impact,sans-serif;
+  font-size:min(38vw,300px);line-height:.8;letter-spacing:.02em;
+  color:transparent;-webkit-text-stroke:1px rgba(244,238,228,.12);
+  white-space:nowrap;pointer-events:none;user-select:none;will-change:transform;
+}
+
+/* 3D stage */
+.stage{
+  position:relative;z-index:2;width:100%;max-width:400px;
+  margin:4px auto 2px;aspect-ratio:870/860;
+  perspective:900px;perspective-origin:50% 44%;
+  touch-action:pan-y;
+}
+.stage__glow{
+  position:absolute;left:50%;top:46%;width:124%;height:112%;
+  transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,rgba(255,140,60,.26),rgba(255,90,31,.09) 42%,transparent 66%);
+  filter:blur(14px);will-change:transform;
+}
+.stage__dark{
+  position:absolute;left:50%;top:50%;width:122%;height:114%;
+  transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(ellipse 56% 54% at 50% 50%,#070403 0%,rgba(7,4,3,.94) 50%,rgba(7,4,3,.55) 66%,rgba(7,4,3,0) 82%);
+  filter:blur(8px);
+}
+.stage__scene{
+  position:absolute;inset:0;transform-style:preserve-3d;
+  will-change:transform;transform:rotateY(0deg) rotateX(0deg);
+}
 .hero__pic{
-  position:relative;z-index:2;width:min(92vw,470px);margin:0 auto -26px;
-  filter:contrast(1.06) saturate(1.06) drop-shadow(0 40px 50px rgba(0,0,0,.85));
-  -webkit-mask-image:radial-gradient(ellipse 72% 64% at 50% 47%,#000 46%,rgba(0,0,0,.82) 66%,rgba(0,0,0,.25) 84%,transparent 97%);
-  mask-image:radial-gradient(ellipse 72% 64% at 50% 47%,#000 46%,rgba(0,0,0,.82) 66%,rgba(0,0,0,.25) 84%,transparent 97%);
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  filter:drop-shadow(0 28px 38px rgba(0,0,0,.78)) contrast(1.04) saturate(1.05);
   animation:float 7s ease-in-out infinite;
 }
+@keyframes float{0%,100%{transform:translate3d(0,0,40px)}50%{transform:translate3d(0,-9px,40px)}}
 .hero__shadow{
-  position:absolute;z-index:1;left:50%;bottom:34%;width:62vw;max-width:330px;height:34px;
+  position:absolute;left:50%;bottom:1.5%;width:66%;height:22px;
   transform:translateX(-50%);border-radius:50%;
-  background:radial-gradient(ellipse,rgba(0,0,0,.85),rgba(0,0,0,0) 70%);
-  filter:blur(6px);
+  background:radial-gradient(ellipse,rgba(0,0,0,.9),rgba(0,0,0,0) 70%);
+  filter:blur(7px);will-change:transform,opacity;
 }
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+/* steam behind the burger */
+.stage__steam{position:absolute;inset:0;pointer-events:none}
+.stage__steam i{
+  position:absolute;bottom:52%;left:50%;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,246,236,.42),rgba(255,246,236,0) 72%);
+  filter:blur(16px);opacity:0;animation:steam 9s ease-in-out infinite;
+}
+.stage__steam i:nth-child(1){margin-left:-74px;animation-delay:.2s}
+.stage__steam i:nth-child(2){margin-left:-8px;width:150px;height:150px;animation-delay:2.4s}
+.stage__steam i:nth-child(3){margin-left:-112px;width:104px;height:104px;animation-delay:4.7s}
+.stage__steam i:nth-child(4){margin-left:34px;animation-delay:6.9s}
+@keyframes steam{
+  0%{opacity:0;transform:translate3d(0,30px,0) scale(.6)}
+  20%{opacity:.9}
+  60%{opacity:.45}
+  100%{opacity:0;transform:translate3d(0,-250px,0) scale(1.9)}
+}
+/* embers in front */
+.stage__sparks{position:absolute;inset:0;pointer-events:none}
+.stage__sparks i{
+  position:absolute;width:3px;height:3px;border-radius:50%;
+  background:var(--ember2);box-shadow:0 0 7px rgba(255,160,92,.85);
+  opacity:0;animation:spark linear infinite;
+}
+@keyframes spark{
+  0%{opacity:0;transform:translate3d(0,0,0) scale(.5)}
+  14%{opacity:.95}
+  70%{opacity:.6}
+  100%{opacity:0;transform:translate3d(var(--dx,18px),-170px,0) scale(.15)}
+}
+
 .hero__mark{
   position:relative;z-index:3;text-align:center;
   font-family:"Anton",Impact,sans-serif;
-  font-size:clamp(46px,15.5vw,110px);line-height:.86;letter-spacing:.015em;
+  font-size:clamp(46px,15.5vw,104px);line-height:.86;letter-spacing:.015em;margin-top:-10px;
+  will-change:transform;
 }
 .hero__mark span{display:block}
 .hero__mark span:last-child{
@@ -144,15 +198,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero__ar b{color:var(--ember);font-weight:800}
 .hero__cta{position:relative;z-index:3;display:flex;gap:10px;margin-top:20px;width:100%;max-width:400px}
 .btn{
+  position:relative;overflow:hidden;
   flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
   height:52px;border-radius:999px;font-weight:800;font-size:14.5px;
-  transition:transform .18s ease,box-shadow .18s ease;
+  transition:transform .18s ease,box-shadow .25s ease;
 }
 .btn:active{transform:scale(.97)}
 .btn--fill{
   background:linear-gradient(135deg,var(--ember),#E8420E);
   color:#120703;box-shadow:0 12px 30px rgba(255,90,31,.28);
 }
+.btn--fill::after{
+  content:"";position:absolute;top:-40%;bottom:-40%;left:-70%;width:38%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);
+  transform:skewX(-18deg);animation:sheen 5.5s ease-in-out infinite;pointer-events:none;
+}
+@keyframes sheen{0%,70%{left:-70%}86%,100%{left:135%}}
 .btn--ghost{border:1px solid var(--line2);background:rgba(244,238,228,.04);color:var(--bone);font-weight:700}
 .hero__scroll{
   position:relative;z-index:3;margin-top:auto;padding:18px 0 6px;
@@ -377,10 +438,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (min-width:860px){
   :root{--pad:32px}
   .hero{min-height:100svh;padding-top:calc(var(--top) + 10px);padding-bottom:96px;justify-content:center}
-  .hero__pic{width:auto;height:min(44svh,430px);margin-bottom:-14px}
-  .hero__shadow{bottom:auto;top:calc(50% + min(21svh,205px));width:min(30vw,300px)}
+  .stage{height:min(48svh,500px);width:auto;max-width:min(92vw,500px);margin:0 auto -6px}
   .hero__mark{font-size:clamp(58px,min(8.6vw,11.4vh),124px)}
-  .hero__ghost{top:6%;-webkit-text-stroke:1px rgba(244,238,228,.055);font-size:min(30vw,260px)}
+  .hero__ghost{top:2%;-webkit-text-stroke:1px rgba(244,238,228,.055);font-size:min(30vw,290px)}
   .hero__ar{font-size:17px;margin-top:10px}
   .hero__cta{max-width:440px;margin-top:14px}
   .hero__scroll{padding:10px 0 0}
@@ -419,12 +479,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </header>
 
 <main>
-  <section class="hero">
-    <span class="hero__ghost" aria-hidden="true">COAL</span>
+  <section class="hero" id="hero">
     <p class="hero__kicker">مشويات على الفحم · سموحة</p>
-    <span class="hero__shadow" aria-hidden="true"></span>
-    <img class="hero__pic" src="img/hero.jpg" alt="برجر بيف دبل بالشيدر السايح" width="900" height="1125" fetchpriority="high">
-    <h1 class="hero__mark"><span>COAL</span><span>HOUSE</span></h1>
+    <div class="stage" id="stage">
+      <div class="stage__glow" id="glow" aria-hidden="true"></div>
+      <div class="stage__dark" aria-hidden="true"></div>
+      <span class="hero__ghost" id="ghost" aria-hidden="true">COAL</span>
+      <div class="stage__scene" id="scene">
+        <div class="stage__steam" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <img class="hero__pic" id="heroPic" src="img/hero-cut.webp" alt="برجر بيف دبل بالشيدر السايح" width="820" height="810" fetchpriority="high">
+        <div class="stage__sparks" id="sparks" aria-hidden="true"></div>
+      </div>
+      <span class="hero__shadow" id="heroShadow" aria-hidden="true"></span>
+    </div>
+    <h1 class="hero__mark" id="heroMark"><span>COAL</span><span>HOUSE</span></h1>
     <p class="hero__ar">بيف طازج، <b>فحم حقيقي</b>، ومفيش حاجة مجمدة</p>
     <div class="hero__cta">
       <a class="btn btn--fill" href="https://wa.me/201000000000" target="_blank" rel="noopener">اطلب دلوقتي</a>
@@ -614,10 +682,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <span class="kicker">الفحم مش ديكور</span>
       <h2>بنشوي على فحم حقيقي، مش على صاج كهربا</h2>
       <p>الفحم بيدي الطعم اللي مش بيتقلد: قشرة كراميلية من برة، ولحمة طرية من جوة. بنفرم اللحمة كل يوم، وبنتبلها 48 ساعة قبل ما تقرب من النار.</p>
-      <ul class="stats">
-        <li><b>48h</b><span>تتبيل</span></li>
-        <li><b>100%</b><span>بيف طازج</span></li>
-        <li><b>0</b><span>مجمدات</span></li>
+      <ul class="stats rv">
+        <li><b data-count="48" data-suffix="h">48h</b><span>تتبيل</span></li>
+        <li><b data-count="100" data-suffix="%">100%</b><span>بيف طازج</span></li>
+        <li><b data-count="0">0</b><span>مجمدات</span></li>
       </ul>
     </div>
   </section>
@@ -753,7 +821,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     var vh = window.innerHeight || document.documentElement.clientHeight;
     pending = pending.filter(function(el){
       var r = el.getBoundingClientRect();
-      if(r.top < vh * 0.92 && r.bottom > 0){ el.classList.add('in'); return false; }
+      if(r.top < vh * 0.92 && r.bottom > 0){
+        el.classList.add('in');
+        el.querySelectorAll('[data-count]').forEach(runCount);
+        if(el.hasAttribute('data-count')) runCount(el);
+        return false;
+      }
       return true;
     });
   }
@@ -784,6 +857,92 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     });
   }, {threshold:.3, rootMargin:'-20% 0px -50% 0px'});
   secs.forEach(function(s){ spy.observe(s); });
+
+  // ---- count up numbers ----
+  function runCount(el){
+    if(el.getAttribute('data-done')) return;
+    el.setAttribute('data-done','1');
+    var target = parseFloat(el.getAttribute('data-count')) || 0;
+    var suffix = el.getAttribute('data-suffix') || '';
+    var dur = 1100, t0 = null;
+    function step(ts){
+      if(t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur);
+      var e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(target * e) + suffix;
+      if(k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // ---- hero 3D motion: pointer + touch + scroll + idle ----
+  (function(){
+    var stage = document.getElementById('stage');
+    var scene = document.getElementById('scene');
+    if(!stage || !scene) return;
+    var shadow = document.getElementById('heroShadow');
+    var glow = document.getElementById('glow');
+    var ghost = document.getElementById('ghost');
+    var mark = document.getElementById('heroMark');
+    var sparks = document.getElementById('sparks');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if(sparks && !reduce){
+      for(var i = 0; i < 16; i++){
+        var s = document.createElement('i');
+        var sz = Math.random() < .4 ? 5 : 3;
+        s.style.left = (8 + Math.random() * 84).toFixed(1) + '%';
+        s.style.top = (30 + Math.random() * 58).toFixed(1) + '%';
+        s.style.width = s.style.height = sz + 'px';
+        s.style.animationDuration = (4.5 + Math.random() * 4).toFixed(1) + 's';
+        s.style.animationDelay = (-Math.random() * 6).toFixed(1) + 's';
+        s.style.setProperty('--dx', (Math.random() * 44 - 22).toFixed(0) + 'px');
+        sparks.appendChild(s);
+      }
+    }
+
+    var tx = 0, ty = 0, cx = 0, cy = 0, t0 = null;
+    function pointer(x, y){
+      var r = stage.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, ((x - r.left) / r.width - .5) * 2));
+      ty = Math.max(-1, Math.min(1, ((y - r.top) / r.height - .5) * 2));
+    }
+    window.addEventListener('pointermove', function(e){ pointer(e.clientX, e.clientY); }, {passive:true});
+    window.addEventListener('touchmove', function(e){
+      if(e.touches && e.touches[0]) pointer(e.touches[0].clientX, e.touches[0].clientY);
+    }, {passive:true});
+
+    function frame(ts){
+      if(t0 === null) t0 = ts;
+      var time = (ts - t0) / 1000;
+      var sy = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      if(sy > vh * 1.25){ requestAnimationFrame(frame); return; }
+      var p = Math.min(1, Math.max(0, sy / vh));
+      var idleY = Math.sin(time * .55) * 4.5;
+      var idleX = Math.cos(time * .42) * 2.6;
+      var tgtY = tx * 15 + idleY + p * 24;
+      var tgtX = -ty * 10 + idleX;
+      cx += (tgtY - cx) * .07;
+      cy += (tgtX - cy) * .07;
+      scene.style.transform = 'rotateY(' + cx.toFixed(2) + 'deg) rotateX(' + cy.toFixed(2) + 'deg) translate3d(0,' + (p * 22).toFixed(1) + 'px,0) scale(' + (1 - p * .07).toFixed(3) + ')';
+      if(shadow){
+        shadow.style.transform = 'translateX(-50%) translateX(' + (-cx * 1.7).toFixed(1) + 'px) scaleX(' + (1 - Math.min(.4, Math.abs(cx) / 70)).toFixed(3) + ')';
+        shadow.style.opacity = (0.95 - Math.min(.55, Math.abs(cx) / 34)).toFixed(2);
+      }
+      if(glow){
+        glow.style.transform = 'translate(-50%,-50%) translate3d(' + (cx * 1.9).toFixed(1) + 'px,' + (cy * -1.4).toFixed(1) + 'px,0) scale(' + (1 + Math.abs(cx) / 240).toFixed(3) + ')';
+      }
+      if(ghost){
+        ghost.style.transform = 'translateX(-50%) translate3d(' + (cx * -2.4).toFixed(1) + 'px,' + (cy * -1.8).toFixed(1) + 'px,0)';
+      }
+      if(mark){
+        mark.style.transform = 'translate3d(0,' + (p * -14).toFixed(1) + 'px,0)';
+      }
+      requestAnimationFrame(frame);
+    }
+    if(!reduce) requestAnimationFrame(frame);
+  })();
 
   // WhatsApp order text per item
   document.querySelectorAll('.card__add').forEach(function(a){

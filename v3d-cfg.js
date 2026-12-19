@@ -1,1 +1,1 @@
-window.V3D={"hero": "hero-3d.webp"};
+window.V3D={"hero": "hero-3d.webp", "secs": [{"img": "sec-3d-a.webp"}, {"img": "sec-3d-b.webp"}]};

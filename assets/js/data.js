@@ -3,8 +3,8 @@ window.ZEINA_DEFAULTS = {
   settings: {
     shopName: 'زينة',
     tagline: 'توزيعات وهدايا مناسبات',
-    phone: '0100 0000 0000',
-    phoneIntl: '201000000000',
+    phone: '',
+    phoneIntl: '',
     address: 'مدينة نصر، القاهرة',
     hours: 'كل يوم ١١ص – ١٠م · الجمعة من ٢م',
     delivery: 'توصيل لكل القاهرة في ٢–٣ أيام عمل',

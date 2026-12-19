@@ -15,7 +15,7 @@
     qa('[data-address-text]').forEach(function (el) { el.textContent = s.address; });
     qa('[data-hours-text]').forEach(function (el) { el.textContent = s.hours; });
     qa('[data-delivery-text]').forEach(function (el) { el.textContent = s.delivery; });
-    qa('[data-tel-link]').forEach(function (el) { if (s.phone === '0100 0000 0000') el.removeAttribute('href');
+    qa('[data-tel-link]').forEach(function (el) { if (s.phone === '') el.removeAttribute('href');
       else el.setAttribute('href', 'tel:' + String(s.phone).replace(/[^\d+]/g, ''));  });
     qa('[data-wa-link]').forEach(function (el) {
       if (el.hasAttribute('data-wa-product')) return;

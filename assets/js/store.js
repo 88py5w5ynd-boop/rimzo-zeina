@@ -262,7 +262,7 @@
 
   function waUrl(text) {
     var num = String(data().settings.phoneIntl || '').replace(/\D/g, '');
-    return 'https://wa.me/' + (num === '201000000000' ? '' : num) + '?text=' + encodeURIComponent(text || '');
+    return 'https://wa.me/' + (num === '' ? '' : num) + '?text=' + encodeURIComponent(text || '');
   }
 
   window.Z = {

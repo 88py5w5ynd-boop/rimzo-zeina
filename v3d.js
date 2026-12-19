@@ -20,6 +20,9 @@
     '.v3d-fade{opacity:1}',
     '.v3d-in{opacity:1;transform:none}',
     '.v3d-hero-wrap{display:block;width:100%}',
+    '.v3d-hero-ov{position:absolute;left:0;right:0;bottom:0;height:56%;z-index:2;pointer-events:none;display:grid;place-items:end center;padding:0 4% 3%}',
+    '.v3d-hero-ov .v3d-stage{height:100%;width:100%;display:grid;place-items:end center}',
+    '.v3d-hero-ov img{max-height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:0;box-shadow:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}',
     '.v3d-bg{position:absolute!important;inset:0;width:100%!important;height:100%!important;z-index:0}',
     '.v3d-bg .v3d-stage,.v3d-bg img{width:100%;height:100%;max-height:none;border-radius:0;box-shadow:none}',
     '.v3d-bg img{object-fit:cover;object-position:center}',
@@ -74,11 +77,14 @@
     if (!host) { var cv = hero.querySelector('canvas'); if (cv) host = cv.parentElement; }
     var hcs0 = getComputedStyle(hero);
     var hasBgImg = hcs0.backgroundImage && hcs0.backgroundImage !== 'none' && /url\(/.test(hcs0.backgroundImage);
-    if (hasBgImg && !host) {
-      hero.style.backgroundImage = 'url("' + CFG.hero + '")';
-      hero.style.backgroundSize = 'cover';
-      hero.style.backgroundPosition = 'center';
-      hero.style.backgroundRepeat = 'no-repeat';
+    var hrr0 = hero.getBoundingClientRect();
+    var full = hrr0.height > (window.innerHeight || 800) * 0.72;
+    if (full) {
+      var ov = document.createElement('div');
+      ov.className = 'v3d-hero-wrap';
+      var st0 = buildStage(CFG.hero);
+      ov.appendChild(st0);
+      hero.parentNode.insertBefore(ov, hero.nextSibling);
       hero.classList.add('v3d-has-hero');
       document.body.classList.add('has-hero-3d');
       return;
@@ -93,12 +99,18 @@
       host.style.minHeight = '0';
       if (!isBg) host.style.width = '100%';
     } else {
+      if (hasBgImg) {
+        hero.style.backgroundImage = 'none';
+        hero.style.backgroundColor = CFG.bg || '#111';
+      }
+      [].slice.call(hero.querySelectorAll('img,picture,video')).forEach(function (m) {
+        var r = m.getBoundingClientRect();
+        if (r.width > 180 && r.height > 110) m.style.display = 'none';
+      });
       var wrap = document.createElement('div');
       wrap.className = 'v3d-hero-wrap';
       wrap.appendChild(stage);
-      var hasMedia = hero.querySelector('img, picture, video, [class*="slider"], [class*="swiper"], [class*="carousel"]');
-      if (hasMedia) hero.insertBefore(wrap, hero.firstChild);
-      else hero.parentNode.insertBefore(wrap, hero.nextSibling);
+      hero.appendChild(wrap);
     }
     hero.classList.add('v3d-has-hero');
     document.body.classList.add('has-hero-3d');

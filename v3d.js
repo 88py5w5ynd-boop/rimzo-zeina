@@ -96,7 +96,9 @@
       var wrap = document.createElement('div');
       wrap.className = 'v3d-hero-wrap';
       wrap.appendChild(stage);
-      hero.parentNode.insertBefore(wrap, hero.nextSibling);
+      var hasMedia = hero.querySelector('img, picture, video, [class*="slider"], [class*="swiper"], [class*="carousel"]');
+      if (hasMedia) hero.insertBefore(wrap, hero.firstChild);
+      else hero.parentNode.insertBefore(wrap, hero.nextSibling);
     }
     hero.classList.add('v3d-has-hero');
     document.body.classList.add('has-hero-3d');

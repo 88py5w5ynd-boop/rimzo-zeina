@@ -13,10 +13,10 @@ window.DEFAULTS = {
     heroTitle: 'توزيعات مرتبة بأشكال تليق بالمناسبة',
     heroLead: 'بنجهز توزيعات الفرح والسبوع والخطوبة بألوان هادية تختارها بنفسك. تقولنا العدد واللون، وإحنا نجهز الشكل.',
     cta: 'اطلب توزيعات',
-    heroImg: 'assets/img/hero.webp',
+    heroImg: 'assets/img/hero.webp?v=1',
     aboutTitle: 'شغل هادي، وبيبان في الصور',
     aboutText: 'بنشتغل على التوزيعات من ٢٠٢١، وأكتر حاجة بنسمعها إن الشكل بيبان مرتب في صور الفرح.\nبنبعت صورة العينة قبل ما نبدأ التجهيز، ومفيش مفاجآت في السعر.',
-    aboutImg: 'assets/img/about.webp'
+    aboutImg: 'assets/img/about.webp?v=1'
   },
   tiers: [
     { name: '٥٠ قطعة', price: 65, note: 'سعر القطعة' },
@@ -24,12 +24,12 @@ window.DEFAULTS = {
     { name: '٢٠٠ قطعة', price: 50, note: 'خصم ٢٣٪' }
   ],
   products: [
-    { name: 'توزيعة فرح شيفون', price: 55, cat: 'فرح', unit: 'للقطعة', img: 'assets/img/p1.webp', badge: 'الأكثر طلبًا', desc: 'كيس شيفون باللون اللي تختاره، شوكولاتة وكارت مطبوع.' },
-    { name: 'علبة فرح خشب', price: 85, cat: 'فرح', unit: 'للقطعة', img: 'assets/img/p2.webp', badge: '', desc: 'علبة خشب صغيرة محفور عليها أول حروف الاسمين.' },
-    { name: 'بوكس سبوع', price: 45, cat: 'سبوع', unit: 'للقطعة', img: 'assets/img/p3.webp', badge: '', desc: 'بوكس سماوي أو بمبي، حلاوة وكارت اسم البيبي.' },
-    { name: 'علبة خطوبة مخمل', price: 65, cat: 'خطوبة', unit: 'للقطعة', img: 'assets/img/p4.webp', badge: '', desc: 'علبة مخمل بحلوى وكارت، بلون النبيتي أو الأخضر.' },
-    { name: 'فانوس رمضان خشب', price: 70, cat: 'رمضان', unit: 'للقطعة', img: 'assets/img/p5.webp', badge: 'موسمي', desc: 'فانوس خشب صغير جواه شوكولاتة، هدية رمضان.' },
-    { name: 'توزيعة عيد ميلاد', price: 35, cat: 'عيد ميلاد', unit: 'للقطعة', img: 'assets/img/p6.webp', badge: '', desc: 'كوب كيك في علبة شفافة بفيونكة وكارت.' }
+    { name: 'توزيعة فرح شيفون', price: 55, cat: 'فرح', unit: 'للقطعة', img: 'assets/img/p1.webp?v=1', badge: 'الأكثر طلبًا', desc: 'كيس شيفون باللون اللي تختاره، شوكولاتة وكارت مطبوع.' },
+    { name: 'علبة فرح خشب', price: 85, cat: 'فرح', unit: 'للقطعة', img: 'assets/img/p2.webp?v=1', badge: '', desc: 'علبة خشب صغيرة محفور عليها أول حروف الاسمين.' },
+    { name: 'بوكس سبوع', price: 45, cat: 'سبوع', unit: 'للقطعة', img: 'assets/img/p3.webp?v=1', badge: '', desc: 'بوكس سماوي أو بمبي، حلاوة وكارت اسم البيبي.' },
+    { name: 'علبة خطوبة مخمل', price: 65, cat: 'خطوبة', unit: 'للقطعة', img: 'assets/img/p4.webp?v=1', badge: '', desc: 'علبة مخمل بحلوى وكارت، بلون النبيتي أو الأخضر.' },
+    { name: 'فانوس رمضان خشب', price: 70, cat: 'رمضان', unit: 'للقطعة', img: 'assets/img/p5.webp?v=1', badge: 'موسمي', desc: 'فانوس خشب صغير جواه شوكولاتة، هدية رمضان.' },
+    { name: 'توزيعة عيد ميلاد', price: 35, cat: 'عيد ميلاد', unit: 'للقطعة', img: 'assets/img/p6.webp?v=1', badge: '', desc: 'كوب كيك في علبة شفافة بفيونكة وكارت.' }
   ],
   why: [
     { title: 'عينة قبل التجهيز', text: 'بنبعتلك صورة العينة قبل ما نبدأ، وتوافق عليها.' },

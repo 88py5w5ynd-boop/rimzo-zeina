@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="COALHOUSE — برجر على الفحم">
 <meta property="og:description" content="بيف طازج، فحم حقيقي، ومفيش حاجة مجمدة. سموحة، الإسكندرية.">
-<meta property="og:image" content="https://88py5w5ynd-boop.github.io/rimzo-coalhouse/img/hero.jpg">
+<meta property="og:image" content="https://88py5w5ynd-boop.github.io/rimzo-zeina/coalhouse/img/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080B09'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-size='36' font-weight='900' fill='%23FF5A1F' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="img/hero.jpg">
@@ -116,8 +116,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero__pic{
   position:relative;z-index:2;width:min(92vw,470px);margin:0 auto -26px;
   filter:contrast(1.06) saturate(1.06) drop-shadow(0 40px 50px rgba(0,0,0,.85));
-  -webkit-mask-image:radial-gradient(ellipse 66% 58% at 50% 47%,#000 52%,rgba(0,0,0,.55) 72%,transparent 88%);
-  mask-image:radial-gradient(ellipse 66% 58% at 50% 47%,#000 52%,rgba(0,0,0,.55) 72%,transparent 88%);
+  -webkit-mask-image:radial-gradient(ellipse 72% 64% at 50% 47%,#000 46%,rgba(0,0,0,.82) 66%,rgba(0,0,0,.25) 84%,transparent 97%);
+  mask-image:radial-gradient(ellipse 72% 64% at 50% 47%,#000 46%,rgba(0,0,0,.82) 66%,rgba(0,0,0,.25) 84%,transparent 97%);
   animation:float 7s ease-in-out infinite;
 }
 .hero__shadow{
@@ -376,12 +376,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- desktop ---------- */
 @media (min-width:860px){
   :root{--pad:32px}
-  .hero{min-height:100svh;padding-top:calc(var(--top) + 16px)}
-  .hero__pic{width:min(46vw,470px)}
-  .hero__mark{font-size:clamp(80px,9vw,130px)}
-  .hero__ghost{top:9%;-webkit-text-stroke:1px rgba(244,238,228,.055);font-size:min(30vw,260px)}
-  .hero__ar{font-size:17px}
-  .hero__cta{max-width:440px}
+  .hero{min-height:100svh;padding-top:calc(var(--top) + 10px);padding-bottom:96px;justify-content:center}
+  .hero__pic{width:auto;height:min(44svh,430px);margin-bottom:-14px}
+  .hero__shadow{bottom:auto;top:calc(50% + min(21svh,205px));width:min(30vw,300px)}
+  .hero__mark{font-size:clamp(58px,min(8.6vw,11.4vh),124px)}
+  .hero__ghost{top:6%;-webkit-text-stroke:1px rgba(244,238,228,.055);font-size:min(30vw,260px)}
+  .hero__ar{font-size:17px;margin-top:10px}
+  .hero__cta{max-width:440px;margin-top:14px}
+  .hero__scroll{padding:10px 0 0}
   .grid{grid-template-columns:repeat(2,1fr);gap:20px}
   .sec__title{font-size:34px}
   .story{display:grid;grid-template-columns:1.05fr 1fr;align-items:center}

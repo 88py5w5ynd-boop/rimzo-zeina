@@ -17,7 +17,7 @@
     '.v3d-art img{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 30px 55px -28px rgba(0,0,0,.42);',
     '  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out}',
     '.v3d-art figcaption{margin-top:10px;font-size:13px;opacity:.7;text-align:center}',
-    '.v3d-fade{opacity:0;transform:translateY(26px) scale(.98);transition:opacity .7s ease,transform .7s ease}',
+    '.v3d-fade{opacity:1}',
     '.v3d-in{opacity:1;transform:none}',
     '.v3d-hero-wrap{display:block;width:100%}',
     '.v3d-bg{position:absolute!important;inset:0;width:100%!important;height:100%!important;z-index:0}',

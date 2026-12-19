@@ -117,7 +117,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* 3D stage */
 .stage{
   position:relative;z-index:2;width:100%;max-width:400px;
-  margin:4px auto 2px;aspect-ratio:870/860;
+  margin:4px auto 2px;aspect-ratio:870/878;
   perspective:900px;perspective-origin:50% 44%;
   touch-action:pan-y;
 }
@@ -132,6 +132,35 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   transform:translate(-50%,-50%);pointer-events:none;
   background:radial-gradient(ellipse 56% 54% at 50% 50%,#070403 0%,rgba(7,4,3,.94) 50%,rgba(7,4,3,.55) 66%,rgba(7,4,3,0) 82%);
   filter:blur(8px);
+}
+
+/* exploded sandwich stack */
+.stack{position:absolute;inset:0;transform-style:preserve-3d}
+.lay{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  filter:drop-shadow(0 9px 14px rgba(0,0,0,.55));
+  will-change:transform;transform:translate3d(0,0,0);
+}
+.knife{
+  position:absolute;left:52%;top:0;width:104px;height:100%;z-index:6;pointer-events:none;
+  opacity:0;transform:translate(-50%,-118%) rotate(-14deg);
+  will-change:transform,opacity;filter:drop-shadow(0 10px 22px rgba(0,0,0,.75));
+}
+.knife__blade{
+  position:absolute;left:50%;top:0;width:30px;height:70%;transform:translateX(-50%);
+  background:linear-gradient(90deg,#5d6672,#c9d3df 26%,#ffffff 44%,#eef4fb 52%,#9aa5b3 68%,#464d56);
+  clip-path:polygon(50% 0%,100% 90%,50% 100%,0% 90%);
+  box-shadow:0 0 26px rgba(190,215,255,.5),inset 0 0 6px rgba(255,255,255,.6);
+}
+.knife__handle{
+  position:absolute;left:50%;top:70%;width:22px;height:26%;transform:translateX(-50%);
+  background:linear-gradient(90deg,#1b120c,#573c29 38%,#2a1c13);
+  border-radius:3px 3px 7px 7px;box-shadow:inset 0 0 5px rgba(0,0,0,.8);
+}
+.cutline{
+  position:absolute;left:4%;right:4%;top:47%;height:2px;z-index:7;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.2) 12%,#fff 45%,#ffd7a3 55%,rgba(255,255,255,.2) 88%,transparent);
+  box-shadow:0 0 16px rgba(255,214,165,.95),0 0 34px rgba(255,150,60,.55);
 }
 .stage__scene{
   position:absolute;inset:0;transform-style:preserve-3d;
@@ -152,19 +181,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* steam behind the burger */
 .stage__steam{position:absolute;inset:0;pointer-events:none}
 .stage__steam i{
-  position:absolute;bottom:52%;left:50%;width:150px;height:150px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,246,236,.42),rgba(255,246,236,0) 72%);
-  filter:blur(16px);opacity:0;animation:steam 9s ease-in-out infinite;
+  position:absolute;bottom:48%;left:50%;width:165px;height:165px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,248,240,.62),rgba(255,248,240,0) 72%);
+  filter:blur(15px);opacity:0;animation:steam 7.5s ease-in-out infinite;
 }
 .stage__steam i:nth-child(1){margin-left:-74px;animation-delay:.2s}
 .stage__steam i:nth-child(2){margin-left:-8px;width:150px;height:150px;animation-delay:2.4s}
 .stage__steam i:nth-child(3){margin-left:-112px;width:104px;height:104px;animation-delay:4.7s}
 .stage__steam i:nth-child(4){margin-left:34px;animation-delay:6.9s}
+.stage__steam i:nth-child(5){margin-left:-52px;width:190px;height:190px;animation-delay:1.3s}
+.stage__steam i:nth-child(6){margin-left:62px;width:130px;height:130px;animation-delay:3.6s}
+.stage__steam i:nth-child(7){margin-left:-140px;width:150px;height:150px;animation-delay:5.4s}
+.stage__steam i:nth-child(8){margin-left:96px;width:110px;height:110px;animation-delay:7.1s}
 @keyframes steam{
-  0%{opacity:0;transform:translate3d(0,30px,0) scale(.6)}
-  20%{opacity:.9}
-  60%{opacity:.45}
-  100%{opacity:0;transform:translate3d(0,-250px,0) scale(1.9)}
+  0%{opacity:0;transform:translate3d(0,40px,0) scale(.55)}
+  15%{opacity:1}
+  55%{opacity:.8}
+  100%{opacity:0;transform:translate3d(0,-300px,0) scale(2.1)}
 }
 /* embers in front */
 .stage__sparks{position:absolute;inset:0;pointer-events:none}
@@ -290,11 +323,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     radial-gradient(120% 80% at 50% 15%,rgba(255,90,31,.16),transparent 62%),
     linear-gradient(170deg,#18211B,#0B100D);
 }
+.card__media{perspective:760px}
 .card__media img{
-  width:100%;height:100%;object-fit:cover;
-  transition:transform .7s cubic-bezier(.2,.7,.2,1);
+  width:100%;height:100%;object-fit:contain;padding:7% 5%;
+  transform:translate3d(0,var(--py,0px),0) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) scale(var(--sc,1.02));
+  filter:drop-shadow(0 22px 26px rgba(0,0,0,.6));
+  transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  will-change:transform;
 }
-.card:hover .card__media img{transform:scale(1.045)}
+.card:hover .card__media img{--sc:1.07}
+.card__media::after{
+  content:"";position:absolute;left:50%;bottom:6%;width:62%;height:14px;
+  transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,0,0,.75),rgba(0,0,0,0) 72%);
+  filter:blur(6px);pointer-events:none;
+}
 .card__badge{
   position:absolute;top:12px;inset-inline-start:12px;
   font-size:10.5px;font-weight:800;letter-spacing:.04em;
@@ -486,8 +529,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <div class="stage__dark" aria-hidden="true"></div>
       <span class="hero__ghost" id="ghost" aria-hidden="true">COAL</span>
       <div class="stage__scene" id="scene">
-        <div class="stage__steam" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <img class="hero__pic" id="heroPic" src="img/hero-cut.webp" alt="برجر بيف دبل بالشيدر السايح" width="820" height="810" fetchpriority="high">
+        <div class="stage__steam" id="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="stack" id="stack" role="img" aria-label="برجر بيف دبل بالشيدر السايح">
+          <img class="lay" src="img/layer1.webp" width="870" height="878" alt="" fetchpriority="high" decoding="async">
+          <img class="lay" src="img/layer2.webp" width="870" height="878" alt="" loading="lazy" decoding="async">
+          <img class="lay" src="img/layer3.webp" width="870" height="878" alt="" loading="lazy" decoding="async">
+          <img class="lay" src="img/layer4.webp" width="870" height="878" alt="" loading="lazy" decoding="async">
+          <img class="lay" src="img/layer5.webp" width="870" height="878" alt="" loading="lazy" decoding="async">
+          <img class="lay" src="img/layer6.webp" width="870" height="878" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="knife" id="knife" aria-hidden="true"><span class="knife__blade"></span><span class="knife__handle"></span></div>
+        <div class="cutline" id="cutline" aria-hidden="true"></div>
         <div class="stage__sparks" id="sparks" aria-hidden="true"></div>
       </div>
       <span class="hero__shadow" id="heroShadow" aria-hidden="true"></span>
@@ -528,7 +580,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <article class="card rv">
           <div class="card__media">
             <span class="card__badge">الأكثر طلبًا</span>
-            <img src="img/hero.jpg" alt="الدبل سموك" loading="lazy" width="900" height="1125">
+            <img src="img/hero-cut.webp" alt="الدبل سموك" loading="lazy" width="870" height="860">
           </div>
           <div class="card__body">
             <div class="card__row"><h3 class="card__name">الدبل سموك</h3><span class="card__price">165<i>جنيه</i></span></div>
@@ -540,7 +592,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
         <article class="card rv">
           <div class="card__media">
-            <img src="img/bacon.jpg" alt="البيكون كرانش" loading="lazy" width="900" height="1125">
+            <img src="img/cut-bacon.webp" alt="البيكون كرانش" loading="lazy" width="900" height="1125">
           </div>
           <div class="card__body">
             <div class="card__row"><h3 class="card__name">البيكون كرانش</h3><span class="card__price">175<i>جنيه</i></span></div>
@@ -552,7 +604,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
         <article class="card rv">
           <div class="card__media">
-            <img src="img/classic.jpg" alt="الكلاسيك" loading="lazy" width="900" height="1125">
+            <img src="img/cut-classic.webp" alt="الكلاسيك" loading="lazy" width="900" height="1125">
           </div>
           <div class="card__body">
             <div class="card__row"><h3 class="card__name">الكلاسيك</h3><span class="card__price">130<i>جنيه</i></span></div>
@@ -576,7 +628,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <div class="grid">
         <article class="card rv">
           <div class="card__media">
-            <img src="img/chicken.jpg" alt="كريسبي كول" loading="lazy" width="900" height="1125">
+            <img src="img/cut-chicken.webp" alt="كريسبي كول" loading="lazy" width="900" height="1125">
           </div>
           <div class="card__body">
             <div class="card__row"><h3 class="card__name">كريسبي كول</h3><span class="card__price">145<i>جنيه</i></span></div>
@@ -588,7 +640,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
         <article class="card rv">
           <div class="card__media">
-            <img src="img/wings.jpg" alt="أجنحة بافلو" loading="lazy" width="900" height="1125">
+            <img src="img/cut-wings.webp" alt="أجنحة بافلو" loading="lazy" width="900" height="1125">
           </div>
           <div class="card__body">
             <div class="card__row"><h3 class="card__name">أجنحة بافلو</h3><span class="card__price">120<i>جنيه</i></span></div>
@@ -612,7 +664,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <div class="grid">
         <article class="card rv">
           <div class="card__media">
-            <img src="img/fries.jpg" alt="فرايز بالشيدر" loading="lazy" width="900" height="1125">
+            <img src="img/cut-fries.webp" alt="فرايز بالشيدر" loading="lazy" width="900" height="1125">
           </div>
           <div class="card__body">
             <div class="card__row"><h3 class="card__name">فرايز بالشيدر</h3><span class="card__price">95<i>جنيه</i></span></div>
@@ -624,7 +676,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
         <article class="card rv">
           <div class="card__media">
-            <img src="img/onion.jpg" alt="أونيون رينجز" loading="lazy" width="900" height="1125">
+            <img src="img/cut-onion.webp" alt="أونيون رينجز" loading="lazy" width="900" height="1125">
           </div>
           <div class="card__body">
             <div class="card__row"><h3 class="card__name">أونيون رينجز</h3><span class="card__price">75<i>جنيه</i></span></div>
@@ -648,7 +700,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <div class="grid">
         <article class="card rv">
           <div class="card__media">
-            <img src="img/shake.jpg" alt="ميلك شيك شوكولاتة" loading="lazy" width="900" height="1125">
+            <img src="img/cut-shake.webp" alt="ميلك شيك شوكولاتة" loading="lazy" width="900" height="1125">
           </div>
           <div class="card__body">
             <div class="card__row"><h3 class="card__name">ميلك شيك شوكولاتة</h3><span class="card__price">85<i>جنيه</i></span></div>
@@ -660,7 +712,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
         <article class="card rv">
           <div class="card__media">
-            <img src="img/cookies.jpg" alt="كوكيز بالشوكولاتة" loading="lazy" width="900" height="1125">
+            <img src="img/cut-cookies.webp" alt="كوكيز بالشوكولاتة" loading="lazy" width="900" height="1125">
           </div>
           <div class="card__body">
             <div class="card__row"><h3 class="card__name">كوكيز بالشوكولاتة</h3><span class="card__price">60<i>جنيه</i></span></div>
@@ -885,6 +937,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     var ghost = document.getElementById('ghost');
     var mark = document.getElementById('heroMark');
     var sparks = document.getElementById('sparks');
+    var lays = [].slice.call(document.querySelectorAll('.lay'));
+    var knifeEl = document.getElementById('knife');
+    var cutEl = document.getElementById('cutline');
+    var steamEl = document.getElementById('steam');
+    var stackEl = document.getElementById('stack');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if(sparks && !reduce){
@@ -921,6 +978,39 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       var p = Math.min(1, Math.max(0, sy / vh));
       var idleY = Math.sin(time * .55) * 4.5;
       var idleX = Math.cos(time * .42) * 2.6;
+      // ---- sandwich build / cut / explode ----
+      var spread;
+      if(time < 1.35){ spread = 0; }
+      else if(time < 2.5){ var e1 = (time - 1.35) / 1.15; spread = 1 - Math.pow(1 - e1, 3); }
+      else if(time < 3.2){ spread = 1; }
+      else if(time < 4.6){ var e2 = (time - 3.2) / 1.4; spread = 1 - (e2 < .5 ? 2*e2*e2 : 1 - Math.pow(-2*e2 + 2, 2) / 2); }
+      else { spread = 0; }
+      var spScroll = Math.sin(Math.min(1, Math.max(0, sy / (vh * .85))) * Math.PI);
+      var sp = Math.max(spread, spScroll);
+      for(var li = 0; li < lays.length; li++){
+        var off = li - (lays.length - 1) / 2;
+        lays[li].style.transform = 'translate3d(0,' + (off * 27 * sp).toFixed(1) + 'px,' + (sp * Math.abs(off) * -8).toFixed(1) + 'px) rotateX(' + (sp * (off < 0 ? -6 : 6)).toFixed(2) + 'deg)';
+      }
+      if(stackEl){ stackEl.style.transform = 'scale(' + (1 - sp * .26).toFixed(3) + ')'; }
+      if(knifeEl){
+        if(time >= .45 && time < 1.35){
+          var kk = (time - .45) / .9, ke = kk * kk;
+          knifeEl.style.opacity = '1';
+          knifeEl.style.transform = 'translate(-50%,' + (-118 + ke * 138).toFixed(1) + '%) rotate(' + (-16 + ke * 10).toFixed(1) + 'deg)';
+        } else if(time >= 1.35 && time < 1.95){
+          knifeEl.style.opacity = Math.max(0, 1 - (time - 1.35) / .6).toFixed(2);
+        } else { knifeEl.style.opacity = '0'; }
+      }
+      if(cutEl){
+        if(time >= 1.2 && time < 1.95){
+          var cc = (time - 1.2) / .75;
+          cutEl.style.opacity = Math.max(0, 1 - cc).toFixed(2);
+          cutEl.style.transform = 'scaleX(' + (.25 + cc * 1.1).toFixed(2) + ')';
+        } else { cutEl.style.opacity = '0'; }
+      }
+      if(steamEl){
+        steamEl.style.transform = 'translate3d(' + (cx * 2.2).toFixed(1) + 'px,' + (cy * -1.6).toFixed(1) + 'px,0)';
+      }
       var tgtY = tx * 15 + idleY + p * 24;
       var tgtX = -ty * 10 + idleX;
       cx += (tgtY - cx) * .07;
@@ -942,6 +1032,45 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       requestAnimationFrame(frame);
     }
     if(!reduce) requestAnimationFrame(frame);
+  })();
+
+  // 3D product cards: hover tilt + scroll parallax
+  (function(){
+    var medias = [].slice.call(document.querySelectorAll('.card__media'));
+    if(!medias.length) return;
+    var reduceM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    medias.forEach(function(m){
+      var img = m.querySelector('img'); if(!img) return;
+      m.addEventListener('pointermove', function(e){
+        if(reduceM) return;
+        var r = m.getBoundingClientRect();
+        var x = ((e.clientX - r.left) / r.width - .5) * 2;
+        var y = ((e.clientY - r.top) / r.height - .5) * 2;
+        img.style.setProperty('--ry', (x * 13).toFixed(1) + 'deg');
+        img.style.setProperty('--rx', (-y * 11).toFixed(1) + 'deg');
+      }, {passive:true});
+      m.addEventListener('pointerleave', function(){
+        img.style.setProperty('--ry','0deg');
+        img.style.setProperty('--rx','0deg');
+      });
+    });
+    if(reduceM) return;
+    var ticking = false;
+    function par(){
+      ticking = false;
+      var vh = window.innerHeight || 800;
+      medias.forEach(function(m){
+        var r = m.getBoundingClientRect();
+        if(r.bottom < -120 || r.top > vh + 120) return;
+        var t = (r.top + r.height / 2 - vh / 2) / vh;
+        var img = m.querySelector('img'); if(!img) return;
+        img.style.setProperty('--py', (t * -18).toFixed(1) + 'px');
+      });
+    }
+    window.addEventListener('scroll', function(){
+      if(!ticking){ ticking = true; requestAnimationFrame(par); }
+    }, {passive:true});
+    par();
   })();
 
   // WhatsApp order text per item

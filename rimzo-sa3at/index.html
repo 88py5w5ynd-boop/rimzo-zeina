@@ -742,6 +742,8 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(40px,7vh,80px) 0 2
     document.body.appendChild(sc);
   }catch(e){document.body.classList.add('no-3d');}
 
+  var sm=/[?&]s=(\d+)/.exec(location.search);
+  if(sm){document.documentElement.classList.add('show-all');document.body.style.marginTop='-'+sm[1]+'px';}
   if(/[?&]all=1/.test(location.search))document.documentElement.classList.add('show-all');
   onScroll();
 })();

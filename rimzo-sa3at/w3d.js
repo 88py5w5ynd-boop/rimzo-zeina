@@ -409,13 +409,8 @@ function boot() {
   add(strapGeo(dnPts, .62, .52, .085, segN, 3.4), leatherMat, V(0, -4.4, 2.6));
 
   /* حركة */
-  let p = 0, sep = 0, sepT = 0, mx = 0, my = 0, tmx = 0, tmy = 0, spin = 0, visible = true, fit = 9;
+  let p = 0, mx = 0, my = 0, tmx = 0, tmy = 0, spin = 0, visible = true, fit = 9;
   const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-  const separation = () => {
-    const h = innerHeight;
-    return Math.min(1, Math.max(0, (scrollY - h * .05) / (h * .95)));
-  };
-  addEventListener('scroll', () => { sepT = separation(); }, { passive: true });
   addEventListener('pointermove', e => {
     tmx = (e.clientX / innerWidth - .5) * 2;
     tmy = (e.clientY / innerHeight - .5) * 2;
@@ -440,19 +435,15 @@ function boot() {
     requestAnimationFrame(frame);
     const dt = Math.min(.05, clock.getDelta());
     if (!visible) return;
-    sep += (sepT - sep) * Math.min(1, dt * 4);
     mx += (tmx - mx) * Math.min(1, dt * 3.4);
     my += (tmy - my) * Math.min(1, dt * 3.4);
     const e = ease(p);
-    for (const it of parts) {
-      it.m.position.copy(it.from).multiplyScalar(1 - e);
-      if (sep > .001) it.m.position.addScaledVector(it.from, sep * .45);
-    }
+    for (const it of parts) it.m.position.copy(it.from).multiplyScalar(1 - e);
     if (!reduce) spin += dt * .2;
-    watch.rotation.y = -.58 + e * .3 + sep * .55 + mx * .22 + Math.sin(spin) * .04;
+    watch.rotation.y = -.58 + e * .3 + mx * .22 + Math.sin(spin) * .04;
     watch.rotation.x = -.13 + my * .12;
     watch.position.y = Math.sin(spin * .9) * .025;
-    camera.position.z = fit + (1 - e) * 3.2 + sep * 1.4;
+    camera.position.z = fit + (1 - e) * 3.2;
     camera.lookAt(0, 0, 0);
     hourHand.rotation.z = -1.05 + spin * .02;
     minHand.rotation.z = .62 + spin * .1;
@@ -461,7 +452,6 @@ function boot() {
     renderer.render(scene, camera);
   })();
 
-  sepT = separation();
   const still = /still/.test(location.search);
   if (still) { p = 1; document.body.classList.add('has-3d'); }
   if (!still) {

@@ -428,7 +428,11 @@ function boot() {
     camera.updateProjectionMatrix();
   }
   resize(); addEventListener('resize', resize);
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: .01 }).observe(canvas);
+  let started = false;
+  new IntersectionObserver(es => {
+    visible = es[0].isIntersecting;
+    if (visible && !started) { started = true; startAssemble(); }
+  }, { threshold: .05 }).observe(canvas);
 
   const clock = new THREE.Clock();
   (function frame() {
@@ -453,8 +457,10 @@ function boot() {
   })();
 
   const still = /still/.test(location.search);
-  if (still) { p = 1; document.body.classList.add('has-3d'); }
-  if (!still) {
+  if (still) { p = 1; }
+  document.body.classList.add('has-3d');
+  function startAssemble() {
+    if (still || reduce) { p = 1; return; }
     const t0 = performance.now();
     (function assemble(t) {
       const k = Math.min(1, (t - t0) / 2400);
@@ -462,5 +468,4 @@ function boot() {
       if (k < 1) requestAnimationFrame(assemble);
     })(t0);
   }
-  document.body.classList.add('has-3d');
 }

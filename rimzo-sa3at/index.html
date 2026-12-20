@@ -43,6 +43,8 @@ p{margin:0}
 .nav{position:fixed;inset:0 0 auto 0;z-index:70;display:flex;align-items:center;justify-content:space-between;
   gap:18px;padding:16px var(--pad);background:rgba(245,240,231,.0);border-bottom:1px solid transparent;
   transition:background .45s,border-color .45s,padding .45s,color .45s,transform .42s ease;color:var(--paper);will-change:transform}
+.nav::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,11,9,.5),rgba(12,11,9,0));opacity:1;transition:opacity .4s;pointer-events:none;z-index:-1}
+.nav.on::before{opacity:0}
 .nav.on{background:rgba(245,240,231,.94);backdrop-filter:blur(12px);border-bottom-color:var(--line);color:var(--ink);padding:11px var(--pad)}
 .nav.hide{transform:translateY(-108%)}
 .nav .mark{font-family:var(--serif);direction:ltr;font-size:16px;letter-spacing:.44em;padding-left:.44em;text-transform:uppercase}

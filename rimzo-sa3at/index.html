@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SA3A — الوقت، منقّى إلى جوهره</title>
-<meta name="description" content="SA3A — دار ساعات مصرية. حركات ميكانيكية مجمّعة يدويًا، أوجه مشغولة، ومجموعة من ثلاث عائلات: دريس، كرونوغراف، أوتوماتيك.">
+<title>SA3A — كرونوغراف القاهرة | دار ساعات منذ ١٩٤٨</title>
+<meta name="description" content="SA3A — دار ساعات مصرية. كرونوغراف بكيس وسادة، ٣ عدادات فرعية، وسوار جلد مخيط يدويًا. ستة مراجع، دليل شراء، وفروع في القاهرة والإسكندرية.">
 <link rel="preload" href="fonts/elmessiri-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -13,263 +13,365 @@
 @font-face{font-family:'PlexAr';src:url('fonts/plex-ar-600.woff2') format('woff2');font-weight:600;font-display:swap}
 
 :root{
-  --bg:#08080a; --bg2:#0d0d10; --ink:#efece6; --mut:#8b8880; --dim:#5d5b56;
-  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.18);
-  --gold:#c08a4e; --serif:Georgia,'Iowan Old Style','Times New Roman',serif;
-  --pad:clamp(20px,5vw,88px);
+  --ink:#15130f; --ink2:#1d1a15; --paper:#f5f0e7; --paper2:#ece5d7; --paper3:#e2d9c8;
+  --copper:#a85f28; --copper2:#c98a4e; --mut:#6f6759; --mutd:#9a9184;
+  --line:rgba(21,19,15,.16); --lined:rgba(245,240,231,.16);
+  --serif:Georgia,'Iowan Old Style','Times New Roman',serif;
+  --pad:clamp(18px,4.6vw,84px);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'PlexAr',system-ui,sans-serif;
-  font-weight:400;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'PlexAr',system-ui,sans-serif;
+  font-weight:400;line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{font-family:'Messiri',var(--serif);font-weight:400;line-height:1.25;margin:0}
-.lat{font-family:var(--serif);direction:ltr;unicode-bidi:isolate;letter-spacing:.42em;text-transform:uppercase}
-.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
-.hr{height:1px;background:var(--line);border:0;margin:0}
+h1,h2,h3,h4{font-family:'Messiri',var(--serif);font-weight:400;line-height:1.2;margin:0;letter-spacing:0}
+p{margin:0}
+.lat{font-family:var(--serif);direction:ltr;unicode-bidi:isolate;text-transform:uppercase}
+.wrap{max-width:1400px;margin:0 auto;padding:0 var(--pad)}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .rule{background:var(--lined)}
+.eyebrow{font-size:10.5px;letter-spacing:.34em;color:var(--mut);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
+.dark .eyebrow{color:var(--mutd)}
 
-/* nav */
-.prog{position:fixed;top:0;right:0;height:1px;width:0;background:linear-gradient(90deg,transparent,var(--gold));z-index:80;transition:width .1s linear}
-.nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;
-  padding:22px var(--pad);transition:background .5s ease,padding .5s ease,border-color .5s;border-bottom:1px solid transparent}
-.nav.on{background:rgba(8,8,10,.86);backdrop-filter:blur(14px);border-bottom-color:var(--line);padding:14px var(--pad)}
-.mark{font-family:var(--serif);direction:ltr;letter-spacing:.5em;font-size:15px;text-transform:uppercase;padding-left:.5em}
-.nav ul{display:flex;gap:clamp(18px,3vw,44px);list-style:none;margin:0;padding:0}
-.nav ul a{font-family:var(--serif);direction:ltr;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--mut);transition:color .35s}
-.nav ul a:hover{color:var(--ink)}
-.nav .btn{font-size:12px;letter-spacing:.06em;border:1px solid var(--line2);padding:9px 20px;color:var(--ink);transition:.35s}
-.nav .btn:hover{background:var(--ink);color:#08080a;border-color:var(--ink)}
-.burger{display:none;width:34px;height:34px;border:1px solid var(--line2);background:none;position:relative;cursor:pointer}
-.burger i{position:absolute;left:9px;right:9px;height:1px;background:var(--ink);transition:.35s}
-.burger i:nth-child(1){top:12px}.burger i:nth-child(2){top:17px}.burger i:nth-child(3){top:22px}
-.burger.x i:nth-child(1){top:17px;transform:rotate(45deg)}
+/* شريط تقدم */
+.prog{position:fixed;top:0;right:0;height:2px;width:0;background:var(--copper2);z-index:90;transition:width .08s linear}
+
+/* ناف */
+.nav{position:fixed;inset:0 0 auto 0;z-index:70;display:flex;align-items:center;justify-content:space-between;
+  gap:18px;padding:16px var(--pad);background:rgba(245,240,231,.0);border-bottom:1px solid transparent;
+  transition:background .45s,border-color .45s,padding .45s,color .45s;color:var(--paper)}
+.nav.on{background:rgba(245,240,231,.94);backdrop-filter:blur(12px);border-bottom-color:var(--line);color:var(--ink);padding:11px var(--pad)}
+.nav .mark{font-family:var(--serif);direction:ltr;font-size:16px;letter-spacing:.44em;padding-left:.44em;text-transform:uppercase}
+.nav .mid{display:flex;gap:clamp(14px,2.4vw,38px);align-items:center}
+.nav .mid a{font-size:11.5px;letter-spacing:.06em;opacity:.82;transition:opacity .3s,color .3s;position:relative}
+.nav .mid a::after{content:"";position:absolute;right:0;bottom:-5px;height:1px;width:0;background:var(--copper2);transition:width .35s}
+.nav .mid a:hover{opacity:1}
+.nav .mid a:hover::after{width:100%}
+.nav .cta{font-size:11.5px;border:1px solid currentColor;padding:7px 16px;letter-spacing:.04em;transition:.35s}
+.nav .cta:hover{background:var(--copper2);border-color:var(--copper2);color:#15130f}
+.burger{display:none;width:36px;height:34px;border:1px solid currentColor;background:none;position:relative;cursor:pointer;color:inherit}
+.burger i{position:absolute;left:9px;right:9px;height:1px;background:currentColor;transition:.32s}
+.burger i:nth-child(1){top:11px}.burger i:nth-child(2){top:16.5px}.burger i:nth-child(3){top:22px}
+.burger.x i:nth-child(1){top:16.5px;transform:rotate(45deg)}
 .burger.x i:nth-child(2){opacity:0}
-.burger.x i:nth-child(3){top:17px;transform:rotate(-45deg)}
+.burger.x i:nth-child(3){top:16.5px;transform:rotate(-45deg)}
+.ov{position:fixed;inset:0;z-index:80;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;
+  justify-content:center;padding:0 var(--pad);opacity:0;pointer-events:none;transition:opacity .45s}
+.ov.on{opacity:1;pointer-events:auto}
+.ov a{font-family:'Messiri',var(--serif);font-size:clamp(24px,7vw,40px);padding:10px 0;border-bottom:1px solid var(--lined)}
+.ov .cls{position:absolute;top:16px;left:var(--pad);background:none;border:0;color:var(--paper);font-size:30px;cursor:pointer;line-height:1}
 
-/* hero */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
-  padding:104px var(--pad) 26px;position:relative;overflow:hidden;text-align:center}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.05),transparent 62%);pointer-events:none}
-.stage{width:min(92vw,860px);height:clamp(300px,54svh,560px);position:relative;z-index:1}
-#w3d{width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease .15s}
+/* هيرو تحريري */
+.hero{position:relative;background:var(--ink);color:var(--paper);padding-top:64px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;min-height:calc(100svh - 64px)}
+.hero-txt{padding:clamp(26px,5vw,64px) var(--pad) clamp(30px,4vw,54px);display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.hero-txt h1{font-size:clamp(33px,5.2vw,74px);line-height:1.14;letter-spacing:-.01em}
+.hero-txt h1 em{font-style:normal;color:var(--copper2)}
+.hero-lead{max-width:44ch;font-size:clamp(13.5px,1.2vw,15.5px);color:#cfc7b8;line-height:2}
+.hero-meta{display:flex;gap:clamp(14px,2.4vw,34px);flex-wrap:wrap;border-top:1px solid var(--lined);padding-top:16px}
+.hero-meta span{font-size:10.5px;letter-spacing:.2em;color:var(--mutd)}
+.hero-meta b{display:block;font-family:'Messiri',var(--serif);font-size:19px;letter-spacing:0;color:var(--paper);font-weight:400}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;padding:12px 24px;border:1px solid var(--copper2);color:var(--copper2);transition:.35s}
+.btn:hover{background:var(--copper2);color:#15130f}
+.btn.solid{background:var(--copper2);color:#15130f}
+.btn.solid:hover{background:transparent;color:var(--copper2)}
+.hero-img{position:relative;overflow:hidden;min-height:44svh}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:52% 50%;transform:scale(1.04)}
+.hero-img figcaption{position:absolute;bottom:0;right:0;left:0;padding:14px 18px;font-size:10.5px;letter-spacing:.16em;
+  color:#f0e9dc;background:linear-gradient(transparent,rgba(10,9,8,.72))}
+.hero-side{position:absolute;top:50%;left:0;transform:translate(-50%,-50%) rotate(180deg);writing-mode:vertical-rl;
+  font-size:10px;letter-spacing:.42em;color:var(--mutd);display:none}
+@media(min-width:1000px){.hero-side{display:block}}
+
+/* شريط متحرك */
+.marquee{background:var(--copper);color:#1a1611;overflow:hidden;border-top:1px solid rgba(0,0,0,.15);border-bottom:1px solid rgba(0,0,0,.15)}
+.marquee div{display:flex;gap:0;white-space:nowrap;animation:mv 34s linear infinite;will-change:transform}
+.marquee span{font-family:'Messiri',var(--serif);font-size:13px;letter-spacing:.16em;padding:11px 26px;border-left:1px solid rgba(0,0,0,.18)}
+@keyframes mv{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* الكرونوغراف */
+.chrono{background:var(--ink);color:var(--paper);padding:clamp(54px,8vh,110px) 0 clamp(50px,7vh,96px)}
+.chrono-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;
+  border-bottom:1px solid var(--lined);padding-bottom:20px}
+.chrono-head h2{font-size:clamp(26px,3.6vw,48px)}
+.chrono-head p{font-size:12px;letter-spacing:.18em;color:var(--mutd);max-width:30ch;text-align:left}
+.chrono-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:0;align-items:start}
+.stage{position:relative;padding:10px 0}
+.stage-inner{position:sticky;top:76px;height:min(76svh,680px);display:flex;align-items:center;justify-content:center}
+#w3d{width:100%;height:100%;display:block;opacity:0;transition:opacity 1s ease}
 .has-3d #w3d{opacity:1}
-.fallback{display:none}
+.no-3d #w3d{display:none}
+.fallback{display:none;width:100%;max-height:100%;object-fit:contain}
 .no-3d .fallback{display:block}
-.has-3d .fallback{display:none}
-.hero-img{width:min(86vw,800px);max-height:50svh;object-fit:cover;object-position:50% 48%;
-  filter:brightness(.9) contrast(1.08);position:relative;z-index:1;
-  -webkit-mask-image:radial-gradient(ellipse 70% 66% at 50% 50%,#000 28%,rgba(0,0,0,.45) 60%,transparent 82%);
-  mask-image:radial-gradient(ellipse 70% 66% at 50% 50%,#000 28%,rgba(0,0,0,.45) 60%,transparent 82%)}
-.hero-body{position:relative;z-index:2;margin-top:clamp(10px,2vh,26px)}
-.hero-logo{font-family:var(--serif);direction:ltr;text-transform:uppercase;font-size:clamp(34px,7.4vw,86px);
-  letter-spacing:clamp(.18em,3vw,.34em);line-height:1;padding-left:.34em;font-weight:400}
-.hero-tag{margin:18px 0 0;font-size:clamp(12px,1.4vw,14px);letter-spacing:.16em;color:var(--mut)}
-.hero-sub{margin:10px 0 0;font-size:clamp(11px,1.2vw,12.5px);letter-spacing:.34em;color:var(--dim);font-family:var(--serif);direction:ltr}
-.scroll{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:clamp(16px,3vh,34px);color:var(--dim);font-size:10px;letter-spacing:.3em}
-.scroll span{font-family:var(--serif);direction:ltr}
-.scroll i{width:1px;height:52px;background:linear-gradient(var(--line2),transparent);display:block;animation:drop 2.6s ease-in-out infinite}
-@keyframes drop{0%,100%{opacity:.25;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+.steps{border-right:1px solid var(--lined);padding-right:clamp(16px,2.6vw,38px)}
+.step{padding:clamp(20px,3vh,34px) 0;border-bottom:1px solid var(--lined);opacity:.42;transition:opacity .5s}
+.step.on{opacity:1}
+.step:last-child{border-bottom:0}
+.step-n{font-family:var(--serif);font-size:clamp(30px,3.4vw,44px);color:var(--copper2);line-height:1;direction:ltr;text-align:right}
+.step h3{font-size:clamp(17px,1.7vw,22px);margin:8px 0 6px}
+.step p{font-size:13px;color:#c3bbac;line-height:1.95}
+.chrono-bar{height:1px;background:var(--lined);margin-top:6px;position:relative;overflow:hidden}
+.chrono-bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--copper2);display:block;transition:width .2s linear}
 
-/* manifesto */
-.mani{padding:clamp(70px,12vh,150px) 0;text-align:center}
-.mani p{max-width:640px;margin:0 auto;font-size:clamp(15px,1.6vw,18px);color:#cfcbc3;line-height:2.1}
-.mani .lab{font-size:10px;letter-spacing:.42em;color:var(--dim);display:block;margin-bottom:26px}
+/* المجموعة */
+.coll{padding:clamp(50px,8vh,104px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;
+  border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:clamp(22px,3vh,38px)}
+.sec-head h2{font-size:clamp(26px,3.4vw,46px)}
+.sec-head span{font-size:11px;letter-spacing:.22em;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,1.6vw,26px)}
+.card{grid-column:span 4;position:relative;display:flex;flex-direction:column}
+.card.big{grid-column:span 6}
+.card.wide{grid-column:span 12;flex-direction:row;align-items:stretch;border-top:1px solid var(--line);padding-top:18px}
+.card .ph{overflow:hidden;background:var(--paper3);position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.045)}
+.card.big .ph{aspect-ratio:4/3}
+.card .ph{aspect-ratio:5/4}
+.card.wide .ph{flex:0 0 46%;aspect-ratio:16/9}
+.card.wide .body{padding:0 0 0 clamp(16px,2vw,30px)}
+.cat{position:absolute;top:10px;right:10px;background:rgba(21,19,15,.82);color:var(--paper);
+  font-size:9.5px;letter-spacing:.2em;padding:4px 9px}
+.card .nm{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:12px}
+.card .nm h3{font-size:clamp(16px,1.5vw,20px)}
+.card .nm .pr{font-family:var(--serif);direction:ltr;font-size:14px;color:var(--copper);white-space:nowrap}
+.card .meta{font-size:11.5px;letter-spacing:.08em;color:var(--mut);margin-top:4px}
+.card .ln{height:1px;background:var(--line);margin:10px 0 0}
+.card .body p{font-size:13px;color:var(--mut);line-height:1.95;margin-top:10px}
 
-/* craft */
-.craft{padding:clamp(60px,10vh,120px) 0 0}
-.craft-row{display:grid;grid-template-columns:1fr;gap:clamp(24px,4vw,54px);padding:clamp(50px,8vh,96px) 0;border-top:1px solid var(--line)}
-.craft-head{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,4vw,52px);align-items:start}
-.num{font-family:var(--serif);font-size:clamp(13px,1.4vw,15px);letter-spacing:.3em;color:var(--gold);padding-top:.7em}
-.craft h2{font-size:clamp(30px,5.6vw,64px);letter-spacing:-.01em}
-.craft .en{display:block;margin-top:12px;font-size:10px;letter-spacing:.42em;color:var(--dim);font-family:var(--serif);direction:ltr;text-align:right}
-.craft-body{display:grid;grid-template-columns:1.55fr .8fr;gap:clamp(20px,4vw,60px);align-items:end}
-.shot{overflow:hidden;background:#0f0f12}
-.shot img{width:100%;height:clamp(280px,52vh,620px);object-fit:cover;will-change:transform}
-.craft p{margin:0;font-size:13.5px;color:var(--mut);line-height:2.1;max-width:34ch}
-.craft p b{color:var(--ink);font-weight:600}
+/* المقارنة */
+.comp{background:var(--paper2);padding:clamp(50px,8vh,104px) 0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:12.5px}
+th,td{text-align:right;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{font-family:'Messiri',var(--serif);font-size:14px;font-weight:400;border-bottom:1px solid var(--ink);letter-spacing:.02em}
+tbody tr:hover{background:rgba(168,95,40,.06)}
+td.k{color:var(--mut);font-size:11.5px;letter-spacing:.1em;white-space:nowrap}
+td b{font-weight:600}
+.pill{display:inline-block;font-size:10px;letter-spacing:.14em;border:1px solid var(--copper);color:var(--copper);padding:2px 8px}
 
-/* collection */
-.coll{padding:clamp(70px,12vh,140px) 0}
-.coll-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:clamp(28px,5vh,54px)}
-.coll-head h2{font-size:clamp(24px,3.4vw,40px)}
-.coll-head .en{font-size:10px;letter-spacing:.4em;color:var(--dim);font-family:var(--serif);direction:ltr}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,26px)}
-.card{background:linear-gradient(180deg,#0e0e11,#0a0a0c);border:1px solid var(--line);padding:clamp(12px,1.4vw,18px);
-  transition:border-color .5s,transform .6s}
-.card:hover{border-color:var(--line2);transform:translateY(-4px)}
-.card .ph{overflow:hidden;background:#0a0a0c;aspect-ratio:4/5}
-.card .ph img{width:100%;height:100%;object-fit:cover;filter:brightness(.94)}
-.card .nm{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
-.card .nm .t{font-family:var(--serif);direction:ltr;letter-spacing:.28em;font-size:12px;text-transform:uppercase}
-.card .nm .t em{display:block;font-style:normal;letter-spacing:.18em;font-size:9.5px;color:var(--dim);margin-top:5px}
-.card .pr{font-size:12.5px;color:var(--mut);white-space:nowrap;letter-spacing:.04em}
-.card .ln{height:1px;background:var(--line);margin:14px 0 0}
-.card .meta{margin:12px 0 0;font-size:11.5px;color:var(--dim);letter-spacing:.02em}
+/* الحرفة */
+.craft{padding:clamp(50px,8vh,110px) 0}
+.crow{display:grid;grid-template-columns:88px 1fr 1fr;gap:clamp(14px,2.4vw,42px);
+  padding:clamp(24px,4vh,48px) 0;border-bottom:1px solid var(--line);align-items:start}
+.crow:first-of-type{border-top:1px solid var(--line)}
+.cnum{font-family:var(--serif);font-size:clamp(34px,4.4vw,60px);color:var(--copper);line-height:1;direction:ltr;
+  border-left:1px solid var(--line);padding-left:14px}
+.ctxt h3{font-size:clamp(20px,2.2vw,30px);margin-bottom:10px}
+.ctxt .en{font-size:10.5px;letter-spacing:.26em;color:var(--mut);display:block;margin-bottom:12px}
+.ctxt p{font-size:13.5px;color:#4a4438;line-height:2.05;max-width:46ch}
+.ctxt ul{list-style:none;padding:0;margin:14px 0 0;font-size:12px;color:var(--mut)}
+.ctxt li{padding:5px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.cshot{overflow:hidden;position:relative;aspect-ratio:4/3}
+.cshot img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);will-change:transform}
 
-/* journal */
-.jr{padding:clamp(60px,10vh,120px) 0;border-top:1px solid var(--line)}
-.jr h2{font-size:clamp(24px,3.4vw,38px);margin-bottom:clamp(24px,4vh,44px)}
-.jr ol{list-style:none;margin:0;padding:0}
-.jr li{border-top:1px solid var(--line)}
-.jr li:last-child{border-bottom:1px solid var(--line)}
-.jr a{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(14px,3vw,40px);align-items:center;padding:26px 0;transition:.4s}
-.jr a:hover{padding-inline-start:10px}
-.jr .k{font-family:var(--serif);font-size:11px;letter-spacing:.3em;color:var(--dim)}
-.jr .tt{font-size:clamp(15px,1.8vw,19px)}
-.jr .tt small{display:block;font-size:11.5px;color:var(--dim);letter-spacing:.02em;margin-top:6px;font-family:'PlexAr',sans-serif}
-.jr .ar{font-family:var(--serif);color:var(--dim);direction:ltr;font-size:13px}
+/* المعرض */
+.gal{background:var(--ink);color:var(--paper);padding:clamp(50px,8vh,104px) 0}
+.gal .sec-head{border-bottom-color:var(--lined)}
+.gal .sec-head span{color:var(--mutd)}
+.gg{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(8px,1.1vw,16px)}
+.gg figure{margin:0;position:relative;overflow:hidden;grid-column:span 3;aspect-ratio:1}
+.gg figure.tall{grid-column:span 3;aspect-ratio:3/4}
+.gg figure.w6{grid-column:span 6;aspect-ratio:16/10}
+.gg figure.w4{grid-column:span 4;aspect-ratio:4/3}
+.gg img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.94)}
+.gg figure:hover img{transform:scale(1.06);filter:saturate(1.05)}
+.gg figcaption{position:absolute;inset:auto 0 0 0;padding:10px 12px;font-size:10px;letter-spacing:.16em;color:#e9e2d4;
+  background:linear-gradient(transparent,rgba(8,7,6,.8));opacity:0;transition:opacity .5s}
+.gg figure:hover figcaption{opacity:1}
 
-/* atelier */
-.at{padding:clamp(70px,12vh,140px) 0;border-top:1px solid var(--line)}
-.at-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px)}
-.at h2{font-size:clamp(26px,3.8vw,44px);margin-bottom:18px}
-.at .lead{color:var(--mut);font-size:13.5px;max-width:40ch;margin:0 0 30px}
-.br{list-style:none;margin:0;padding:0}
-.br li{padding:18px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font-size:13px}
-.br li span:last-child{color:var(--dim);font-size:12px;text-align:left;direction:ltr}
-form{display:grid;gap:16px}
-.f{display:grid;gap:7px}
-label{font-size:10.5px;letter-spacing:.24em;color:var(--dim)}
-input,select,textarea{background:#0c0c0f;border:1px solid var(--line);color:var(--ink);padding:13px 14px;font-family:'PlexAr',sans-serif;
-  font-size:13.5px;outline:none;transition:border-color .3s;border-radius:0;width:100%}
-input:focus,select:focus,textarea:focus{border-color:var(--line2)}
-textarea{resize:vertical;min-height:76px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.sub{background:none;border:1px solid var(--ink);color:var(--ink);padding:14px;font-family:'PlexAr',sans-serif;
-  font-size:12px;letter-spacing:.22em;cursor:pointer;transition:.4s}
-.sub:hover{background:var(--ink);color:#08080a}
-.ok{border:1px solid var(--line2);padding:22px;display:none;text-align:center}
-.ok.on{display:block}
-.ok h3{font-size:19px;margin-bottom:8px}
-.ok p{margin:0;font-size:12.5px;color:var(--mut);line-height:2}
+/* مراجعات */
+.rev{padding:clamp(50px,8vh,104px) 0}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,30px)}
+.rc{border-top:1px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:12px}
+.stars{display:flex;gap:4px}
+.stars i{width:9px;height:9px;background:var(--copper);display:block}
+.rc q{font-family:'Messiri',var(--serif);font-size:clamp(15px,1.5vw,18px);line-height:1.75;quotes:none}
+.rc .who{font-size:11px;letter-spacing:.14em;color:var(--mut);margin-top:auto}
 
-/* footer */
-footer{border-top:1px solid var(--line);padding:clamp(40px,7vh,72px) 0 34px}
-.f-top{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-start}
-.f-logo{font-family:var(--serif);direction:ltr;letter-spacing:.5em;font-size:22px;text-transform:uppercase}
-.f-links{display:flex;gap:clamp(16px,3vw,40px);flex-wrap:wrap}
-.f-links a{font-size:11px;letter-spacing:.26em;color:var(--dim);font-family:var(--serif);direction:ltr;text-transform:uppercase;transition:.3s}
-.f-links a:hover{color:var(--ink)}
-.f-bot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:clamp(30px,5vh,56px);
-  padding-top:22px;border-top:1px solid var(--line);font-size:10.5px;color:var(--dim);letter-spacing:.14em}
+/* دليل الشراء */
+.guide{background:var(--paper2);padding:clamp(50px,8vh,104px) 0}
+.gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,26px)}
+.gc{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
+.gc .ph{aspect-ratio:16/10;overflow:hidden}
+.gc .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.gc:hover .ph img{transform:scale(1.05)}
+.gc .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.gc .k{font-size:10px;letter-spacing:.24em;color:var(--copper)}
+.gc h3{font-size:clamp(16px,1.6vw,19px)}
+.gc p{font-size:12.5px;color:var(--mut);line-height:1.95}
+.gc .more{margin-top:auto;font-size:11.5px;letter-spacing:.12em;color:var(--ink);border-top:1px solid var(--line);padding-top:10px}
 
-/* reveal */
-.rv{opacity:0;transform:translateY(22px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+/* فروع */
+.branches{background:var(--ink);color:var(--paper);padding:clamp(50px,8vh,104px) 0}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,40px)}
+.bc{border-top:1px solid var(--copper2);padding-top:14px}
+.bc h3{font-size:clamp(17px,1.7vw,21px)}
+.bc .city{font-size:10px;letter-spacing:.3em;color:var(--mutd);margin-bottom:8px}
+.bc p{font-size:12.5px;color:#c6beb0;line-height:2}
+.bc a.tel{direction:ltr;display:inline-block;font-family:var(--serif);font-size:13px;color:var(--copper2);margin-top:8px}
+
+/* أسئلة */
+.faq{padding:clamp(50px,8vh,104px) 0}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+details summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;
+  font-family:'Messiri',var(--serif);font-size:clamp(15px,1.6vw,19px)}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--copper);font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{font-size:13px;color:var(--mut);line-height:2.05;padding-top:10px;max-width:70ch}
+
+/* تذييل */
+footer{background:var(--ink);color:var(--paper);padding:clamp(40px,7vh,80px) 0 26px}
+.fbig{font-family:var(--serif);direction:ltr;font-size:clamp(46px,11vw,140px);letter-spacing:.16em;line-height:.9;
+  color:transparent;-webkit-text-stroke:1px rgba(245,240,231,.42);text-align:center;padding:8px 0 26px}
+.frow{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--lined);padding-top:20px}
+.frow .links{display:flex;gap:clamp(12px,2vw,30px);flex-wrap:wrap;font-size:11.5px;letter-spacing:.1em;color:#c6beb0}
+.fbot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:10.5px;letter-spacing:.14em;
+  color:var(--mutd);margin-top:22px;border-top:1px solid var(--lined);padding-top:14px}
+
+/* ظهور */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 
-/* menu overlay */
-.ov{position:fixed;inset:0;background:#08080a;z-index:70;display:flex;flex-direction:column;justify-content:center;
-  padding:0 var(--pad);opacity:0;pointer-events:none;transition:opacity .45s}
-.ov.on{opacity:1;pointer-events:auto}
-.ov a{font-family:var(--serif);direction:ltr;font-size:clamp(22px,7vw,34px);letter-spacing:.3em;text-transform:uppercase;
-  padding:16px 0;border-bottom:1px solid var(--line);color:var(--mut)}
-.ov a:hover{color:var(--ink)}
-.ov .cls{position:absolute;top:22px;left:var(--pad);background:none;border:0;color:var(--ink);font-size:26px;cursor:pointer;font-family:var(--serif)}
-
-@media(max-width:900px){
-  .craft-body{grid-template-columns:1fr}
-  .cards{grid-template-columns:1fr}
-  .at-grid{grid-template-columns:1fr}
-  .nav ul,.nav .btn{display:none}
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-img{min-height:52svh;order:-1}
+  .chrono-grid{grid-template-columns:1fr}
+  .stage-inner{position:relative;top:0;height:min(58svh,460px)}
+  .steps{border-right:0;border-top:1px solid var(--lined);padding-right:0;margin-top:14px}
+  .card,.card.big{grid-column:span 6}
+  .card.wide{grid-column:span 12;flex-direction:column}
+  .card.wide .ph{flex:auto;aspect-ratio:16/10}
+  .card.wide .body{padding:12px 0 0}
+  .crow{grid-template-columns:56px 1fr;gap:14px}
+  .crow .cshot{grid-column:1/-1;order:3}
+  .cnum{font-size:30px;padding-left:8px}
+  .rgrid,.gcards,.bgrid{grid-template-columns:1fr}
+  .gg figure,.gg figure.tall,.gg figure.w6,.gg figure.w4{grid-column:span 6}
+  .nav .mid{display:none}
   .burger{display:block}
-  .hero-img{width:92vw;max-height:44svh}
-  .jr a{grid-template-columns:auto 1fr;gap:12px}
-  .jr .ar{display:none}
-  .two{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .card,.card.big{grid-column:span 12}
+  .hero-meta{gap:16px}
+  .fbig{font-size:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none}
+  .marquee div{animation:none}
 }
 @media print{.rv{opacity:1!important;transform:none!important}}
+.show-all .rv{opacity:1!important;transform:none!important}
 </style>
 </head>
 <body>
-
 <div class="prog" id="prog"></div>
+
 <nav class="nav" id="nav">
   <a class="mark" href="#top">Sa3a</a>
-  <ul>
-    <li><a href="#collection">Collection</a></li>
-    <li><a href="#craft">Craftsmanship</a></li>
-    <li><a href="#atelier">Atelier</a></li>
-    <li><a href="#journal">Journal</a></li>
-  </ul>
-  <a class="btn" href="#book">زيارة الأتيليه</a>
+  <div class="mid">
+    <a href="#chrono">الكرونوغراف</a>
+    <a href="#collection">المجموعة</a>
+    <a href="#compare">المقارنة</a>
+    <a href="#craft">الحرفة</a>
+    <a href="#guide">دليل الشراء</a>
+    <a href="#branches">الفروع</a>
+  </div>
+  <a class="cta" href="#branches">زيارة المعرض</a>
   <button class="burger" id="burger" aria-label="القائمة"><i></i><i></i><i></i></button>
 </nav>
 
 <div class="ov" id="ov">
   <button class="cls" id="cls" aria-label="إغلاق">×</button>
-  <a href="#collection">Collection</a>
-  <a href="#craft">Craftsmanship</a>
-  <a href="#atelier">Atelier</a>
-  <a href="#journal">Journal</a>
-  <a href="#book">Book</a>
+  <a href="#chrono">الكرونوغراف</a>
+  <a href="#collection">المجموعة</a>
+  <a href="#compare">المقارنة</a>
+  <a href="#craft">الحرفة</a>
+  <a href="#gallery">المعرض</a>
+  <a href="#guide">دليل الشراء</a>
+  <a href="#branches">الفروع</a>
+  <a href="#faq">الأسئلة</a>
 </div>
 
 <header class="hero" id="top">
-  <div class="stage">
-    <canvas id="w3d" aria-label="مجسّم ثلاثي الأبعاد لساعة SA3A"></canvas>
-    <img class="hero-img fallback" src="img/hero.webp" alt="ساعة ميكانيكية على خلفية داكنة" width="1400" height="937">
+  <div class="hero-grid">
+    <div class="hero-txt">
+      <div class="eyebrow">دار ساعات — القاهرة · منذ ١٩٤٨</div>
+      <div>
+        <h1>الوقت مش رقم.<br>الوقت <em>تفاصيل</em> بتتقاس بالثانية.</h1>
+        <p class="hero-lead" style="margin-top:18px">من ورشة صغيرة في الزمالك سنة ١٩٤٨، بنعمل كرونوغراف واحد
+          بالطريقة القديمة: حركة ميكانيكية تتجمّع على الطاولة، مينا تتشغل بالمعدن، وسوار جلد يتخيط باليد.
+          ستة مراجع بس، ومش أكتر من ٢٤٠ قطعة في السنة.</p>
+      </div>
+      <div class="hero-cta">
+        <a class="btn solid" href="#collection">شوف المجموعة</a>
+        <a class="btn" href="#chrono">افتح المجسّم</a>
+      </div>
+      <div class="hero-meta">
+        <span><b>١٩٤٨</b>سنة التأسيس</span>
+        <span><b>٤٧</b>قطعة في الحركة</span>
+        <span><b>٥ سنوات</b>ضمان الحركة</span>
+        <span><b>٦</b>مراجع فقط</span>
+      </div>
+    </div>
+    <figure class="hero-img" style="margin:0">
+      <img src="img/n-sand.webp" alt="ساعة ذهبية على رمل بإضاءة دافئة" width="1500" height="1000">
+      <figcaption class="lat">Chrono I — 18k · Sahara edition</figcaption>
+    </figure>
   </div>
-  <div class="hero-body">
-    <div class="hero-logo">Sa3a</div>
-    <p class="hero-tag">الوقت، منقّى إلى جوهره.</p>
-    <p class="hero-sub">Time, refined to its essence</p>
-  </div>
-  <div class="scroll"><span>Scroll</span><i></i></div>
 </header>
 
-<section class="mani">
-  <div class="wrap">
-    <span class="lab lat">Est. 2011 — Cairo</span>
-    <p>ثلاث عائلات فقط. حركة ميكانيكية تُجمَّع على الطاولة، وجه يُشغَل بالمعدن، وحافة تُصنفَر باليد.
-      لا نصنع أكثر من ٢٤٠ قطعة في السنة، وكل قطعة تُسلَّم بملفّها الورقي.</p>
+<div class="marquee" aria-hidden="true">
+  <div>
+    <span>EST. 1948 · CAIRO</span><span>٢٤٠ قطعة في السنة</span><span>HAND ASSEMBLED</span>
+    <span>حركة ميكانيكية · ٤٢ ساعة احتياطي</span><span>CRONOGRAFO — 3 SUB-DIALS</span>
+    <span>ضمان ٥ سنوات</span><span>EST. 1948 · CAIRO</span><span>٢٤٠ قطعة في السنة</span>
+    <span>HAND ASSEMBLED</span><span>حركة ميكانيكية · ٤٢ ساعة احتياطي</span><span>CRONOGRAFO — 3 SUB-DIALS</span>
+    <span>ضمان ٥ سنوات</span>
   </div>
-</section>
+</div>
 
-<section class="craft" id="craft">
+<section class="chrono" id="chrono">
   <div class="wrap">
-    <div class="craft-row rv">
-      <div class="craft-head">
-        <div class="num">01</div>
-        <div>
-          <h2>التجميع اليدوي</h2>
-          <span class="en">Hand assembled</span>
-        </div>
+    <div class="chrono-head">
+      <div>
+        <div class="eyebrow">المجسّم · Chronograph 01</div>
+        <h2 style="margin-top:12px">سبعة وأربعين قطعة، بتتركّب قدامك</h2>
       </div>
-      <div class="craft-body">
-        <figure class="shot" style="margin:0"><img data-par="0.06" src="img/craft1.webp" alt="ورشة: تجميع الحركة باليد" width="1400" height="933"></figure>
-        <p>كل حركة تُفكَّر على الورق ثم تُجمَّع باليد على <b>١٤٢ خطوة</b>. التوقيت يُضبط على ستة أوضاع،
-          ثم يبقى على الجهاز سبعة أيام قبل أن يُغادر الطاولة.</p>
-      </div>
+      <p class="lat" style="font-size:10px;letter-spacing:.3em">Scroll to assemble — rotate with the pointer</p>
     </div>
-
-    <div class="craft-row rv">
-      <div class="craft-head">
-        <div class="num">02</div>
-        <div>
-          <h2>أوجه مشغولة بالمعدن</h2>
-          <span class="en">Engine-turned dials</span>
+    <div class="chrono-grid">
+      <div class="stage">
+        <div class="stage-inner">
+          <canvas id="w3d" aria-label="مجسّم ثلاثي الأبعاد لساعة SA3A كرونوغراف"></canvas>
+          <img class="fallback" src="img/n-dark.webp" alt="ساعة كرونوغراف داكنة" width="1500" height="1000">
         </div>
       </div>
-      <div class="craft-body">
-        <figure class="shot" style="margin:0"><img data-par="0.05" src="img/m1.webp" alt="ماكرو لوجه ساعة مشغول بالمعدن" width="1400" height="933"></figure>
-        <p>الخطوط الدقيقة على الوجه تُحفَر بقرص دوّار، سطرًا بعد سطر. <b>أربع ساعات عمل</b> للوجه الواحد،
-          وأي خطّ ينحرف بمقدار نصف ملّيمتر يُعاد من الأول.</p>
-      </div>
-    </div>
-
-    <div class="craft-row rv">
-      <div class="craft-head">
-        <div class="num">03</div>
-        <div>
-          <h2>الحواف</h2>
-          <span class="en">Edges</span>
+      <div class="steps" id="steps">
+        <div class="step on">
+          <div class="step-n">01</div>
+          <h3>الكيس</h3>
+          <p>كيس «وسادة» بحواف مشطوفة ٤٥ درجة، مش دائري. الفولاذ يتقطع ليزر، يتبرد باليد، ثم يتلمّع
+            على قرص دوّار لحد ما يعكس الضوء في خط واحد.</p>
         </div>
-      </div>
-      <div class="craft-body">
-        <figure class="shot" style="margin:0"><img data-par="0.05" src="img/craft2.webp" alt="طاولة صانع الساعات: تيجان وملاقط وعدسة" width="1160" height="920"></figure>
-        <p>الحافة تُبرد يدويًا حتى <b>٤٥ درجة</b>، ثم تُلمَّع بمعجون على قطعة خشب. الحافة الواحدة تأخذ
-          ساعة وربع، وتُلمَس أخيرًا بقطعة قماش جلدية قبل التجميع.</p>
+        <div class="step">
+          <div class="step-n">02</div>
+          <h3>المينا والعدادات</h3>
+          <p>ثلاث عدادات فرعية: ٣٠ دقيقة، ١٢ ساعة، وثانية صغيرة. المؤشرات نحاس مطروق بترتفع عن سطح
+            المينا نصف ملّيمتر، والعقارب مشطوفة عشان تلقط الضوء من أي زاوية.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">03</div>
+          <h3>السوار</h3>
+          <p>جلد بقري مدبوغ نباتيًا، سماكة ٣ ملّيمتر، مخيط يدويًا بخيط شمعي على مسافة ٣ ملّيمتر من الحرف.
+            بيغمق لونه مع الوقت، وبيفضل على المعصم سنين.</p>
+        </div>
+        <div class="chrono-bar"><i id="cbar"></i></div>
       </div>
     </div>
   </div>
@@ -277,151 +379,372 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,7vh,72px) 0 34px}
 
 <section class="coll" id="collection">
   <div class="wrap">
-    <div class="coll-head">
+    <div class="sec-head">
       <h2>المجموعة</h2>
-      <span class="en">Three families — 8 references</span>
+      <span class="lat">Six references — Cairo, 2026</span>
     </div>
     <div class="cards">
-      <article class="card rv">
-        <div class="ph"><img src="img/n1.webp" alt="NOIR I — ساعة دريس بحركة أوتوماتيك" width="760" height="1126"></div>
-        <div class="nm"><div class="t">Noir I<em>Dress</em></div><div class="pr">٤٨٬٠٠٠ ج.م</div></div>
+      <article class="card big rv">
+        <div class="ph"><span class="cat">كرونوغراف</span><img src="img/n-white.webp" alt="SA3A Chrono I على خلفية بيضاء" width="1400" height="1050"></div>
+        <div class="nm"><h3>Chrono I — الوسادة</h3><div class="pr">68,000 EGP</div></div>
         <div class="ln"></div>
-        <p class="meta">٣٨ مم · فولاذ مصقول · كرونومتر</p>
+        <p class="meta">٤٠ مم · كيس وسادة · فولاذ مصقول · ٣ عدادات</p>
+      </article>
+      <article class="card big rv">
+        <div class="ph"><span class="cat">كرونوغراف</span><img src="img/n-sand.webp" alt="SA3A Chrono II ذهبي على رمل" width="1500" height="1000"></div>
+        <div class="nm"><h3>Chrono II — الصحرا</h3><div class="pr">74,500 EGP</div></div>
+        <div class="ln"></div>
+        <p class="meta">٤٠ مم · بيزل نحاسي · سوار جلد بني · نسخة ١٩٤٨</p>
       </article>
       <article class="card rv">
-        <div class="ph"><img src="img/n2.webp" alt="NOIR II — كرونوغراف ذهبي" width="900" height="600"></div>
-        <div class="nm"><div class="t">Noir II<em>Chronograph</em></div><div class="pr">٦٢٬٥٠٠ ج.م</div></div>
+        <div class="ph"><span class="cat">كلاسيك</span><img src="img/n-stone.webp" alt="ساعة كلاسيك على حجر" width="1500" height="1000"></div>
+        <div class="nm"><h3>Dress 36</h3><div class="pr">52,000 EGP</div></div>
         <div class="ln"></div>
-        <p class="meta">٤٠ مم · ذهب وردي · عداد ٣٠ دقيقة</p>
+        <p class="meta">٣٦ مم · مينا عاجي · سوار جلد أسود</p>
       </article>
       <article class="card rv">
-        <div class="ph"><img src="img/n3.webp" alt="NOIR III — أوتوماتيك على المعصم" width="760" height="1126"></div>
-        <div class="nm"><div class="t">Noir III<em>Automatic</em></div><div class="pr">٥٤٬٠٠٠ ج.م</div></div>
+        <div class="ph"><span class="cat">سكلتون</span><img src="img/n-carbon.webp" alt="ساعة سكلتون بحركة مكشوفة" width="1500" height="1000"></div>
+        <div class="nm"><h3>Skeleton 41</h3><div class="pr">89,000 EGP</div></div>
         <div class="ln"></div>
-        <p class="meta">٣٦ مم · ذهب أصفر · احتياطي ٤٢ ساعة</p>
+        <p class="meta">٤١ مم · حركة مكشوفة · ياقوت ٢١ حجر</p>
+      </article>
+      <article class="card rv">
+        <div class="ph"><span class="cat">ميدان</span><img src="img/n-bw.webp" alt="ساعة ميدان بسوار فولاذ على خلفية بيضاء" width="1500" height="1000"></div>
+        <div class="nm"><h3>Field 38</h3><div class="pr">46,000 EGP</div></div>
+        <div class="ln"></div>
+        <p class="meta">٣٨ مم · فولاذ مطفي · سوار فولاذ</p>
+      </article>
+      <article class="card wide rv">
+        <div class="ph"><span class="cat">إصدار محدود</span><img src="img/n-hero.webp" alt="ساعة جيب ذهبية على رخام" width="1600" height="1100"></div>
+        <div class="body">
+          <div class="nm"><h3>Pocket 1948 — نسخة اليوبيل</h3><div class="pr">95,000 EGP</div></div>
+          <div class="ln"></div>
+          <p>نسخة من أول ساعة عملها جدّنا في الورشة سنة ١٩٤٨: كيس ذهب مصقول، غطاء بمفصلة، ومينا مطبوع
+            بنفس الخط. ٤٨ قطعة بس، كل واحدة برقم محفور وملفّ ورقي فيه اسم اللي ظبّطها.</p>
+        </div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="jr" id="journal">
+<section class="comp" id="compare">
   <div class="wrap">
-    <h2>دفتر الدار</h2>
-    <ol>
-      <li><a href="#book"><span class="k">01</span><span class="tt">كيف تختار مقاس الساعة الصح<small>من ٣٤ إلى ٤٢ مم، ومتى يكون المقاس الصغير أنسب.</small></span><span class="ar">→</span></a></li>
-      <li><a href="#book"><span class="k">02</span><span class="tt">حركة أوتوماتيك ولا كوارتز؟<small>الفرق في العمر، والصيانة، والسعر بعد خمس سنين.</small></span><span class="ar">→</span></a></li>
-      <li><a href="#book"><span class="k">03</span><span class="tt">دليل العناية بالجلد والمعدن<small>ثلاث عادات تحفظ الساعة عشرين سنة.</small></span><span class="ar">→</span></a></li>
-    </ol>
+    <div class="sec-head">
+      <h2>مقارنة سريعة</h2>
+      <span class="lat">Specifications — side by side</span>
+    </div>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>المرجع</th><th>الحجم</th><th>الحركة</th><th>الاحتياطي</th><th>المقاومة</th><th>السعر</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Chrono I</b> <span class="pill">الأكثر طلبًا</span></td><td>٤٠ مم</td><td>أوتوماتيك · ٣ عدادات</td><td>٤٢ ساعة</td><td>٥ ATM</td><td>٦٨٬٠٠٠ ج.م</td></tr>
+          <tr><td><b>Chrono II</b></td><td>٤٠ مم</td><td>أوتوماتيك · ٣ عدادات</td><td>٤٢ ساعة</td><td>٥ ATM</td><td>٧٤٬٥٠٠ ج.م</td></tr>
+          <tr><td><b>Dress 36</b></td><td>٣٦ مم</td><td>يدوي الشد · ثانية مركزية</td><td>٣٨ ساعة</td><td>٣ ATM</td><td>٥٢٬٠٠٠ ج.م</td></tr>
+          <tr><td><b>Skeleton 41</b></td><td>٤١ مم</td><td>أوتوماتيك · مكشوفة</td><td>٤٥ ساعة</td><td>٥ ATM</td><td>٨٩٬٠٠٠ ج.م</td></tr>
+          <tr><td><b>Field 38</b></td><td>٣٨ مم</td><td>أوتوماتيك · تاريخ</td><td>٤٠ ساعة</td><td>١٠ ATM</td><td>٤٦٬٠٠٠ ج.م</td></tr>
+          <tr><td><b>Pocket 1948</b></td><td>٤٨ مم</td><td>يدوي الشد · جيب</td><td>٤٨ ساعة</td><td>—</td><td>٩٥٬٠٠٠ ج.م</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:11.5px;color:var(--mut);margin-top:14px">كل الأسعار شاملة الضريبة. الضمان ٥ سنوات على الحركة والكيس،
+      وصيانة مجانية أول سنتين. الأتيليه بيستقبل بالحجز، والتجربة على المعصم قبل الشراء.</p>
   </div>
 </section>
 
-<section class="at" id="atelier">
-  <div class="wrap at-grid">
-    <div class="rv">
-      <h2>الأتيليه</h2>
-      <p class="lead">نستقبل بالحجز فقط. ساعة واحدة على الطاولة، وقت كافي للقياس والتجربة، ولا انتظار.</p>
-      <ul class="br">
-        <li><span>القاهرة — الزمالك</span><span>12 Brazil St · 11:00 — 20:00</span></li>
-        <li><span>الإسكندرية — سموحة</span><span>9 Victor Bassily St · 12:00 — 21:00</span></li>
-        <li><span>الضمان</span><span>5 years · movement &amp; case</span></li>
-        <li><span>الهاتف</span><span>+20 100 000 0000</span></li>
-      </ul>
+<section class="craft" id="craft">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>الحرفة</h2>
+      <span class="lat">Three steps — one atelier</span>
     </div>
-    <div class="rv" id="book">
-      <h2 style="font-size:clamp(20px,2.4vw,26px)">احجز معاينة</h2>
-      <form id="f">
-        <div class="two">
-          <div class="f"><label for="nm">الاسم</label><input id="nm" required placeholder="اسمك"></div>
-          <div class="f"><label for="ph">الموبايل</label><input id="ph" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
-        </div>
-        <div class="two">
-          <div class="f"><label for="br">الفرع</label>
-            <select id="br"><option>القاهرة — الزمالك</option><option>الإسكندرية — سموحة</option></select></div>
-          <div class="f"><label for="dt">التاريخ</label><input id="dt" type="date" required></div>
-        </div>
-        <div class="f"><label for="md">الموديل اللي تحب تشوفه</label>
-          <select id="md"><option>NOIR I — Dress</option><option>NOIR II — Chronograph</option><option>NOIR III — Automatic</option><option>لسه مش محدّد</option></select></div>
-        <div class="f"><label for="nt">ملاحظات</label><textarea id="nt" placeholder="أي حاجة تحب نقولها قبل الزيارة"></textarea></div>
-        <button class="sub" type="submit">تأكيد الحجز</button>
-      </form>
-      <div class="ok" id="ok">
-        <h3>تم الحجز</h3>
-        <p id="okp"></p>
+
+    <div class="crow rv">
+      <div class="cnum">01</div>
+      <div class="ctxt">
+        <span class="en lat">The movement</span>
+        <h3>الحركة، ٤٧ قطعة على الطاولة</h3>
+        <p>كل حركة بتتفك على الورق قبل ما تتجمّع: ٤٧ قطعة، ٢١ ياقوتة، وتوقيت بيتظبط على ستة أوضاع
+          مختلفة. بعد التجميع بتقعد سبعة أيام على الجهاز قبل ما تخرج من الورشة.</p>
+        <ul>
+          <li><span>عدد القطع</span><span>٤٧</span></li>
+          <li><span>الياقوت</span><span>٢١ حجر</span></li>
+          <li><span>التوقيت</span><span>−٤ / +٦ ثانية في اليوم</span></li>
+        </ul>
+      </div>
+      <figure class="cshot"><img data-par=".07" src="img/n-gears.webp" alt="حركة ساعة مكشوفة على خلفية داكنة" width="1350" height="900"></figure>
+    </div>
+
+    <div class="crow rv">
+      <div class="cnum">02</div>
+      <div class="ctxt">
+        <span class="en lat">The dial</span>
+        <h3>المينا، خط بسطر</h3>
+        <p>الخطوط الدقيقة على المينا بتتحفر بقرص دوّار، سطر بعد سطر، وبعدها العدادات الفرعية بتترسم
+          وتتلوّن بالطلاء البارد. أي خط ينحرف نص ملّيمتر، المينا بترجع من الأول.</p>
+        <ul>
+          <li><span>وقت المينا الواحدة</span><span>٤ ساعات</span></li>
+          <li><span>العدادات</span><span>٣</span></li>
+          <li><span>المؤشرات</span><span>نحاس مطروق</span></li>
+        </ul>
+      </div>
+      <figure class="cshot"><img data-par=".06" src="img/n-macro1.webp" alt="ماكرو لمينا ساعة بتفاصيل دقيقة" width="1600" height="1067"></figure>
+    </div>
+
+    <div class="crow rv">
+      <div class="cnum">03</div>
+      <div class="ctxt">
+        <span class="en lat">The strap</span>
+        <h3>الجلد، والخيط الشمعي</h3>
+        <p>جلد بقري مدبوغ نباتيًا، بيتقص على سماكة ٣ ملّيمتر، والحرف بيتبرد بشطفة جلدية. الخياطة يدويًا
+          بخيط شمعي على مسافة ٣ ملّيمتر من الحرف، عشان ما يتفتحش مع الوقت.</p>
+        <ul>
+          <li><span>السماكة</span><span>٣ ملّيمتر</span></li>
+          <li><span>الخياطة</span><span>يدوي · خيط شمعي</span></li>
+          <li><span>العمر</span><span>٥ — ٧ سنين</span></li>
+        </ul>
+      </div>
+      <figure class="cshot"><img data-par=".06" src="img/n-strap.webp" alt="سوار جلد وردي على قماش كحلي" width="1400" height="1050"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="gal" id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>من المعرض</h2>
+      <span class="lat">The gallery — Cairo atelier</span>
+    </div>
+    <div class="gg">
+      <figure class="w6"><img src="img/n-carbon.webp" alt="ساعة سكلتون بحركة مكشوفة" width="1500" height="1000"><figcaption class="lat">Skeleton 41 · movement</figcaption></figure>
+      <figure class="tall"><img src="img/n-bw.webp" alt="ساعة ميدان على خلفية بيضاء" width="1500" height="1000"><figcaption class="lat">Field 38</figcaption></figure>
+      <figure><img src="img/n-dark.webp" alt="ساعة داكنة على سطح عاكس" width="1500" height="1000"><figcaption class="lat">Chrono · night</figcaption></figure>
+      <figure class="w4"><img src="img/n-dial.webp" alt="ماكرو لمينا بتقويم" width="1500" height="1000"><figcaption class="lat">Calendar dial · macro</figcaption></figure>
+      <figure class="w4"><img src="img/n-white.webp" alt="ساعة سوداء على خلفية بيضاء" width="1400" height="1050"><figcaption class="lat">Chrono I · studio</figcaption></figure>
+      <figure class="w4"><img src="img/n-stone.webp" alt="ساعة على حجر" width="1500" height="1000"><figcaption class="lat">Dress 36 · stone</figcaption></figure>
+      <figure class="w6"><img src="img/n-hero.webp" alt="ساعة جيب ذهبية على رخام" width="1600" height="1100"><figcaption class="lat">Pocket 1948 · marble</figcaption></figure>
+      <figure class="w6"><img src="img/n-gears.webp" alt="حركة ساعة" width="1350" height="900"><figcaption class="lat">Calibre SA-47</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="rev">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>آراء العملاء</h2>
+      <span class="lat">4.8 / 5 — 212 reviews</span>
+    </div>
+    <div class="rgrid">
+      <div class="rc rv">
+        <div class="stars"><i></i><i></i><i></i><i></i><i></i></div>
+        <q>جبت Chrono I بعد سنتين من التفكير. اللي فرق معايا إن اللي باعلي قعد يشرح الفرق بين العدادات
+          والحركة، ومفيش زن على الشراء.</q>
+        <div class="who">مصطفى ع. — القاهرة · Chrono I</div>
+      </div>
+      <div class="rc rv">
+        <div class="stars"><i></i><i></i><i></i><i></i><i></i></div>
+        <q>السوار الجلد بعد سنة بقى أحلى من أول يوم. غيّرت المقاس مرة واحدة في الفرع، وطلعوا ليا سوار
+          تاني على حسابهم.</q>
+        <div class="who">نهى س. — الإسكندرية · Dress 36</div>
+      </div>
+      <div class="rc rv">
+        <div class="stars"><i></i><i></i><i></i><i></i><i></i></div>
+        <q>الـ Skeleton مش حاجة بتلبسها كل يوم، لكن كل ما حد يشوفها بيسأل. الحركة مكشوفة بشكل نضيف
+          ومش مزدحم.</q>
+        <div class="who">كريم ح. — القاهرة الجديدة · Skeleton 41</div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="guide" id="guide">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>دليل الشراء</h2>
+      <span class="lat">Three reads before you buy</span>
+    </div>
+    <div class="gcards">
+      <article class="gc rv">
+        <div class="ph"><img src="img/n-carbon.webp" alt="حركة مكشوفة" width="1500" height="1000"></div>
+        <div class="bd">
+          <span class="k lat">Guide 01</span>
+          <h3>أوتوماتيك ولا يدوي الشد؟</h3>
+          <p>الفرق مش في الدقة، الفرق في العادة اليومية. الأوتوماتيك بتتشد من حركة المعصم، واليدوي
+            لازم يتشد كل صباح — وده بالناس اللي بتحب طقس صغير كل يوم.</p>
+          <span class="more">اقرأ الدليل كامل ←</span>
+        </div>
+      </article>
+      <article class="gc rv">
+        <div class="ph"><img src="img/n-stone.webp" alt="ساعة على حجر" width="1500" height="1000"></div>
+        <div class="bd">
+          <span class="k lat">Guide 02</span>
+          <h3>إزاي تختار المقاس الصح</h3>
+          <p>قاعدة بسيطة: قطر الكيس ما يزيدش عن ٧٥٪ من عرض معصمك. معصم ١٦ سم بياخد ٣٦ — ٣٨ مم،
+            ومعصم ١٨ سم بياخد ٤٠ — ٤٢ مم. الأكبر مش دايمًا أوضح.</p>
+          <span class="more">اقرأ الدليل كامل ←</span>
+        </div>
+      </article>
+      <article class="gc rv">
+        <div class="ph"><img src="img/n-hero.webp" alt="ساعة جيب ذهبية" width="1600" height="1100"></div>
+        <div class="bd">
+          <span class="k lat">Guide 03</span>
+          <h3>العناية: الجلد والمعدن</h3>
+          <p>الجلد بيخاف من الماية والحرارة، والمعدن بيخاف من العرق والأملاح. تلات عادات صغيرة
+            بتزوّد عمر الساعة ١٠ سنين، وأولها إنك تشيلها قبل الاستحمام.</p>
+          <span class="more">اقرأ الدليل كامل ←</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="branches" id="branches">
+  <div class="wrap">
+    <div class="sec-head" style="border-bottom-color:var(--lined)">
+      <h2>الفروع</h2>
+      <span class="lat" style="color:var(--mutd)">By appointment — 11:00 to 20:00</span>
+    </div>
+    <div class="bgrid">
+      <div class="bc rv">
+        <div class="city lat">Cairo — Zamalek</div>
+        <h3>المعرض الرئيسي</h3>
+        <p>١٢ شارع البرازيل، الزمالك<br>السبت — الخميس · ١١:٠٠ — ٢٠:٠٠<br>الجمعة · ١٤:٠٠ — ٢٠:٠٠</p>
+        <a class="tel" href="tel:+20227350000">+20 2 2735 0000</a>
+      </div>
+      <div class="bc rv">
+        <div class="city lat">Alexandria — Smouha</div>
+        <h3>فرع الإسكندرية</h3>
+        <p>٩ شارع فيكتور باسيلي، سموحة<br>السبت — الخميس · ١٢:٠٠ — ٢١:٠٠<br>الجمعة · ١٥:٠٠ — ٢١:٠٠</p>
+        <a class="tel" href="tel:+2034250000">+20 3 425 0000</a>
+      </div>
+      <div class="bc rv">
+        <div class="city lat">New Cairo — Fifth Settlement</div>
+        <h3>ورشة وصيانة</h3>
+        <p>٧٧ التسعين الشمالي، التجمع الخامس<br>الأحد — الخميس · ١٠:٠٠ — ١٨:٠٠<br>الصيانة بالحجز فقط</p>
+        <a class="tel" href="tel:+201000000000">+20 100 000 0000</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>أسئلة متكررة</h2>
+      <span class="lat">FAQ</span>
+    </div>
+    <details open>
+      <summary>الضمان بيغطي إيه بالظبط؟</summary>
+      <p>٥ سنوات على الحركة والكيس من عيوب الصناعة، وسنتين صيانة مجانية (تنظيف وتزييت وتوقيت).
+        الضمان ما يغطيش الخدوش ولا الماية اللي تدخل من التاج لو اتفتح غلط، ولا سوار الجلد.</p>
+    </details>
+    <details>
+      <summary>ينفع أبدّل السوار بنفسي؟</summary>
+      <p>أيوه. كل ساعة بتيجي معاها أداة فك سريع، وكل السوارات عندنا بمقاس موحّد ٢٠ مم للكرونوغراف
+        و١٨ مم للكلاسيك. وفي الفرع بنعملهالك في ٥ دقايق مجانًا.</p>
+    </details>
+    <details>
+      <summary>الساعة مقاومة للمية؟</summary>
+      <p>الكرونوغراف ٥ ATM، يعني تنفع لغسل الإيد والاستخدام اليومي، مش للسباحة. الـ Field 38 بتيجي
+        ١٠ ATM وتنفع للسباحة الخفيفة. الساعات اليدوية ٣ ATM بعيدة عن الماية خالص.</p>
+    </details>
+    <details>
+      <summary>بتاخدوا قد إيه لحد التسليم؟</summary>
+      <p>المراجع المتوفرة في الفرع بتتسلّم في نفس اليوم. الإصدار المحدود Pocket 1948 بيتعمله رقم
+        محفور، وبياخد من ٣ لـ ٤ أسابيع.</p>
+    </details>
+    <details>
+      <summary>في تقسيط؟</summary>
+      <p>أيوه، ٦ شهور بدون فوائد على البطاقات المحلية، و١٢ شهر مع فايدة على بعض البنوك. التفاصيل
+        في الفرع عشان بتختلف من بنك لبنك.</p>
+    </details>
+    <details>
+      <summary>أقدر أبيعها تاني للدار؟</summary>
+      <p>بنشتري المستعمل من نفس المراجع بعد فحص الحركة، بسعر بيبدأ من ٦٠٪ من سعر الشراء لو الساعة
+        بحالتها ومعاها ملفها الورقي.</p>
+    </details>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div class="f-top">
+    <div class="fbig lat">Sa3a</div>
+    <div class="frow">
       <div>
-        <div class="f-logo">Sa3a</div>
-        <p style="margin:10px 0 0;font-size:11.5px;color:var(--dim);letter-spacing:.16em">Time, refined to its essence</p>
+        <div class="mark" style="font-family:var(--serif);letter-spacing:.4em;direction:ltr;font-size:14px">SA3A — CAIRO</div>
+        <p style="font-size:11.5px;color:var(--mutd);margin-top:8px;letter-spacing:.12em">Time, measured in details</p>
       </div>
-      <div class="f-links">
-        <a href="#collection">Collection</a>
-        <a href="#craft">Craftsmanship</a>
-        <a href="#atelier">Atelier</a>
-        <a href="#journal">Journal</a>
+      <div class="links">
+        <a href="#chrono">الكرونوغراف</a><a href="#collection">المجموعة</a><a href="#compare">المقارنة</a>
+        <a href="#craft">الحرفة</a><a href="#guide">دليل الشراء</a><a href="#branches">الفروع</a>
       </div>
     </div>
-    <div class="f-bot">
+    <div class="fbot">
       <span>© 2026 SA3A — القاهرة</span>
-      <span>صُنع في مصر · Assembled in Cairo</span>
+      <span class="lat">Assembled in Cairo · Est. 1948</span>
     </div>
   </div>
 </footer>
 
 <script>
-/* شريط تقدم السكرول */
-const prog=document.getElementById('prog');
-function onScroll(){
-  const h=document.documentElement.scrollHeight-innerHeight;
-  prog.style.width=(h>0?(scrollY/h)*100:0)+'%';
-}
-addEventListener('scroll',onScroll,{passive:true});onScroll();
-/* عدّاد الأرقام 01/02/03 مع الظهور */
-const nums=[...document.querySelectorAll('.num')];
-const nio=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;
-  const el=e.target,t0=performance.now(),to=parseInt(el.dataset.to||'1',10);
-  (function tick(t){const k=Math.min(1,(t-t0)/900);el.textContent=String(Math.round(to*k)).padStart(2,'0');if(k<1)requestAnimationFrame(tick)})(t0);
-  nio.unobserve(el);
-}),{threshold:.6});
-nums.forEach((el,i)=>{el.dataset.to=String(i+1).padStart(2,'0');el.textContent='00';nio.observe(el)});
-/* تحميل المجسّم */
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches||true){
-  const s=document.createElement('script');s.type='module';s.src='w3d.js';
-  s.onerror=()=>document.body.classList.add('no-3d');document.body.appendChild(s);
-}else{document.body.classList.add('no-3d')}
-const nav=document.getElementById('nav');
-addEventListener('scroll',()=>{nav.classList.toggle('on',scrollY>40);parallax()},{passive:true});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const pars=[...document.querySelectorAll('[data-par]')];
-function parallax(){
-  const vh=innerHeight;
-  for(const im of pars){
-    const r=im.parentElement.getBoundingClientRect();
-    if(r.bottom<0||r.top>vh)continue;
-    const p=(r.top+r.height/2-vh/2)/vh;
-    im.style.transform=`translate3d(0,${(p*40).toFixed(2)}px,0) scale(1.08)`;
+(function(){
+  var prog=document.getElementById('prog'),nav=document.getElementById('nav');
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    prog.style.width=(h>0?(scrollY/h)*100:0)+'%';
+    nav.classList.toggle('on',scrollY>70);
+    parallax();
   }
-}
-parallax();
-const burger=document.getElementById('burger'),ov=document.getElementById('ov');
-burger.onclick=()=>{ov.classList.add('on');burger.classList.add('x')};
-document.getElementById('cls').onclick=()=>{ov.classList.remove('on');burger.classList.remove('x')};
-ov.querySelectorAll('a').forEach(a=>a.onclick=()=>{ov.classList.remove('on');burger.classList.remove('x')});
-document.getElementById('f').addEventListener('submit',e=>{
-  e.preventDefault();
-  const nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim(),
-        br=document.getElementById('br').value,dt=document.getElementById('dt').value,md=document.getElementById('md').value;
-  document.getElementById('okp').textContent=`يا ${nm}، حجزنا لك معاينة في فرع ${br} يوم ${dt}. الموديل: ${md}. هنكلّمك على ${ph} لتأكيد الميعاد.`;
-  document.getElementById('f').style.display='none';
-  document.getElementById('ok').classList.add('on');
-});
+  addEventListener('scroll',onScroll,{passive:true});
+
+  /* قائمة الموبايل */
+  var burger=document.getElementById('burger'),ov=document.getElementById('ov');
+  burger.addEventListener('click',function(){ov.classList.add('on');burger.classList.add('x');document.body.style.overflow='hidden';});
+  function closeOv(){ov.classList.remove('on');burger.classList.remove('x');document.body.style.overflow='';}
+  document.getElementById('cls').addEventListener('click',closeOv);
+  [].forEach.call(ov.querySelectorAll('a'),function(a){a.addEventListener('click',closeOv);});
+
+  /* ظهور تدريجي */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+  });},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  [].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el);});
+
+  /* بارالاكس الصور */
+  var pars=[].slice.call(document.querySelectorAll('[data-par]'));
+  function parallax(){
+    var vh=innerHeight;
+    for(var i=0;i<pars.length;i++){
+      var im=pars[i],r=im.parentElement.getBoundingClientRect();
+      if(r.bottom<-80||r.top>vh+80)continue;
+      var p=(r.top+r.height/2-vh/2)/vh;
+      im.style.transform='translate3d(0,'+(p*parseFloat(im.dataset.par)*100).toFixed(2)+'px,0) scale(1.12)';
+    }
+  }
+
+  /* خطوات الكرونوغراف */
+  var steps=[].slice.call(document.querySelectorAll('.step')),bar=document.getElementById('cbar');
+  var sio=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){
+      var i=steps.indexOf(e.target);
+      steps.forEach(function(s,k){s.classList.toggle('on',k===i);});
+      bar.style.width=((i+1)/steps.length*100)+'%';
+    }
+  });},{threshold:.55});
+  steps.forEach(function(s){sio.observe(s);});
+
+  /* المجسّم */
+  try{
+    var sc=document.createElement('script');
+    sc.type='module';sc.src='w3d.js';
+    sc.onerror=function(){document.body.classList.add('no-3d');};
+    document.body.appendChild(sc);
+  }catch(e){document.body.classList.add('no-3d');}
+
+  if(/[?&]all=1/.test(location.search))document.documentElement.classList.add('show-all');
+  onScroll();
+})();
 </script>
 </body>
 </html>

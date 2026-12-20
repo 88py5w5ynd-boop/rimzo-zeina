@@ -49,7 +49,7 @@ function boot() {
   const steelDark = new THREE.MeshStandardMaterial({ color: 0x8e939a, metalness: 1, roughness: .34, envMapIntensity: 1 });
   const copper = new THREE.MeshStandardMaterial({ color: 0xc98a4e, metalness: 1, roughness: .2, envMapIntensity: 1.15 });
   const glassMat = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, metalness: 0, roughness: .015, transparent: true, opacity: .13,
+    color: 0xffffff, metalness: 0, roughness: .015, transparent: true, opacity: .08,
     clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 2.1, side: THREE.DoubleSide, depthWrite: false
   });
 
@@ -164,6 +164,26 @@ function boot() {
   }
 
   /* بناء */
+  /* خلفية استوديو + ظل */
+  function softTex(rgb, inner) {
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const g = c.getContext('2d');
+    const rg = g.createRadialGradient(128, 128, 4, 128, 128, 128);
+    rg.addColorStop(0, 'rgba(' + rgb + ',' + inner + ')');
+    rg.addColorStop(.55, 'rgba(' + rgb + ',' + (inner * .45).toFixed(2) + ')');
+    rg.addColorStop(1, 'rgba(' + rgb + ',0)');
+    g.fillStyle = rg; g.fillRect(0, 0, 256, 256);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshBasicMaterial({
+    map: softTex('120,112,98', .5), transparent: true, opacity: .55, depthWrite: false
+  }));
+  glow.position.set(0, .2, -2.6); scene.add(glow);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 1.5), new THREE.MeshBasicMaterial({
+    map: softTex('0,0,0', .85), transparent: true, opacity: .6, depthWrite: false
+  }));
+  shadow.position.set(.25, -1.5, -1.9); shadow.rotation.z = -.05; scene.add(shadow);
+
   const watch = new THREE.Group();
   scene.add(watch);
   const parts = [];
@@ -177,39 +197,77 @@ function boot() {
     return m;
   }
 
-  const W2 = 2.06, CR = .46, TH = .3;
+  const W2 = 2.06, CR = .46, TH = .44;
 
+  /* معدن مصقول (brushed) */
+  function brushTex() {
+    const c = document.createElement('canvas'); c.width = c.height = 512;
+    const g = c.getContext('2d');
+    g.fillStyle = '#c6cbd1'; g.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 1500; i++) {
+      const y = Math.random() * 512, a = (Math.random() * .24).toFixed(3);
+      g.strokeStyle = (Math.random() > .5 ? 'rgba(255,255,255,' : 'rgba(32,38,46,') + a + ')';
+      g.lineWidth = Math.random() * 1.7 + .3;
+      g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke();
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(1, 2.2); t.anisotropy = 4;
+    return t;
+  }
+  const brush = brushTex();
+  const steelBrush = new THREE.MeshStandardMaterial({ map: brush, roughnessMap: brush, color: 0xb6bbc2, metalness: 1, roughness: .5, envMapIntensity: 1.15 });
+  const steelPol = new THREE.MeshStandardMaterial({ color: 0xdadee2, metalness: 1, roughness: .06, envMapIntensity: 2.2 });
+  const darkSeam = new THREE.MeshStandardMaterial({ color: 0x26241f, metalness: .55, roughness: .55 });
+
+  /* جسم الكيس: باند مصقول بسماكة واضحة */
   const caseS = rrShape(W2, W2, CR);
   caseS.holes.push(rrPath(1.72, 1.72, .34));
-  const caseGeo = new THREE.ExtrudeGeometry(caseS, EX(TH, .05));
+  const caseGeo = new THREE.ExtrudeGeometry(caseS, EX(TH, .045));
   caseGeo.translate(0, 0, -TH / 2);
-  add(caseGeo, steel, V(0, -3.6, -1.8));
+  add(caseGeo, steelBrush, V(0, -3.6, -1.8));
+
   const backGeo = new THREE.ExtrudeGeometry(rrShape(1.74, 1.74, .34), EX(.05, .015));
-  backGeo.translate(0, 0, -.2);
+  backGeo.translate(0, 0, -.22);
   add(backGeo, steelDark, V(0, -3.6, -2.6));
 
-  const bezS = rrShape(W2, W2, CR);
+  /* شطف (chamfer) لامع على حرف الكيس */
+  const chS = rrShape(W2 + .015, W2 + .015, CR + .01);
+  chS.holes.push(rrPath(1.9, 1.9, .4));
+  const chGeo = new THREE.ExtrudeGeometry(chS, EX(.07, .022));
+  chGeo.translate(0, 0, .19);
+  add(chGeo, steelPol, V(2.6, 3.2, 1.1));
+
+  /* خط فاصل غامق بين الكيس والبيزل */
+  const seamS = rrShape(1.95, 1.95, .4);
+  seamS.holes.push(rrPath(1.88, 1.88, .37));
+  const seamGeo = new THREE.ExtrudeGeometry(seamS, EX(.014, .004));
+  seamGeo.translate(0, 0, .185);
+  add(seamGeo, darkSeam, V(-2.6, -3.0, 1.4));
+
+  /* البيزل */
+  const bezS = rrShape(1.92, 1.92, .39);
   bezS.holes.push(rrPath(1.7, 1.7, .34));
-  const bezGeo = new THREE.ExtrudeGeometry(bezS, EX(.07, .028));
-  bezGeo.translate(0, 0, .155);
-  add(bezGeo, steel, V(3.8, 2.6, .8));
+  const bezGeo = new THREE.ExtrudeGeometry(bezS, EX(.085, .03));
+  bezGeo.translate(0, 0, .21);
+  add(bezGeo, steelPol, V(3.8, 2.6, .8));
 
   const inS = rrShape(1.755, 1.755, .345);
   inS.holes.push(rrPath(1.705, 1.705, .34));
   const inGeo = new THREE.ExtrudeGeometry(inS, EX(.02, .008));
-  inGeo.translate(0, 0, .18);
+  inGeo.translate(0, 0, .2);
   add(inGeo, copper, V(-3.4, 2.9, -.6));
 
-  const seamS = rrShape(2.09, 2.09, .48);
-  seamS.holes.push(rrPath(2.02, 2.02, .44));
-  const seamGeo = new THREE.ExtrudeGeometry(seamS, EX(.02, .006));
-  seamGeo.translate(0, 0, .145);
-  add(seamGeo, new THREE.MeshStandardMaterial({ color: 0x2b2a28, metalness: .6, roughness: .5 }), V(2.4, -3.2, 1.2));
+  const aoS = rrShape(2.03, 2.03, .46);
+  aoS.holes.push(rrPath(1.88, 1.88, .38));
+  const aoGeo = new THREE.ExtrudeGeometry(aoS, EX(.006, .002));
+  aoGeo.translate(0, 0, .187);
+  add(aoGeo, new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .34, depthWrite: false }), V(-2.0, 3.4, 1.0));
 
   const dial = add(new THREE.PlaneGeometry(1.66, 1.66), new THREE.MeshStandardMaterial({
     map: dialTex(), color: 0xffffff, metalness: .08, roughness: .74, envMapIntensity: .32
   }), V(-3.8, 1.5, 1.6));
-  dial.position.z = .06;
+  dial.position.z = .14;
 
   /* مؤشرات بارزة */
   for (let i = 0; i < 12; i++) {
@@ -221,7 +279,7 @@ function boot() {
       const g = new THREE.BoxGeometry(.06, len, .045);
       g.rotateZ(-a);
       const rr = .715;
-      g.translate(Math.sin(a) * rr + Math.cos(a) * o, Math.cos(a) * rr - Math.sin(a) * o, .075);
+      g.translate(Math.sin(a) * rr + Math.cos(a) * o, Math.cos(a) * rr - Math.sin(a) * o, .155);
       add(g, copper, V(Math.sin(a) * 2.2, Math.cos(a) * 2.2 + 1.4, 1.8));
     }
   }
@@ -237,24 +295,24 @@ function boot() {
     return g;
   }
   const hourHand = add(handGeo(.46, .05, .06), copper, V(0, 2.8, 2.4));
-  hourHand.position.set(0, 0, .088); hourHand.rotation.z = -1.05;
+  hourHand.position.set(0, 0, .168); hourHand.rotation.z = -1.05;
   const minHand = add(handGeo(.66, .038, .07), copper, V(2.8, 2.2, 2.6));
-  minHand.position.set(0, 0, .094); minHand.rotation.z = .62;
+  minHand.position.set(0, 0, .174); minHand.rotation.z = .62;
   const secMat = new THREE.MeshStandardMaterial({ color: 0xd8a86e, metalness: 1, roughness: .2 });
   const secHand = add(handGeo(.76, .011, .13), secMat, V(-2.9, 2.9, 2.2));
-  secHand.position.set(0, 0, .1); secHand.rotation.z = 2.3;
+  secHand.position.set(0, 0, .18); secHand.rotation.z = 2.3;
 
   const subHands = [];
   const subMat = new THREE.MeshStandardMaterial({ color: 0x6b4a2c, metalness: .7, roughness: .4 });
   for (const s of SUB) {
     const m = new THREE.Mesh(handGeo(.2, .013, .03), subMat);
-    m.position.set(s[0], s[1], .072);
+    m.position.set(s[0], s[1], .152);
     m.rotation.z = Math.random() * 6;
     watch.add(m);
     subHands.push(m);
   }
   const capG = new THREE.CylinderGeometry(.048, .048, .04, 22);
-  capG.rotateX(Math.PI / 2); capG.translate(0, 0, .114);
+  capG.rotateX(Math.PI / 2); capG.translate(0, 0, .194);
   add(capG, copper, V(.4, 3.6, 1.4));
 
   /* كريستال محدّب */
@@ -265,7 +323,7 @@ function boot() {
       const x = p.getX(i) / .83, y = p.getY(i) / .83;
       p.setZ(i, .034 * (1 - Math.min(1, x * x)) * (1 - Math.min(1, y * y)));
     }
-    cryG.computeVertexNormals(); cryG.translate(0, 0, .13);
+    cryG.computeVertexNormals(); cryG.translate(0, 0, .205);
   }
   add(cryG, glassMat, V(0, -3.9, 2.2));
 
@@ -274,17 +332,22 @@ function boot() {
     const c = document.createElement('canvas'); c.width = c.height = 256;
     const g = c.getContext('2d');
     g.clearRect(0, 0, 256, 256);
-    const lg = g.createLinearGradient(40, 20, 210, 235);
-    lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.45, 'rgba(255,255,255,.85)');
-    lg.addColorStop(.62, 'rgba(255,255,255,.12)'); lg.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = lg;
-    g.beginPath(); g.moveTo(20, 30); g.lineTo(120, 10); g.lineTo(240, 210); g.lineTo(140, 240); g.closePath(); g.fill();
+    g.save(); g.translate(128, 128); g.rotate(-.62);
+    const bands = [[-96, 26, .9], [-58, 9, .45], [58, 6, .22]];
+    for (const b of bands) {
+      const lg = g.createLinearGradient(b[0], 0, b[0] + b[1], 0);
+      lg.addColorStop(0, 'rgba(255,255,255,0)');
+      lg.addColorStop(.5, 'rgba(255,255,255,' + b[2] + ')');
+      lg.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = lg; g.fillRect(b[0], -190, b[1], 380);
+    }
+    g.restore();
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   })();
   const glare = add(new THREE.PlaneGeometry(1.54, 1.54), new THREE.MeshBasicMaterial({
-    map: glareTex, transparent: true, opacity: .15, blending: THREE.AdditiveBlending, depthWrite: false
+    map: glareTex, transparent: true, opacity: .22, blending: THREE.AdditiveBlending, depthWrite: false
   }), V(-2.2, 3.2, 2.4));
-  glare.position.z = .175;
+  glare.position.z = .225;
 
   /* التاج + الزرارين */
   const crownG = new THREE.CylinderGeometry(.145, .145, .2, 14);
@@ -300,12 +363,12 @@ function boot() {
   for (const sx of [-1, 1]) {
     for (const sy of [-1, 1]) {
       const sh = new THREE.Shape();
-      sh.moveTo(-.17, -.24); sh.lineTo(.17, -.24); sh.lineTo(.115, .24); sh.lineTo(-.115, .24); sh.closePath();
-      const g = new THREE.ExtrudeGeometry(sh, { depth: .28, bevelEnabled: true, bevelThickness: .022, bevelSize: .022, bevelSegments: 2, curveSegments: 6 });
+      sh.moveTo(-.14, -.3); sh.lineTo(.14, -.3); sh.lineTo(.095, .3); sh.lineTo(-.095, .3); sh.closePath();
+      const g = new THREE.ExtrudeGeometry(sh, { depth: .3, bevelEnabled: true, bevelThickness: .025, bevelSize: .025, bevelSegments: 2, curveSegments: 6 });
       g.translate(0, 0, -.16);
-      g.rotateZ(-sx * .05);
-      g.translate(sx * .43, sy * 1.06, -.02);
-      add(g, steel, V(sx * 2.8, sy * 3.4, .9));
+      g.rotateZ(-sx * .03);
+      g.translate(sx * .4, sy * 1.14, -.01);
+      add(g, steelPol, V(sx * 2.8, sy * 3.4, .9));
     }
   }
 
@@ -339,11 +402,11 @@ function boot() {
     return g;
   }
   const leatherMat = new THREE.MeshStandardMaterial({ map: leatherTex(), color: 0xffffff, metalness: .02, roughness: .82, envMapIntensity: .35 });
-  const upPts = [[0, 1.16, -.04], [0, 1.66, -.14], [0, 2.0, -.52], [0, 2.08, -1.08], [0, 1.92, -1.58]];
+  const upPts = [[0, 1.24, -.02], [0, 1.86, -.2], [0, 2.22, -.72], [0, 2.14, -1.42], [0, 1.62, -1.92], [0, .95, -2.12]];
   const dnPts = upPts.map(p => [p[0], -p[1], p[2]]);
-  const segN = mobile ? 26 : 44;
-  add(strapGeo(upPts, .56, .48, .07, segN, 3), leatherMat, V(0, 4.4, 2.6));
-  add(strapGeo(dnPts, .56, .48, .07, segN, 3), leatherMat, V(0, -4.4, 2.6));
+  const segN = mobile ? 34 : 58;
+  add(strapGeo(upPts, .62, .52, .085, segN, 3.4), leatherMat, V(0, 4.4, 2.6));
+  add(strapGeo(dnPts, .62, .52, .085, segN, 3.4), leatherMat, V(0, -4.4, 2.6));
 
   /* حركة */
   let p = 0, sep = 0, sepT = 0, mx = 0, my = 0, tmx = 0, tmy = 0, spin = 0, visible = true, fit = 9;
@@ -364,7 +427,7 @@ function boot() {
     renderer.setSize(r.width, r.height, false);
     camera.aspect = r.width / Math.max(1, r.height);
     const fov = camera.fov * Math.PI / 180;
-    const dH = 2.55 / Math.tan(fov / 2);
+    const dH = 2.75 / Math.tan(fov / 2);
     const dW = 1.5 / (Math.tan(fov / 2) * camera.aspect);
     fit = Math.max(dH, dW) * 1.02;
     camera.updateProjectionMatrix();
@@ -386,8 +449,8 @@ function boot() {
       if (sep > .001) it.m.position.addScaledVector(it.from, sep * .45);
     }
     if (!reduce) spin += dt * .2;
-    watch.rotation.y = -.34 + e * .46 + sep * .8 + mx * .26 + Math.sin(spin) * .045;
-    watch.rotation.x = -.05 + my * .15;
+    watch.rotation.y = -.58 + e * .3 + sep * .55 + mx * .22 + Math.sin(spin) * .04;
+    watch.rotation.x = -.13 + my * .12;
     watch.position.y = Math.sin(spin * .9) * .025;
     camera.position.z = fit + (1 - e) * 3.2 + sep * 1.4;
     camera.lookAt(0, 0, 0);

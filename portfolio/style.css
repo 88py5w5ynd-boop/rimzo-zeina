@@ -163,7 +163,7 @@ button{font-family:inherit}
   transition:background .3s,color .3s,transform .3s var(--ease);
 }
 
-.header-cta svg{width:17px;height:17px;fill:currentColor}
+.header-cta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
 .header-cta:hover{background:var(--ink);color:var(--paper);transform:translateY(-1px)}
 
 /* ===== الهيرو ===== */
@@ -652,28 +652,13 @@ h2{
   line-height:1.95;
 }
 
-.contact-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-block-start:32px;
+.contact-slot{
+  margin-block-start:34px;
+  min-height:56px;
+  border-block-start:1px solid rgba(247,244,239,.16);
 }
 
-.btn--wa{
-  background:var(--accent);
-  color:#fff;
-  box-shadow:0 16px 34px -18px rgba(180,70,42,.9);
-}
-
-.btn--wa:hover{transform:translateY(-2px);background:#a03c22}
-
-.btn--line{
-  border-color:rgba(247,244,239,.28);
-  color:rgba(247,244,239,.9);
-  direction:ltr;
-}
-
-.btn--line:hover{border-color:var(--paper);background:rgba(255,255,255,.06);transform:translateY(-2px)}
+.brand-latin{font-size:.9em;opacity:.6;letter-spacing:.06em}
 
 .contact-note{
   margin:26px 0 0;
@@ -742,9 +727,8 @@ h2{
 
 @media (max-width:640px){
   body{font-size:15.5px}
-  .header-cta span{display:none}
-  .header-cta{padding:9px 11px}
-  .header-cta svg{width:19px;height:19px}
+  .header-cta{padding:8px 14px;font-size:.84rem}
+  .header-cta svg{width:15px;height:15px}
   .brand-name{font-size:.95rem}
   .stats-grid{grid-template-columns:repeat(2,1fr);gap:18px 0;padding-block:22px}
   .stats-grid > div:nth-child(3){border-inline-start:0}

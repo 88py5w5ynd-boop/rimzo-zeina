@@ -30,6 +30,7 @@ h1,h2,h3{font-family:'Messiri',var(--serif);font-weight:400;line-height:1.25;mar
 .hr{height:1px;background:var(--line);border:0;margin:0}
 
 /* nav */
+.prog{position:fixed;top:0;right:0;height:1px;width:0;background:linear-gradient(90deg,transparent,var(--gold));z-index:80;transition:width .1s linear}
 .nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;
   padding:22px var(--pad);transition:background .5s ease,padding .5s ease,border-color .5s;border-bottom:1px solid transparent}
 .nav.on{background:rgba(8,8,10,.86);backdrop-filter:blur(14px);border-bottom-color:var(--line);padding:14px var(--pad)}
@@ -50,6 +51,12 @@ h1,h2,h3{font-family:'Messiri',var(--serif);font-weight:400;line-height:1.25;mar
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
   padding:104px var(--pad) 26px;position:relative;overflow:hidden;text-align:center}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.05),transparent 62%);pointer-events:none}
+.stage{width:min(92vw,860px);height:clamp(300px,54svh,560px);position:relative;z-index:1}
+#w3d{width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease .15s}
+.has-3d #w3d{opacity:1}
+.fallback{display:none}
+.no-3d .fallback{display:block}
+.has-3d .fallback{display:none}
 .hero-img{width:min(86vw,800px);max-height:50svh;object-fit:cover;object-position:50% 48%;
   filter:brightness(.9) contrast(1.08);position:relative;z-index:1;
   -webkit-mask-image:radial-gradient(ellipse 70% 66% at 50% 50%,#000 28%,rgba(0,0,0,.45) 60%,transparent 82%);
@@ -176,6 +183,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,7vh,72px) 0 34px}
 </head>
 <body>
 
+<div class="prog" id="prog"></div>
 <nav class="nav" id="nav">
   <a class="mark" href="#top">Sa3a</a>
   <ul>
@@ -198,7 +206,10 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,7vh,72px) 0 34px}
 </div>
 
 <header class="hero" id="top">
-  <img class="hero-img" src="img/hero.webp" alt="ساعة ميكانيكية على خلفية داكنة" width="1400" height="937">
+  <div class="stage">
+    <canvas id="w3d" aria-label="مجسّم ثلاثي الأبعاد لساعة SA3A"></canvas>
+    <img class="hero-img fallback" src="img/hero.webp" alt="ساعة ميكانيكية على خلفية داكنة" width="1400" height="937">
+  </div>
   <div class="hero-body">
     <div class="hero-logo">Sa3a</div>
     <p class="hero-tag">الوقت، منقّى إلى جوهره.</p>
@@ -363,6 +374,27 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,7vh,72px) 0 34px}
 </footer>
 
 <script>
+/* شريط تقدم السكرول */
+const prog=document.getElementById('prog');
+function onScroll(){
+  const h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.width=(h>0?(scrollY/h)*100:0)+'%';
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* عدّاد الأرقام 01/02/03 مع الظهور */
+const nums=[...document.querySelectorAll('.num')];
+const nio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target,t0=performance.now(),to=parseInt(el.dataset.to||'1',10);
+  (function tick(t){const k=Math.min(1,(t-t0)/900);el.textContent=String(Math.round(to*k)).padStart(2,'0');if(k<1)requestAnimationFrame(tick)})(t0);
+  nio.unobserve(el);
+}),{threshold:.6});
+nums.forEach((el,i)=>{el.dataset.to=String(i+1).padStart(2,'0');el.textContent='00';nio.observe(el)});
+/* تحميل المجسّم */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches||true){
+  const s=document.createElement('script');s.type='module';s.src='w3d.js';
+  s.onerror=()=>document.body.classList.add('no-3d');document.body.appendChild(s);
+}else{document.body.classList.add('no-3d')}
 const nav=document.getElementById('nav');
 addEventListener('scroll',()=>{nav.classList.toggle('on',scrollY>40);parallax()},{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});

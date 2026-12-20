@@ -50,8 +50,10 @@ h1,h2,h3{font-family:'Messiri',var(--serif);font-weight:400;line-height:1.25;mar
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
   padding:120px var(--pad) 40px;position:relative;overflow:hidden;text-align:center}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.05),transparent 62%);pointer-events:none}
-.hero-img{width:min(78vw,760px);max-height:56svh;object-fit:cover;object-position:50% 46%;
-  filter:brightness(.92) contrast(1.06);position:relative;z-index:1}
+.hero-img{width:min(88vw,860px);max-height:62svh;object-fit:cover;object-position:50% 48%;
+  filter:brightness(.9) contrast(1.08);position:relative;z-index:1;
+  -webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 50%,#000 40%,rgba(0,0,0,.55) 68%,transparent 88%);
+  mask-image:radial-gradient(ellipse 62% 58% at 50% 50%,#000 40%,rgba(0,0,0,.55) 68%,transparent 88%)}
 .hero-body{position:relative;z-index:2;margin-top:clamp(18px,3vh,38px)}
 .hero-logo{font-family:var(--serif);direction:ltr;text-transform:uppercase;font-size:clamp(38px,9vw,104px);
   letter-spacing:clamp(.18em,3vw,.34em);line-height:1;padding-left:.34em;font-weight:400}

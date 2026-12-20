@@ -61,6 +61,8 @@ function dialTexture() {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 4;
+  t.center.set(0.5, 0.5);
+  t.rotation = Math.PI / 2;
   return t;
 }
 
@@ -80,14 +82,15 @@ export function boot() {
 
   const hemi = new THREE.HemisphereLight(0xffffff, 0x14141a, 0.7);
   scene.add(hemi);
-  const key = new THREE.DirectionalLight(0xfff4e2, 3.1); key.position.set(4.5, 6, 5); scene.add(key);
+  const key = new THREE.DirectionalLight(0xfff4e2, 4.6); key.position.set(4.5, 6, 5); scene.add(key);
+  const spec = new THREE.PointLight(0xffffff, 14, 14, 2); spec.position.set(-1.6, 2.2, 4.6); scene.add(spec);
   const rim = new THREE.DirectionalLight(0x9fb6ff, 1.2); rim.position.set(-5, 1.5, -4); scene.add(rim);
   const fill = new THREE.DirectionalLight(0xffffff, 0.7); fill.position.set(-2, -3, 3); scene.add(fill);
 
   const steel = new THREE.MeshStandardMaterial({ color: 0xb9bfc6, metalness: 1, roughness: 0.24 });
   const dark = new THREE.MeshStandardMaterial({ color: 0x2b2d31, metalness: 0.9, roughness: 0.42 });
   const gold = new THREE.MeshStandardMaterial({ color: 0xc08a4e, metalness: 1, roughness: 0.28 });
-  const dialMat = new THREE.MeshStandardMaterial({ map: dialTexture(), color: 0xffffff, metalness: 0.12, roughness: 0.78, envMapIntensity: 0.28 });
+  const dialMat = new THREE.MeshStandardMaterial({ map: dialTexture(), color: 0x777777, metalness: 0.08, roughness: 0.86, envMapIntensity: 0.18 });
   const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.06,
     transparent: true, opacity: 0.16, clearcoat: 1, clearcoatRoughness: 0.04, side: THREE.DoubleSide });
   const back = new THREE.MeshStandardMaterial({ color: 0x8f959c, metalness: 1, roughness: 0.4 });
@@ -157,14 +160,14 @@ export function boot() {
   // التاج
   const crownG = new THREE.CylinderGeometry(0.14, 0.14, 0.2, 24);
   crownG.rotateZ(Math.PI / 2);
-  add(new THREE.Mesh(crownG, steel), V(1.44, 0, 0), V(3.4, 0.2, 0), [0,0,0], [0, 1.2, 0]);
+  add(new THREE.Mesh(crownG, steel), V(1.4, 0, 0), V(3.4, 0.2, 0), [0,0,0], [0, 1.2, 0]);
 
-  // أذني السوار
+  // أذني السوار — ملتصقة بالكيس من غير فراغ
   for (const sx of [-1, 1]) {
     for (const sy of [-1, 1]) {
-      const lugG = new THREE.BoxGeometry(0.18, 0.34, 0.26);
+      const lugG = new THREE.BoxGeometry(0.2, 0.46, 0.3);
       const lug = new THREE.Mesh(lugG, steel);
-      add(lug, V(sx * 0.92, sy * 1.42, 0), V(sx * 2.6, sy * 3.0, 0.8), [0,0,0], [0.5*sy, 0.6*sx, 0]);
+      add(lug, V(sx * 0.58, sy * 1.24, 0), V(sx * 2.6, sy * 3.0, 0.8), [0, 0, sx * sy * 0.14], [0.5*sy, 0.6*sx, 0]);
     }
   }
 
@@ -173,12 +176,17 @@ export function boot() {
   for (const dir of [-1, 1]) {
     const arm = new THREE.Group();
     watch.add(arm);
+    // وصلة البداية: بتلزق في الأذنين والكيس
+    const endG = new THREE.BoxGeometry(0.92, 0.2, 0.3);
+    const endL = new THREE.Mesh(endG, steel);
+    endL.position.set(0, dir * 1.3, -0.01);
+    arm.add(endL);
     for (let i = 0; i < links; i++) {
-      const w = 0.84 - i * 0.024;
-      const g = new THREE.BoxGeometry(w, 0.098, 0.2 - i * 0.004);
+      const w = 0.9 - i * 0.022;
+      const g = new THREE.BoxGeometry(w, 0.092, 0.27 - i * 0.003);
       const m = new THREE.Mesh(g, i % 2 ? dark : steel);
-      m.position.set(0, dir * (1.36 + i * 0.104), Math.sin(i * 0.2) * 0.14 - 0.03);
-      m.rotation.x = Math.sin(i * 0.2) * 0.2;
+      m.position.set(0, dir * (1.45 + i * 0.096), Math.sin(i * 0.16) * 0.1 - 0.02);
+      m.rotation.x = Math.sin(i * 0.16) * 0.16;
       arm.add(m);
     }
     arm.position.set(0, 0, 0);

@@ -749,7 +749,10 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(40px,7vh,80px) 0 2
   }catch(e){document.body.classList.add('no-3d');}
 
   var sm=/[?&]s=(\d+)/.exec(location.search);
-  if(sm){document.documentElement.classList.add('show-all');document.body.style.marginTop='-'+sm[1]+'px';setTimeout(function(){dispatchEvent(new Event('scroll'));},80);}
+  if(sm){document.documentElement.classList.add('show-all');
+    document.body.style.marginTop='-'+sm[1]+'px';
+    document.getElementById('nav').classList.add('on');
+    if(+sm[1]>260)document.getElementById('nav').classList.add('hide');}
   if(/[?&]all=1/.test(location.search))document.documentElement.classList.add('show-all');
   onScroll();
 })();

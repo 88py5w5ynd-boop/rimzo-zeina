@@ -190,10 +190,18 @@ function boot() {
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const ZERO = new THREE.Vector3(0, 0, 0);
   function add(geo, mat, from) {
-    const m = new THREE.Mesh(geo, mat);
-    m.position.copy(from);
+    const m = new THREE.Mesh(geo, mat.clone());
+    /* التكوين: كل قطعة بتبدأ شوية فوق مكانها، صغيرة وشفافة، وبتنزل وتستقر واحدة ورا التانية */
+    const big = Math.abs(from.y) > 3.2;
+    const j = (parts.length % 2 ? .1 : -.1);
+    const ex = V(
+      from.x * .05 + (big ? 0 : j),
+      from.y * .05 + (big ? Math.sign(from.y) * .55 : .6),
+      from.z * .06 + (from.z >= 0 ? .26 : -.26)
+    );
+    m.position.copy(ex);
     watch.add(m);
-    parts.push({ m, from: from.clone() });
+    parts.push({ m, from: ex.clone(), i: parts.length, op: mat.opacity === undefined ? 1 : mat.opacity });
     return m;
   }
 
@@ -351,11 +359,11 @@ function boot() {
 
   /* التاج + الزرارين */
   const crownG = new THREE.CylinderGeometry(.145, .145, .2, 14);
-  crownG.rotateZ(Math.PI / 2); crownG.translate(W2 / 2 + .1, 0, 0);
+  crownG.rotateZ(Math.PI / 2); crownG.translate(W2 / 2 + .07, 0, 0);
   add(crownG, steel, V(W2 / 2 + 2.9, .4, .6));
   for (const sy of [-1, 1]) {
     const g = new THREE.CylinderGeometry(.08, .08, .17, 16);
-    g.rotateZ(Math.PI / 2); g.translate(W2 / 2 + .085, sy * .44, 0);
+    g.rotateZ(Math.PI / 2); g.translate(W2 / 2 + .05, sy * .44, 0);
     add(g, steel, V(W2 / 2 + 2.5, sy * 2.6, -1));
   }
 
@@ -363,11 +371,11 @@ function boot() {
   for (const sx of [-1, 1]) {
     for (const sy of [-1, 1]) {
       const sh = new THREE.Shape();
-      sh.moveTo(-.14, -.3); sh.lineTo(.14, -.3); sh.lineTo(.095, .3); sh.lineTo(-.095, .3); sh.closePath();
-      const g = new THREE.ExtrudeGeometry(sh, { depth: .3, bevelEnabled: true, bevelThickness: .025, bevelSize: .025, bevelSegments: 2, curveSegments: 6 });
-      g.translate(0, 0, -.16);
+      sh.moveTo(-.15, -.26); sh.lineTo(.15, -.26); sh.lineTo(.1, .32); sh.lineTo(-.1, .32); sh.closePath();
+      const g = new THREE.ExtrudeGeometry(sh, { depth: .42, bevelEnabled: true, bevelThickness: .02, bevelSize: .02, bevelSegments: 2, curveSegments: 6 });
+      g.translate(0, 0, -.21);
       g.rotateZ(-sx * .03);
-      g.translate(sx * .4, sy * 1.14, -.01);
+      g.translate(sx * .4, sy * 1.1, 0);
       add(g, steelPol, V(sx * 2.8, sy * 3.4, .9));
     }
   }
@@ -409,7 +417,8 @@ function boot() {
   add(strapGeo(dnPts, .62, .52, .085, segN, 3.4), leatherMat, V(0, -4.4, 2.6));
 
   /* حركة */
-  let p = 0, mx = 0, my = 0, tmx = 0, tmy = 0, spin = 0, visible = true, fit = 9;
+  const still = /[?&]still/.test(location.search);
+  let p = (still || reduce) ? 1 : 0, mx = 0, my = 0, tmx = 0, tmy = 0, spin = 0, visible = true, fit = 9, zoomOut = 6.5, spread = .6;
   const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
   addEventListener('pointermove', e => {
     tmx = (e.clientX / innerWidth - .5) * 2;
@@ -424,15 +433,17 @@ function boot() {
     const fov = camera.fov * Math.PI / 180;
     const dH = 2.75 / Math.tan(fov / 2);
     const dW = 1.5 / (Math.tan(fov / 2) * camera.aspect);
-    fit = Math.max(dH, dW) * 1.02;
+    fit = Math.max(dH, dW) * .96;
+    zoomOut = Math.min(fit * .14, 1.4);
+    /* بعّد القطع المفكوكة للدرجة اللي تخليها جوه الكادر على أي نسبة عرض */
+    const halfW0 = (fit + zoomOut) * Math.tan(fov / 2) * camera.aspect;
+    spread = Math.min(1, halfW0 * .82 / 3.1);
     camera.updateProjectionMatrix();
   }
   resize(); addEventListener('resize', resize);
-  let started = false;
   new IntersectionObserver(es => {
     visible = es[0].isIntersecting;
-    if (visible && !started) { started = true; startAssemble(); }
-  }, { threshold: .05 }).observe(canvas);
+  }, { threshold: .02 }).observe(canvas);
 
   const clock = new THREE.Clock();
   (function frame() {
@@ -441,13 +452,27 @@ function boot() {
     if (!visible) return;
     mx += (tmx - mx) * Math.min(1, dt * 3.4);
     my += (tmy - my) * Math.min(1, dt * 3.4);
+    /* التكوين مربوط بتقدّم القسم: ٠ مفكوك → ١ مجمّع */
+    const tgt = (typeof window.sa3aProgress === 'function') ? window.sa3aProgress() : 1;
+    if (still || reduce) p = tgt;
+    else p += (tgt - p) * Math.min(1, dt * 7);
     const e = ease(p);
-    for (const it of parts) it.m.position.copy(it.from).multiplyScalar(1 - e);
+    const WIN = .34, n = parts.length;
+    for (const it of parts) {
+      const d0 = (it.i / n) * (.96 - WIN);
+      const q = p <= d0 ? 0 : (p >= d0 + WIN ? 1 : (p - d0) / WIN);
+      const ee = ease(q);
+      it.m.position.copy(it.from).multiplyScalar(1 - ee);
+      it.m.scale.setScalar(.82 + .18 * ee);
+      const op = it.op * Math.min(1, q * 3.2);
+      it.m.material.opacity = op;
+      it.m.material.transparent = op < .999;
+    }
     if (!reduce) spin += dt * .2;
-    watch.rotation.y = -.58 + e * .3 + mx * .22 + Math.sin(spin) * .04;
+    watch.rotation.y = -.74 + e * .16 + mx * .22 + Math.sin(spin) * .04;
     watch.rotation.x = -.13 + my * .12;
     watch.position.y = Math.sin(spin * .9) * .025;
-    camera.position.z = fit + (1 - e) * 3.2;
+    camera.position.z = fit + (1 - e) * zoomOut;
     camera.lookAt(0, 0, 0);
     hourHand.rotation.z = -1.05 + spin * .02;
     minHand.rotation.z = .62 + spin * .1;
@@ -456,16 +481,5 @@ function boot() {
     renderer.render(scene, camera);
   })();
 
-  const still = /still/.test(location.search);
-  if (still) { p = 1; }
   document.body.classList.add('has-3d');
-  function startAssemble() {
-    if (still || reduce) { p = 1; return; }
-    const t0 = performance.now();
-    (function assemble(t) {
-      const k = Math.min(1, (t - t0) / 2400);
-      p = 1 - Math.pow(1 - k, 3);
-      if (k < 1) requestAnimationFrame(assemble);
-    })(t0);
-  }
 }

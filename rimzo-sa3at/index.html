@@ -48,18 +48,18 @@ h1,h2,h3{font-family:'Messiri',var(--serif);font-weight:400;line-height:1.25;mar
 
 /* hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
-  padding:120px var(--pad) 40px;position:relative;overflow:hidden;text-align:center}
+  padding:104px var(--pad) 26px;position:relative;overflow:hidden;text-align:center}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.05),transparent 62%);pointer-events:none}
-.hero-img{width:min(88vw,860px);max-height:62svh;object-fit:cover;object-position:50% 48%;
+.hero-img{width:min(86vw,800px);max-height:50svh;object-fit:cover;object-position:50% 48%;
   filter:brightness(.9) contrast(1.08);position:relative;z-index:1;
-  -webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 50%,#000 40%,rgba(0,0,0,.55) 68%,transparent 88%);
-  mask-image:radial-gradient(ellipse 62% 58% at 50% 50%,#000 40%,rgba(0,0,0,.55) 68%,transparent 88%)}
-.hero-body{position:relative;z-index:2;margin-top:clamp(18px,3vh,38px)}
-.hero-logo{font-family:var(--serif);direction:ltr;text-transform:uppercase;font-size:clamp(38px,9vw,104px);
+  -webkit-mask-image:radial-gradient(ellipse 70% 66% at 50% 50%,#000 28%,rgba(0,0,0,.45) 60%,transparent 82%);
+  mask-image:radial-gradient(ellipse 70% 66% at 50% 50%,#000 28%,rgba(0,0,0,.45) 60%,transparent 82%)}
+.hero-body{position:relative;z-index:2;margin-top:clamp(10px,2vh,26px)}
+.hero-logo{font-family:var(--serif);direction:ltr;text-transform:uppercase;font-size:clamp(34px,7.4vw,86px);
   letter-spacing:clamp(.18em,3vw,.34em);line-height:1;padding-left:.34em;font-weight:400}
 .hero-tag{margin:18px 0 0;font-size:clamp(12px,1.4vw,14px);letter-spacing:.16em;color:var(--mut)}
 .hero-sub{margin:10px 0 0;font-size:clamp(11px,1.2vw,12.5px);letter-spacing:.34em;color:var(--dim);font-family:var(--serif);direction:ltr}
-.scroll{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:clamp(26px,5vh,54px);color:var(--dim);font-size:10px;letter-spacing:.3em}
+.scroll{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:clamp(16px,3vh,34px);color:var(--dim);font-size:10px;letter-spacing:.3em}
 .scroll span{font-family:var(--serif);direction:ltr}
 .scroll i{width:1px;height:52px;background:linear-gradient(var(--line2),transparent);display:block;animation:drop 2.6s ease-in-out infinite}
 @keyframes drop{0%,100%{opacity:.25;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}

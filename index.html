@@ -27,80 +27,6 @@
   .s3d-host{height:48vh}
 }
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
-<style id="skin">
-/* ==== skin: zeina ==== */
-:root{
-  --skin-base:#FFF6FB; --skin-ink:#2C1626; --skin-muted:#8A6A7C;
-  --skin-line:#F2D9E8; --skin-acc:#A93A7A; --skin-acc2:#5E1742;
-  --skin-r:18px; --skin-btn-r:999px; --skin-pad:67px;
-}
-html,body{background:#FFF6FB !important;color:#2C1626 !important}
-body,button,input,textarea,select,p,li,td,th,a,span,div{
-  font-family:'Cairo','Cairo',system-ui,sans-serif !important;
-}
-h1,h2,h3,h4,h5,h6,.display{font-family:'Cairo','Cairo',system-ui,sans-serif !important;letter-spacing:0 !important}
-body{font-size:17px;line-height:1.85}
-section,footer{padding-top:59px !important;padding-bottom:59px !important}
-.wrap,.container,.inner{max-width:1120px}
-h1{font-size:clamp(2rem,7vw,2.1rem) !important;line-height:1.25 !important;text-align:right !important}
-h2{font-size:clamp(1.5rem,4.5vw,2.2rem) !important}
-.hero h1,.hero__copy h1{text-align:right !important}
-.eyebrow,.kicker,.tag{letter-spacing:.02em !important;color:#A93A7A !important;background:#FFF6FB !important;border:1px solid #F2D9E8 !important;border-radius:999px !important;padding:4px 12px !important;display:inline-block}
-.btn,.button,button.btn,a.btn{border-radius:999px !important;font-weight:700 !important;padding:13px 26px !important;transition:transform .18s ease,box-shadow .18s ease !important}
-.btn:hover,.button:hover{transform:translateY(-2px) !important;box-shadow:0 10px 24px -10px #5E1742 !important}
-.btn--main,.btn-primary{background:#A93A7A !important;color:#fff !important;border-color:#A93A7A !important}
-.btn--ghost,.btn-ghost{background:transparent !important;color:#2C1626 !important;border:1.5px solid #2C162644 !important}
-.card,.room,.kiosk,.branch,.item,[class*="card"]{border-radius:18px !important;background:#fff !important;border:1px solid #F2D9E8 !important;box-shadow:0 14px 34px -22px #2C162655 !important}
-img{border-radius:inherit}
-a{color:#A93A7A}
-::selection{background:#A93A7A33}
-</style>
-<style id="final">
-html,body{overflow-x:hidden !important;max-width:100%}
-img,video{max-width:100%}
-</style>
-<style id="hv2">
-.hv2{position:relative;background:var(--skin-base,#fff);overflow:hidden;display:flex;flex-direction:column}
-.hv2__in{max-width:660px;margin:0 auto;padding:26px 20px 14px;text-align:center;position:relative;z-index:2}
-.hv2__kick{display:inline-block;font-size:13px;font-weight:700;color:var(--skin-acc,#B4531F);background:#fff;border:1px solid var(--skin-line,#E9DCCA);border-radius:999px;padding:5px 14px;margin:0 0 14px}
-.hv2__h1{font-size:clamp(1.9rem,7.6vw,3rem);line-height:1.22;margin:0 0 12px;color:var(--skin-ink,#241A12);letter-spacing:0}
-.hv2__p{color:var(--skin-muted,#7A6656);font-size:16px;line-height:1.9;margin:0 auto 18px;max-width:52ch}
-.hv2__cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.hv2__cta a,.hv2__cta button{border-radius:var(--skin-btn-r,999px);padding:13px 24px;font-weight:700;text-decoration:none;border:1.5px solid transparent;font-size:15px;cursor:pointer;line-height:1.4}
-.hv2__cta a:nth-child(1){background:var(--skin-acc,#B4531F);color:#fff}
-.hv2__cta a:nth-child(2),.hv2__cta button{background:transparent;color:var(--skin-ink,#241A12);border-color:var(--skin-ink,#241A12)}
-.hv2__art{margin:0;padding:6px 16px 24px;position:relative;z-index:1}
-.hv2__art img{display:block;width:100%;height:auto;border-radius:var(--skin-r,20px);box-shadow:0 30px 60px -36px rgba(0,0,0,.5)}
-/* v1: art first, copy below */
-.hv2--v1 .hv2__art{order:-1;padding:0 14px 10px}
-.hv2--v1 .hv2__in{padding-top:12px}
-/* v2: split on desktop */
-@media(min-width:900px){
- .hv2--v2{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:24px;padding:26px 32px}
- .hv2--v2 .hv2__art{order:-1;padding:0}
- .hv2--v2 .hv2__in{text-align:right;margin:0;max-width:none;padding:10px 8px}
- .hv2--v2 .hv2__cta{justify-content:flex-start}
-}
-.hv2--v2 .hv2__art{order:-1}
-/* v3: full-bleed art, copy in overlapping card */
-.hv2--v3{padding-top:0}
-.hv2--v3 .hv2__art{padding:0}
-.hv2--v3 .hv2__art img{border-radius:0;height:54svh;object-fit:cover;box-shadow:none}
-.hv2--v3 .hv2__in{background:#fff;border-radius:24px;margin:-52px 14px 18px;padding:22px 18px;box-shadow:0 24px 60px -34px rgba(0,0,0,.4)}
-/* v4: art card with copy overlaid at the bottom */
-.hv2--v4{padding:14px 0 6px}
-.hv2--v4 .hv2__art{order:-1;padding:0 14px;position:relative}
-.hv2--v4 .hv2__art img{aspect-ratio:1/1;object-fit:cover}
-.hv2--v4 .hv2__in{margin:-96px 14px 12px;background:rgba(255,255,255,.94);border-radius:20px;padding:18px 16px;box-shadow:0 22px 50px -30px rgba(0,0,0,.45)}
-.hv2--v4 .hv2__art{filter:drop-shadow(0 18px 30px rgba(0,0,0,.18))}
-</style>
-<style id="hv2fix">
-.hv2__h1,.hv2__h1 *{background:none !important;-webkit-text-fill-color:var(--skin-ink,#241A12) !important;color:var(--skin-ink,#241A12) !important;text-shadow:none !important;background-clip:border-box !important}
-.hv2__p,.hv2__p *{color:var(--skin-muted,#7A6656) !important;-webkit-text-fill-color:var(--skin-muted,#7A6656) !important;background:none !important}
-</style>
 </head>
 <body>
 <div class="rail" aria-hidden="true">
@@ -145,8 +71,8 @@ img,video{max-width:100%}
   <a class="big" href="about.html">عن زينة</a>
   <a class="big" href="contact.html">تواصل</a>
   <div class="sheet-foot">
-    <a class="btn btn-wa btn-block" data-wa-link href="#top"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.16-1.35a9.9 9.9 0 0 0 4.88 1.28h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.94 1.36-.5.06-1.1.08-1.76-.11-.4-.12-.92-.29-1.58-.58-2.78-1.2-4.6-4-4.74-4.19-.14-.19-1.13-1.5-1.13-2.87 0-1.36.72-2.03.97-2.31.25-.28.54-.35.72-.35l.52.01c.17 0 .4-.06.62.48.24.57.8 1.98.87 2.12.07.14.11.31.02.5-.09.19-.14.3-.28.47l-.42.49c-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.23.64-.14.26.09 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.7-.17 1.38Z"/></svg> اطلب على واتساب</a>
-    <a class="btn btn-ghost btn-block" data-tel-link href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L17 13l4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/></svg> <span data-phone-text>0100 0000 0000</span></a>
+    <a class="btn btn-wa btn-block" data-wa-link href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.16-1.35a9.9 9.9 0 0 0 4.88 1.28h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.94 1.36-.5.06-1.1.08-1.76-.11-.4-.12-.92-.29-1.58-.58-2.78-1.2-4.6-4-4.74-4.19-.14-.19-1.13-1.5-1.13-2.87 0-1.36.72-2.03.97-2.31.25-.28.54-.35.72-.35l.52.01c.17 0 .4-.06.62.48.24.57.8 1.98.87 2.12.07.14.11.31.02.5-.09.19-.14.3-.28.47l-.42.49c-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.23.64-.14.26.09 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.7-.17 1.38Z"/></svg> اطلب على واتساب</a>
+    <a class="btn btn-ghost btn-block" data-tel-link href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L17 13l4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/></svg> <span data-phone-text>0100 0000 0000</span></a>
   </div>
 </div>
 <main>
@@ -158,7 +84,7 @@ img,video{max-width:100%}
         <p class="lead">بنجهز توزيعات وهدايا للميلاد والسبوع والفرح والتخرج ورمضان والعيد. التجهيز في ٢–٣ أيام عمل، والتغليف مجاني، والتوصيل لكل القاهرة.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="shop.html">اتفرج على المتجر <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a>
-          <a class="btn btn-ghost" data-wa-link data-wa-msg="السلام عليكم، عايز أستفسر عن التوزيعات والهدايا" href="#top"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.16-1.35a9.9 9.9 0 0 0 4.88 1.28h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.94 1.36-.5.06-1.1.08-1.76-.11-.4-.12-.92-.29-1.58-.58-2.78-1.2-4.6-4-4.74-4.19-.14-.19-1.13-1.5-1.13-2.87 0-1.36.72-2.03.97-2.31.25-.28.54-.35.72-.35l.52.01c.17 0 .4-.06.62.48.24.57.8 1.98.87 2.12.07.14.11.31.02.5-.09.19-.14.3-.28.47l-.42.49c-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.23.64-.14.26.09 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.7-.17 1.38Z"/></svg> اطلب على واتساب</a>
+          <a class="btn btn-ghost" data-wa-link data-wa-msg="السلام عليكم، عايز أستفسر عن التوزيعات والهدايا" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.16-1.35a9.9 9.9 0 0 0 4.88 1.28h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.94 1.36-.5.06-1.1.08-1.76-.11-.4-.12-.92-.29-1.58-.58-2.78-1.2-4.6-4-4.74-4.19-.14-.19-1.13-1.5-1.13-2.87 0-1.36.72-2.03.97-2.31.25-.28.54-.35.72-.35l.52.01c.17 0 .4-.06.62.48.24.57.8 1.98.87 2.12.07.14.11.31.02.5-.09.19-.14.3-.28.47l-.42.49c-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.23.64-.14.26.09 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.7-.17 1.38Z"/></svg> اطلب على واتساب</a>
         </div>
         <div class="hero-facts">
           <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg> تجهيز في ٢–٣ أيام</span>
@@ -285,8 +211,8 @@ img,video{max-width:100%}
       <div class="foot-col">
         <h4>تواصل</h4>
         <ul>
-          <li><a data-tel-link href="#top"><span data-phone-text>0100 0000 0000</span></a></li>
-          <li><a data-wa-link href="#top">واتساب</a></li>
+          <li><a data-tel-link href="#"><span data-phone-text>0100 0000 0000</span></a></li>
+          <li><a data-wa-link href="#">واتساب</a></li>
         </ul>
       </div>
     </div>
@@ -317,46 +243,6 @@ img,video{max-width:100%}
 function go(){import('./assets/js/scene.js?v=15').catch(function(){if(c)c.classList.add('no-webgl');});
   setTimeout(function(){if(c&&!c.dataset.ready)c.classList.add('no-webgl');},9000);}
 if(document.readyState==='complete')go();else window.addEventListener('load',go,{once:true});})();</script>
-<script src="v3d-cfg.js?v=2"></script>
-<script src="v3d.js?v=2"></script>
-<script id="hv2js">
-(function(){
-  var SEL=['.hero','.heroWrap','.hero-track','#hall','.stage-wrap','section[class*="hero"]'];
-  var hero=null;
-  for(var i=0;i<SEL.length;i++){var e=document.querySelector(SEL[i]);if(e&&e.offsetHeight>120){hero=e;break;}}
-  if(!hero) return;
-  if(document.querySelector('.hv2')) return;
-  var V=2;
-  var h1=hero.querySelector('h1');
-  var kickEl=hero.querySelector('.kicker,.eyebrow,.hero__kicker,.hero-eyebrow,.hero__eyebrow');
-  var sub=hero.querySelector('.lede,.lead,.hero__sub,.heroSub,.hero-lede,.hero__lead,.hero__subtitle');
-  if(!sub){var ps=hero.querySelectorAll('p');for(var j=0;j<ps.length;j++){if((ps[j].textContent||'').trim().length>40){sub=ps[j];break;}}}
-  var links=[].slice.call(hero.querySelectorAll('a.btn,button.btn,a[class*="btn"],button[class*="btn"]')).slice(0,2);
-  var sec=document.createElement('section');
-  sec.className='hv2 hv2--v'+V;
-  var inn=document.createElement('div');inn.className='hv2__in';
-  if(kickEl&&(kickEl.textContent||'').trim()){var k=document.createElement('p');k.className='hv2__kick';k.textContent=kickEl.textContent.trim();inn.appendChild(k);}
-  var H=document.createElement('h1');H.className='hv2__h1';H.innerHTML=h1?h1.innerHTML:'';
-  inn.appendChild(H);
-  if(sub){var P=document.createElement('p');P.className='hv2__p';P.innerHTML=sub.innerHTML;inn.appendChild(P);}
-  if(links.length){var C=document.createElement('div');C.className='hv2__cta';
-    links.forEach(function(a){var t=a.textContent.trim();if(!t)return;var el;
-      if(a.tagName==='A'){el=document.createElement('a');el.href=a.getAttribute('href')||'#';}
-      else{el=document.createElement('button');el.type='button';el.setAttribute('data-hv2',a.id||'');}
-      el.textContent=t;C.appendChild(el);});
-    if(C.children.length)inn.appendChild(C);}
-  var fig=document.createElement('figure');fig.className='hv2__art';
-  var im=document.createElement('img');im.src='hero-3d.webp';im.alt=h1?h1.textContent.trim():'';im.width=1024;im.height=1024;
-  fig.appendChild(im);
-  if(V===1){sec.appendChild(fig);sec.appendChild(inn);}else{sec.appendChild(inn);sec.appendChild(fig);}
-  hero.parentNode.insertBefore(sec,hero);
-  hero.style.setProperty('display','none','important');
-  // rewire buttons that duplicate real ones
-  var btns=sec.querySelectorAll('button');
-  btns.forEach(function(b){b.addEventListener('click',function(){
-    var orig=links[btns.length>1?([].indexOf.call(btns,b)):0]; if(orig) orig.click();});});
-  document.documentElement.classList.add('hv2-on');
-})();
-</script>
+<script type="module" src="s3d.js?v=1"></script>
 </body>
 </html>
